@@ -1,0 +1,466 @@
+"use client"
+import Layout from "@/components/layout"
+import { LinearGradient } from "expo-linear-gradient"
+import { useRouter } from "expo-router"
+import { useState } from "react"
+import {
+  Dimensions,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  ActivityIndicator,
+} from "react-native"
+import { getSupabaseClient } from "../config/supabase"
+
+// Get device dimensions
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window")
+const scale = Math.min(SCREEN_WIDTH / 375, 2) // allow bigger scale on large screens
+const isDesktop = SCREEN_WIDTH >= 768
+
+export default function HomeScreen() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  })
+  const [subscribeEmail, setSubscribeEmail] = useState("")
+  const [subscribeName, setSubscribeName] = useState("")
+  const [isSubscribing, setIsSubscribing] = useState(false)
+  const [subscriptionMessage, setSubscriptionMessage] = useState<{ type: "success" | "error"; text: string } | null>(
+    null,
+  )
+  const router = useRouter()
+
+  const handleChange = (name: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleEarlyAccess = () => {
+    if (!subscribeName || !subscribeEmail) {
+      alert("Please fill in both name and email fields")
+      return
+    }
+
+    // Format the email subject and body
+    const subject = encodeURIComponent("EARLY APP ACCESS")
+    const body = encodeURIComponent(`Name: ${subscribeName}\nEmail: ${subscribeEmail}`)
+
+    // Create the mailto link
+    const mailtoLink = `mailto:hello@weels.ai?subject=${subject}&body=${body}`
+
+    // Open the email client
+    window.open(mailtoLink, "_blank")
+
+    // Clear the form fields after successful submission
+    setSubscribeEmail("")
+    setSubscribeName("")
+  }
+
+  const handleSubscribe = async () => {
+    if (!subscribeName || !subscribeEmail) {
+      alert("Please fill in both name and email fields")
+      return
+    }
+
+    try {
+      setIsSubscribing(true)
+      setSubscriptionMessage(null)
+
+      // Get the Supabase client
+      const supabase = getSupabaseClient()
+
+      // Insert data directly
+      const { error } = await supabase.from("mailing_list").insert([
+        {
+          name: subscribeName,
+          email: subscribeEmail,
+          subscribed_at: new Date().toISOString(),
+        },
+      ])
+
+      if (error) {
+        setSubscriptionMessage({
+          type: "error",
+          text: error.message,
+        })
+        console.error("Subscription error:", error)
+      } else {
+        setSubscriptionMessage({
+          type: "success",
+          text: "Successfully subscribed to mailing list!",
+        })
+        // Clear the form fields after successful submission
+        setSubscribeEmail("")
+        setSubscribeName("")
+      }
+    } catch (error) {
+      setSubscriptionMessage({
+        type: "error",
+        text: "Failed to subscribe. Please try again later.",
+      })
+      console.error("Subscription error:", error)
+    } finally {
+      setIsSubscribing(false)
+    }
+  }
+
+  const handleContactSubmit = () => {
+    if (!formData.name || !formData.email || !formData.message) {
+      alert("Please fill in all fields")
+      return
+    }
+
+    // Format the email subject and body
+    const subject = encodeURIComponent("Contact Form Submission")
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`)
+
+    // Create the mailto link
+    const mailtoLink = `mailto:hello@weels.ai?subject=${subject}&body=${body}`
+
+    // Open the email client
+    window.open(mailtoLink, "_blank")
+
+    // Clear the form fields after successful submission
+    setFormData({ name: "", email: "", message: "" })
+    alert("Message sent!")
+  }
+
+  return (
+    <Layout>
+      <ScrollView style={styles.container}>
+        {/* Hero Section */}
+        <LinearGradient colors={["#000000", "#1a1a1a", "#ffffff"]} style={styles.heroContainer}>
+          <View style={isDesktop ? styles.heroContentDesktop : styles.heroContentMobile}>
+            <View style={isDesktop ? styles.heroTextDesktop : styles.heroTextMobile}>
+              <Text style={isDesktop ? styles.heroHeadingDesktop : styles.heroHeadingMobile}>
+                Finding and maintaining{"\n"}
+                your perfect used car
+              </Text>
+            </View>
+            <View style={isDesktop ? styles.heroImageContainerDesktop : styles.heroImageContainerMobile}>
+              <Image
+                source={require("../assets/images/lamboo.png")}
+                style={isDesktop ? styles.heroImageDesktop : styles.heroImageMobile}
+                resizeMode="contain"
+              />
+            </View>
+          </View>
+        </LinearGradient>
+
+        {/* About Section */}
+        <View style={styles.section}>
+          <Text style={styles.sectionHeading}>About weels</Text>
+          <View style={styles.imageContainer}>
+            <Image source={require("../assets/images/car.png")} style={styles.aboutImage} resizeMode="contain" />
+          </View>
+        </View>
+
+        {/* Our Mission Section */}
+        <View style={styles.section}>
+          <Text style={styles.sectionHeading}>Our Mission</Text>
+          <View style={styles.textContainer}>
+            <Text style={styles.paragraph}>
+              <Text style={styles.bold}>weels</Text> is on a mission to change your car experience.{"\n\n"}
+              We're committed to:
+            </Text>
+
+            <View style={styles.bulletList}>
+              <Text style={styles.bulletItem}>• Honesty, trust, and transparency</Text>
+              <Text style={styles.bulletItem}>• A holistic approach during the life of your car</Text>
+            </View>
+
+            <Text style={styles.paragraph}>
+              A car is your lifeline to work, school, and all of your daily activities — and a significant expense.
+            </Text>
+
+            <Text style={styles.boldParagraph}>You deserve better.</Text>
+          </View>
+        </View>
+
+        {/* Mailing List Section */}
+        <View style={styles.section} id="mailingList">
+          <Text style={styles.sectionHeading}>Join Our Mailing List</Text>
+          <Text style={styles.subHeading}>Be the first to be notified of the launch of our mobile app!</Text>
+          <View style={styles.formContainer}>
+            <TextInput
+              placeholder="Name*"
+              value={subscribeName}
+              onChangeText={setSubscribeName}
+              style={[styles.input, styles.emailInput]}
+              editable={!isSubscribing}
+            />
+            <TextInput
+              placeholder="Email*"
+              value={subscribeEmail}
+              onChangeText={setSubscribeEmail}
+              style={[styles.input, styles.emailInput]}
+              keyboardType="email-address"
+              editable={!isSubscribing}
+            />
+            {subscriptionMessage && (
+              <Text
+                style={[
+                  styles.messageText,
+                  subscriptionMessage.type === "success" ? styles.successMessage : styles.errorMessage,
+                ]}
+              >
+                {subscriptionMessage.text}
+              </Text>
+            )}
+            <TouchableOpacity
+              style={[styles.button, isSubscribing && styles.buttonDisabled]}
+              onPress={handleSubscribe}
+              disabled={isSubscribing}
+            >
+              {isSubscribing ? (
+                <ActivityIndicator color="#fff" size="small" />
+              ) : (
+                <Text style={styles.buttonText}>SIGN UP</Text>
+              )}
+            </TouchableOpacity>
+          </View>
+        </View>
+      </ScrollView>
+    </Layout>
+  )
+}
+
+// Adaptive scaling functions
+const scaleFont = (size: number) => {
+  const scale = Math.min(SCREEN_WIDTH / 375, 1.5) // Cap scaling at 1.5x
+  return Math.round(size * scale)
+}
+
+const scalePadding = (size: number) => {
+  const scale = Math.min(SCREEN_WIDTH / 375, 2) // Cap scaling at 2x
+  return Math.round(size * scale)
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+  },
+  // Hero Section
+  heroContainer: {
+    width: "100%",
+    minHeight: isDesktop ? SCREEN_HEIGHT * 0.4 : SCREEN_HEIGHT * 1.0,
+    paddingHorizontal: scalePadding(16),
+    justifyContent: "center",
+    paddingTop: isDesktop ? 0 : 15,
+  },
+  heroContentMobile: {
+    flex: 1,
+    width: "100%",
+    alignItems: "center",
+    paddingTop: 10,
+    justifyContent: "flex-start",
+    paddingVertical: 20,
+  },
+  heroContentDesktop: {
+    flex: 1,
+    width: "100%",
+    maxWidth: 1200,
+    alignItems: "center",
+    justifyContent: "flex-start",
+    alignSelf: "center",
+    paddingTop: 40,
+  },
+  heroTextMobile: {
+    width: "100%",
+    fontSize: scaleFont(15),
+    alignItems: "flex-start",
+    paddingHorizontal: 10,
+    marginTop: 50,
+    paddingLeft: 20,
+  },
+  heroTextDesktop: {
+    width: "100%",
+    fontSize: scaleFont(50),
+    alignItems: "flex-start",
+    paddingHorizontal: 20,
+    marginTop: 60,
+    paddingLeft: 40,
+  },
+  heroHeadingMobile: {
+    color: "#fff",
+    fontSize: scaleFont(24),
+    fontWeight: "700",
+    textAlign: "left",
+    lineHeight: scaleFont(28),
+    marginBottom: 20,
+    marginTop: 10,
+    paddingHorizontal: 10,
+    paddingLeft: 20,
+  },
+  heroHeadingDesktop: {
+    color: "#fff",
+    fontSize: scaleFont(36),
+    fontWeight: "700",
+    textAlign: "left",
+    lineHeight: scaleFont(44),
+    marginBottom: 10,
+    paddingLeft: 40,
+  },
+  heroImageContainerMobile: {
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 10,
+  },
+  heroImageContainerDesktop: {
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 10,
+  },
+  heroImageMobile: {
+    width: "90%",
+    height: undefined,
+    aspectRatio: 1.5,
+    maxHeight: 300,
+    resizeMode: "contain",
+  },
+  heroImageDesktop: {
+    width: "80%",
+    height: undefined,
+    aspectRatio: 4,
+    maxHeight: 450,
+    resizeMode: "contain",
+  },
+
+  // Sections
+  section: {
+    paddingHorizontal: scalePadding(16),
+    paddingVertical: scalePadding(40),
+    backgroundColor: "#fff",
+    alignItems: "center",
+  },
+  sectionHeading: {
+    fontSize: scaleFont(28),
+    fontWeight: "600",
+    textAlign: "center",
+    marginBottom: 32,
+    color: "#1a1a1a",
+  },
+  subHeading: {
+    fontSize: scaleFont(16),
+    color: "#000",
+    textAlign: "center",
+    marginBottom: 24,
+  },
+  imageContainer: {
+    width: "100%",
+    alignItems: "center",
+    marginBottom: 24,
+  },
+  aboutImage: {
+    width: isDesktop ? "80%" : "100%",
+    height: isDesktop ? SCREEN_HEIGHT * 0.3 : SCREEN_HEIGHT * 0.3,
+    maxHeight: 400,
+    resizeMode: "contain",
+  },
+
+  textContainer: {
+    width: "100%",
+    maxWidth: 600,
+    alignSelf: "center",
+    paddingHorizontal: scalePadding(10),
+    alignItems: "flex-start",
+  },
+  paragraph: {
+    fontSize: scaleFont(16),
+    color: "#000",
+    marginBottom: 16,
+    textAlign: "left",
+    lineHeight: scaleFont(24),
+  },
+  bold: {
+    fontWeight: "bold",
+  },
+  boldParagraph: {
+    fontSize: scaleFont(16),
+    fontWeight: "700",
+    color: "#000",
+    textAlign: "left",
+    marginTop: 16,
+    lineHeight: scaleFont(24),
+  },
+  bulletList: {
+    width: "100%",
+    paddingHorizontal: 20,
+    marginBottom: 16,
+  },
+  bulletItem: {
+    fontSize: scaleFont(16),
+    color: "#000",
+    marginBottom: 8,
+    textAlign: "left",
+    lineHeight: scaleFont(24),
+  },
+
+  // Forms
+  formContainer: {
+    width: "100%",
+    maxWidth: 640,
+    gap: 16,
+  },
+  input: {
+    width: "100%",
+    borderWidth: 1,
+    borderColor: "#d1d5db",
+    borderRadius: 4,
+    padding: 16,
+    fontSize: scaleFont(16),
+    backgroundColor: "#fff",
+    marginBottom: 16,
+  },
+  textarea: {
+    height: 100,
+    textAlignVertical: "top",
+  },
+  button: {
+    alignSelf: "center",
+    width: "33%",
+    backgroundColor: "#2C4EEE",
+    borderRadius: 4,
+    paddingVertical: 10,
+    marginTop: 8,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 2,
+  },
+  buttonText: {
+    color: "#fff",
+    fontWeight: "600",
+    textAlign: "center",
+    fontSize: scaleFont(16),
+  },
+  emailInput: {
+    borderColor: "#4b5563",
+    borderWidth: 1.5,
+    fontSize: scaleFont(16),
+  },
+  messageText: {
+    fontSize: scaleFont(14),
+    textAlign: "center",
+    marginBottom: 16,
+    paddingHorizontal: 10,
+  },
+  successMessage: {
+    color: "#10b981",
+  },
+  errorMessage: {
+    color: "#ef4444",
+  },
+  buttonDisabled: {
+    backgroundColor: "#93c5fd",
+    opacity: 0.7,
+  },
+})

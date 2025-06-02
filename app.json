@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "weels",
+    "slug": "weels",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/weelzLogo.png",
+    "scheme": "myapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/weelzLogo.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.waleed.weels"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/weelzLogo.png",
+      "name": "weels",
+      "router": {
+        "mode": "hash"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "node_modules/@expo-google-fonts/montserrat/Montserrat_900Black.ttf"
+          ]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "3dd58c2d-3774-40d1-9fa3-4726f50ba847"
+      }
+    }
+  }
+}
