@@ -43,13 +43,13 @@ export function IconSymbol({
   style?: StyleProp<ViewStyle>;
   weight?: SymbolWeight;
 }) {
-  // Fallback: if mapping does not exist, always show a car icon for 'car.fill' or 'car', else show default icon
+  // Ensure fallback logic handles unknown mappings correctly
   let iconName = MAPPING[name as keyof typeof MAPPING] || undefined;
-  if (!iconName && (name === "car.fill" || name === "car")) {
-    iconName = "directions-car";
+  if (!iconName && (name === "house.fill" || name === "wrench.fill")) {
+    iconName = name === "house.fill" ? "home" : "build";
   }
   if (!iconName) {
-    iconName = "directions-car"; // default to car icon for unknowns in Deals
+    iconName = "directions-car"; // Default to car icon for unknowns
   }
   return <MaterialIcons color={color} size={size} name={iconName as any} />;
 }

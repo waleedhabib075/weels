@@ -105,6 +105,7 @@ const useStyles = createThemedStyles((theme) =>
     container: {
       flex: 1,
       backgroundColor: theme.colors.background,
+      paddingBottom: 100,
     },
     topContainer: {
       flex: 1,

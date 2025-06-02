@@ -18,7 +18,7 @@ const theme = {
     grey:'#D3D3D3',
     
     // Secondary colors
-    secondary: '#1E90FF', // A blue color that complements dark primary
+    secondary: '#0000', // A blue color that complements dark primary
     secondaryLight: '#47A3FF',
     secondaryDark: '#0063CC',
     

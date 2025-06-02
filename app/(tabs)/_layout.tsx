@@ -53,6 +53,12 @@ export default function TabLayout() {
             tabBarStyle: { display: 'none' } // Hide default tab bar
           }}>
           <Tabs.Screen
+            name="home"
+            options={{
+              title: 'Home',
+            }}
+          />
+          <Tabs.Screen
             name="deals"
             options={{
               title: 'Deals',
@@ -65,12 +71,17 @@ export default function TabLayout() {
             }}
           />
           <Tabs.Screen
+            name="repair"
+            options={{
+              title: 'Repair',
+            }}
+          />
+          <Tabs.Screen
             name="profile"
             options={{
               title: 'Profile',
             }}
           />
-          {/* Add any other screens you need here */}
         </Tabs>
         {/* Only show navigation when keyboard is not visible on Android */}
         {!(Platform.OS === 'android' && isKeyboardVisible) && <CustomBottomNavigation />}
@@ -89,6 +100,13 @@ export default function TabLayout() {
         tabBarStyle: { display: 'none' } // Always hide the default tabs
       }}>
       <Tabs.Screen
+        name="home"
+        options={{
+          title: 'Home',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="deals"
         options={{
           title: 'Deals',
@@ -100,6 +118,13 @@ export default function TabLayout() {
         options={{
           title: 'Search',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="magnifyingglass" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="repair"
+        options={{
+          title: 'Repair',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="wrench.fill" color={color} />,
         }}
       />
       <Tabs.Screen

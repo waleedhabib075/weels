@@ -1,29 +1,27 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  TextInput, 
-  Image, 
-  TouchableOpacity, 
-  SafeAreaView, 
-  ScrollView, 
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Animated,
+  Platform,
+  SafeAreaView,
   StatusBar,
-  Animated, 
-  Platform
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-import { useTheme, createThemedStyles } from '../../hooks/useTheme';
-import { getFontStyle } from '@/utils/fontHelper';
+import { getFontStyle } from "@/utils/fontHelper";
+import { createThemedStyles, useTheme } from "../../hooks/useTheme";
 
 export default function EditProfileScreen() {
-  const [username, setUsername] = useState('yANCHUI');
-  const [email, setEmail] = useState('yanchui@gmail.com');
-  const [phone, setPhone] = useState('+14987589909');
-  const [password, setPassword] = useState('evFTpyVVCd');
-  
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const { theme } = useTheme();
   const styles = useStyles();
@@ -40,37 +38,37 @@ export default function EditProfileScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="light-content" />
-      
+
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.backButton}
           onPress={() => router.back()}
         >
           <Ionicons name="arrow-back" size={24} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Edit Profile</Text>
+        <Text style={styles.headerTitle}>Account</Text>
         <TouchableOpacity style={styles.shareButton}>
-          <Ionicons name="share-social-outline" size={24}/>
+          <Ionicons name="share-social-outline" size={24} />
         </TouchableOpacity>
       </View>
 
       {/* Profile Picture */}
-      <View style={styles.editProfileImageSection}>
-        <View style={styles.profileImageContainer}>
-          {/* You can uncomment this and add your placeholder image */}
-          {/* <Image 
+      {/* <View style={styles.editProfileImageSection}>
+        <View style={styles.profileImageContainer}> */}
+      {/* You can uncomment this and add your placeholder image */}
+      {/* <Image 
             source={require('../assets/images/profile-placeholder.jpg')} 
             style={styles.profileImage}
           /> */}
-        </View>
+      {/* </View>
         <TouchableOpacity>
           <Text style={styles.changePictureText}>Change Picture</Text>
         </TouchableOpacity>
-      </View>
+      </View> */}
 
       {/* Form Fields */}
-      <Animated.ScrollView 
+      <Animated.ScrollView
         style={[styles.formContainer, { opacity: fadeAnim }]}
         contentContainerStyle={styles.formContentContainer}
       >
@@ -84,7 +82,7 @@ export default function EditProfileScreen() {
             placeholderTextColor={theme.colors.text.light}
           />
         </View>
-        
+
         <View style={styles.inputContainer}>
           <Text style={styles.label}>Email Id</Text>
           <TextInput
@@ -97,7 +95,7 @@ export default function EditProfileScreen() {
             placeholderTextColor={theme.colors.text.light}
           />
         </View>
-        
+
         <View style={styles.inputContainer}>
           <Text style={styles.label}>Phone Number</Text>
           <TextInput
@@ -109,7 +107,7 @@ export default function EditProfileScreen() {
             placeholderTextColor={theme.colors.text.light}
           />
         </View>
-        
+
         <View style={styles.inputContainer}>
           <Text style={styles.label}>Password</Text>
           <TextInput
@@ -121,7 +119,79 @@ export default function EditProfileScreen() {
             placeholderTextColor={theme.colors.text.light}
           />
         </View>
-        
+        <View style={styles.inputContainer}>
+          <Text style={styles.label}>Address line 1 </Text>
+          <TextInput
+            style={styles.input}
+            value={email}
+            onChangeText={setEmail}
+            placeholder="address line 1"
+            keyboardType="default"
+            autoCapitalize="none"
+            placeholderTextColor={theme.colors.text.light}
+          />
+        </View>
+        <View style={styles.inputContainer}>
+          <Text style={styles.label}>Address line 2 </Text>
+          <TextInput
+            style={styles.input}
+            value={email}
+            onChangeText={setEmail}
+            placeholder="address line 2"
+            keyboardType="default"
+            autoCapitalize="none"
+            placeholderTextColor={theme.colors.text.light}
+          />
+        </View>
+        <View style={styles.inputContainer}>
+          <Text style={styles.label}>City</Text>
+          <TextInput
+            style={styles.input}
+            value={email}
+            onChangeText={setEmail}
+            placeholder="City"
+            keyboardType="default"
+            autoCapitalize="none"
+            placeholderTextColor={theme.colors.text.light}
+          />
+        </View>
+        <View style={styles.inputContainer}>
+          <Text style={styles.label}>state</Text>
+          <TextInput
+            style={styles.input}
+            value={email}
+            onChangeText={setEmail}
+            placeholder="state"
+            keyboardType="default"
+            autoCapitalize="none"
+            placeholderTextColor={theme.colors.text.light}
+          />
+        </View>
+        <View style={styles.inputContainer}>
+          <Text style={styles.label}>Country</Text>
+          <TextInput
+            style={styles.input}
+            value={email}
+            onChangeText={setEmail}
+            placeholder="Country"
+            keyboardType="default"
+            autoCapitalize="none"
+            placeholderTextColor={theme.colors.text.light}
+          />
+        </View>
+        <View style={styles.inputContainer}>
+          <Text style={styles.label}>Zip Code</Text>
+          <TextInput
+            style={styles.input}
+            value={email}
+            onChangeText={setEmail}
+            placeholder="Zip Code"
+            keyboardType="numeric"
+            autoCapitalize="none"
+            placeholderTextColor={theme.colors.text.light}
+          />
+        </View>
+
         <TouchableOpacity style={styles.button}>
           <Text style={styles.buttonText}>Update</Text>
         </TouchableOpacity>
@@ -130,89 +200,92 @@ export default function EditProfileScreen() {
   );
 }
 
-const useStyles = createThemedStyles((theme) => StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  header: {
-    marginTop: Platform.OS === 'android' ? 30 : 0,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 15,
-    paddingHorizontal: 15,
-  },
-  backButton: {
-    padding: 5,
-  },
-  headerTitle: {
-    ...getFontStyle('Montserrat', '500'),
-    fontSize: theme.typography.fontSize.lg,
-  },
-  shareButton: {
-    padding: 5,
-  },
-  editProfileImageSection: {
-    alignItems: 'center',
-    paddingVertical: 20,
-  },
-  profileImageContainer: {
-    width: 120,
-    height: 120,
-    borderRadius: theme.borderRadius.full,
-    overflow: 'hidden',
-    borderWidth: 3,
-    borderColor: 'white',
-  },
-  profileImage: {
-    width: '100%',
-    height: '100%',
-  },
-  changePictureText: {
-    marginTop: 10,
-    fontSize: theme.typography.fontSize.md,
-    ...getFontStyle('Montserrat', '500'),
-  },
-  formContainer: {
-    flex: 1,
-    padding: theme.spacing.lg,
-  },
-  formContentContainer: {
-    paddingBottom: theme.spacing.xl,
-  },
-  inputContainer: {
-    width: "100%",
-    marginBottom: theme.spacing.lg,
-  },
-  label: {
-    ...getFontStyle('Montserrat', '400'),
-    fontSize: theme.typography.fontSize.md,
-    color: theme.colors.text.secondary,
-    marginBottom: 5,
-  },
-  input: {
-    width: "100%",
-    height: 45,
-    borderRadius: theme.borderRadius.md,
-    paddingHorizontal: theme.spacing.lg,
-    backgroundColor: 'white',
-    fontSize: theme.typography.fontSize.sm,
-    color: theme.colors.text.primary,
-    ...getFontStyle('Montserrat', '400'),
-  },
-  button: {
-    backgroundColor: theme.colors.primary,
-    borderRadius: theme.borderRadius.md,
-    paddingHorizontal: theme.components.button.paddingHorizontal,
-    height: theme.components.button.height,
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-  },
-  buttonText: {
-    color: theme.colors.text.inverse,
-    fontSize: theme.typography.fontSize.md,
-    ...getFontStyle('Montserrat', '600'),
-  },
-}));
+const useStyles = createThemedStyles((theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+      paddingBottom: 100,
+    },
+    header: {
+      marginTop: Platform.OS === "android" ? 30 : 0,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      paddingVertical: 15,
+      paddingHorizontal: 15,
+    },
+    backButton: {
+      padding: 5,
+    },
+    headerTitle: {
+      ...getFontStyle("Montserrat", "500"),
+      fontSize: theme.typography.fontSize.lg,
+    },
+    shareButton: {
+      padding: 5,
+    },
+    editProfileImageSection: {
+      alignItems: "center",
+      paddingVertical: 20,
+    },
+    profileImageContainer: {
+      width: 120,
+      height: 120,
+      borderRadius: theme.borderRadius.full,
+      overflow: "hidden",
+      borderWidth: 3,
+      borderColor: "white",
+    },
+    profileImage: {
+      width: "100%",
+      height: "100%",
+    },
+    changePictureText: {
+      marginTop: 10,
+      fontSize: theme.typography.fontSize.md,
+      ...getFontStyle("Montserrat", "500"),
+    },
+    formContainer: {
+      flex: 1,
+      padding: theme.spacing.lg,
+    },
+    formContentContainer: {
+      paddingBottom: theme.spacing.xl,
+    },
+    inputContainer: {
+      width: "100%",
+      marginBottom: theme.spacing.lg,
+    },
+    label: {
+      ...getFontStyle("Montserrat", "400"),
+      fontSize: theme.typography.fontSize.md,
+      color: theme.colors.text.secondary,
+      marginBottom: 5,
+    },
+    input: {
+      width: "100%",
+      height: 45,
+      borderRadius: theme.borderRadius.md,
+      paddingHorizontal: theme.spacing.lg,
+      backgroundColor: "white",
+      fontSize: theme.typography.fontSize.sm,
+      color: theme.colors.text.primary,
+      ...getFontStyle("Montserrat", "400"),
+    },
+    button: {
+      backgroundColor: theme.colors.primary,
+      borderRadius: theme.borderRadius.md,
+      paddingHorizontal: theme.components.button.paddingHorizontal,
+      height: theme.components.button.height,
+      alignItems: "center",
+      justifyContent: "center",
+      width: "100%",
+    },
+    buttonText: {
+      color: theme.colors.text.inverse,
+      fontSize: theme.typography.fontSize.md,
+      ...getFontStyle("Montserrat", "600"),
+    },
+  })
+);
