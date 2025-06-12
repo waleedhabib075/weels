@@ -1,10 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import {
   Dimensions,
   Image,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   SafeAreaView,
@@ -33,6 +34,7 @@ export default function LoginScreen() {
   const router = useRouter();
   const { theme } = useTheme();
   const styles = useStyles();
+  const [keyboardVisible, setKeyboardVisible] = useState(false);
 
   const {
     control,
@@ -60,6 +62,26 @@ export default function LoginScreen() {
     console.log("Password field value:", passwordValue);
   }, [emailValue, passwordValue]);
 
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      "keyboardDidShow",
+      () => {
+        setKeyboardVisible(true);
+      }
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      "keyboardDidHide",
+      () => {
+        setKeyboardVisible(false);
+      }
+    );
+
+    return () => {
+      keyboardDidHideListener.remove();
+      keyboardDidShowListener.remove();
+    };
+  }, []);
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
@@ -77,7 +99,9 @@ export default function LoginScreen() {
         keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 0}
       >
         <View style={styles.mainContent}>
-          <Text style={styles.title}>Finding your Perfect Car</Text>
+          <Text style={styles.title}>
+            Searching, buying and maintaining your perfect used car
+          </Text>
           <Image
             source={require("../assets/images/lamboo.png")}
             style={styles.carImage}

@@ -21,6 +21,12 @@ export default function EditProfileScreen() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [addressLine1, setAddressLine1] = useState("");
+  const [addressLine2, setAddressLine2] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
+  const [country, setCountry] = useState("");
+  const [zipCode, setZipCode] = useState("");
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const { theme } = useTheme();
@@ -123,9 +129,9 @@ export default function EditProfileScreen() {
           <Text style={styles.label}>Address line 1 </Text>
           <TextInput
             style={styles.input}
-            value={email}
-            onChangeText={setEmail}
-            placeholder="address line 1"
+            value={addressLine1}
+            onChangeText={setAddressLine1}
+            placeholder="Address line 1"
             keyboardType="default"
             autoCapitalize="none"
             placeholderTextColor={theme.colors.text.light}
@@ -135,9 +141,9 @@ export default function EditProfileScreen() {
           <Text style={styles.label}>Address line 2 </Text>
           <TextInput
             style={styles.input}
-            value={email}
-            onChangeText={setEmail}
-            placeholder="address line 2"
+            value={addressLine2}
+            onChangeText={setAddressLine2}
+            placeholder="Address line 2"
             keyboardType="default"
             autoCapitalize="none"
             placeholderTextColor={theme.colors.text.light}
@@ -147,8 +153,8 @@ export default function EditProfileScreen() {
           <Text style={styles.label}>City</Text>
           <TextInput
             style={styles.input}
-            value={email}
-            onChangeText={setEmail}
+            value={city}
+            onChangeText={setCity}
             placeholder="City"
             keyboardType="default"
             autoCapitalize="none"
@@ -156,12 +162,12 @@ export default function EditProfileScreen() {
           />
         </View>
         <View style={styles.inputContainer}>
-          <Text style={styles.label}>state</Text>
+          <Text style={styles.label}>State</Text>
           <TextInput
             style={styles.input}
-            value={email}
-            onChangeText={setEmail}
-            placeholder="state"
+            value={state}
+            onChangeText={setState}
+            placeholder="State"
             keyboardType="default"
             autoCapitalize="none"
             placeholderTextColor={theme.colors.text.light}
@@ -171,8 +177,8 @@ export default function EditProfileScreen() {
           <Text style={styles.label}>Country</Text>
           <TextInput
             style={styles.input}
-            value={email}
-            onChangeText={setEmail}
+            value={country}
+            onChangeText={setCountry}
             placeholder="Country"
             keyboardType="default"
             autoCapitalize="none"
@@ -183,8 +189,8 @@ export default function EditProfileScreen() {
           <Text style={styles.label}>Zip Code</Text>
           <TextInput
             style={styles.input}
-            value={email}
-            onChangeText={setEmail}
+            value={zipCode}
+            onChangeText={setZipCode}
             placeholder="Zip Code"
             keyboardType="numeric"
             autoCapitalize="none"
@@ -195,6 +201,14 @@ export default function EditProfileScreen() {
         <TouchableOpacity style={styles.button}>
           <Text style={styles.buttonText}>Update</Text>
         </TouchableOpacity>
+        <View style={styles.inputContainer}>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => router.push("/paymentMethods")}
+          >
+            <Text style={styles.buttonText}>Add Payment Method(s)</Text>
+          </TouchableOpacity>
+        </View>
       </Animated.ScrollView>
     </SafeAreaView>
   );
@@ -256,6 +270,7 @@ const useStyles = createThemedStyles((theme) =>
     inputContainer: {
       width: "100%",
       marginBottom: theme.spacing.lg,
+      gap: 1,
     },
     label: {
       ...getFontStyle("Montserrat", "400"),
@@ -281,6 +296,7 @@ const useStyles = createThemedStyles((theme) =>
       alignItems: "center",
       justifyContent: "center",
       width: "100%",
+      marginBottom: theme.spacing.md, // Added spacing between buttons
     },
     buttonText: {
       color: theme.colors.text.inverse,

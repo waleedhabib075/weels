@@ -1,17 +1,19 @@
-import { Tabs, usePathname } from 'expo-router';
-import React, { useEffect, useState } from 'react';
-import { Platform, Dimensions, View, Keyboard } from 'react-native';
+import { Tabs, usePathname } from "expo-router";
+import React, { useEffect, useState } from "react";
+import { Dimensions, Keyboard, Platform, View } from "react-native";
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { HapticTab } from "@/components/HapticTab";
+import { IconSymbol } from "@/components/ui/IconSymbol";
+import TabBarBackground from "@/components/ui/TabBarBackground";
+import { Colors } from "@/constants/Colors";
+import { useColorScheme } from "@/hooks/useColorScheme";
+import FontAwesome from "@expo/vector-icons/FontAwesome";
 
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 // Import CustomBottomNavigation
-import CustomBottomNavigation from '../components/customBottomNavigation';
+import CustomBottomNavigation from "../components/customBottomNavigation";
 
-const screenWidth = Dimensions.get('window').width;
+const screenWidth = Dimensions.get("window").width;
 const TAB_BAR_WIDTH = screenWidth * 0.9; // 90% of screen width
 const TAB_BAR_MARGIN = (screenWidth - TAB_BAR_WIDTH) / 2; // Center the tab bar
 
@@ -23,13 +25,13 @@ export default function TabLayout() {
   // Handle keyboard visibility
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
-      'keyboardDidShow',
+      "keyboardDidShow",
       () => {
         setKeyboardVisible(true);
       }
     );
     const keyboardDidHideListener = Keyboard.addListener(
-      'keyboardDidHide',
+      "keyboardDidHide",
       () => {
         setKeyboardVisible(false);
       }
@@ -41,7 +43,9 @@ export default function TabLayout() {
     };
   }, []);
 
-  const shouldHideTabs = ["/login", "/signup", "/questionaire"].includes(pathname);
+  const shouldHideTabs = ["/login", "/signup", "/questionaire"].includes(
+    pathname
+  );
 
   // Use our custom navigation instead
   if (!shouldHideTabs) {
@@ -50,41 +54,44 @@ export default function TabLayout() {
         <Tabs
           screenOptions={{
             headerShown: false,
-            tabBarStyle: { display: 'none' } // Hide default tab bar
-          }}>
+            tabBarStyle: { display: "none" }, // Hide default tab bar
+          }}
+        >
           <Tabs.Screen
             name="home"
             options={{
-              title: 'Home',
+              title: "Home",
             }}
           />
           <Tabs.Screen
             name="deals"
             options={{
-              title: 'Deals',
+              title: "Deals",
             }}
           />
           <Tabs.Screen
             name="search"
             options={{
-              title: 'Search',
+              title: "Search",
             }}
           />
           <Tabs.Screen
             name="repair"
             options={{
-              title: 'Repair',
+              title: "Repair",
             }}
           />
           <Tabs.Screen
             name="profile"
             options={{
-              title: 'Profile',
+              title: "Profile",
             }}
           />
         </Tabs>
         {/* Only show navigation when keyboard is not visible on Android */}
-        {!(Platform.OS === 'android' && isKeyboardVisible) && <CustomBottomNavigation />}
+        {!(Platform.OS === "android" && isKeyboardVisible) && (
+          <CustomBottomNavigation />
+        )}
       </View>
     );
   }
@@ -93,45 +100,56 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarBackground: TabBarBackground,
-        tabBarStyle: { display: 'none' } // Always hide the default tabs
-      }}>
+        tabBarStyle: { display: "none" }, // Always hide the default tabs
+      }}
+    >
       <Tabs.Screen
         name="home"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Home",
+          tabBarIcon: ({ color }) => (
+            <FontAwesome name="home" size={24} color="black" />
+          ),
         }}
       />
       <Tabs.Screen
         name="deals"
         options={{
-          title: 'Deals',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="car.fill" color={color} />,
+          title: "Deals",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="car.fill" color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="search"
         options={{
-          title: 'Search',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="magnifyingglass" color={color} />,
+          title: "Search",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="magnifyingglass" color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="repair"
         options={{
-          title: 'Repair',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="wrench.fill" color={color} />,
+          title: "Repair",
+          tabBarIcon: ({ color }) => (
+            <MaterialCommunityIcons name="car-wrench" size={24} color="black" />
+          ),
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="person.fill" color={color} />,
+          title: "Profile",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="person.fill" color={color} />
+          ),
         }}
       />
     </Tabs>

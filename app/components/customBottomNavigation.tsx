@@ -28,11 +28,12 @@ type NavItem = {
   route: string;
 };
 
+// Update the `navItems` array to use the correct icon names
 const navItems: NavItem[] = [
-  { name: "Home", icon: "house.fill", route: "/home" },
+  { name: "Home", icon: "home", route: "/home" },
   { name: "Deals", icon: "directions-car", route: "/deals" },
   { name: "Search", icon: "search", route: "/search" },
-  { name: "Repair", icon: "wrench.fill", route: "/repair" },
+  { name: "Repair", icon: "car-wrench", route: "/repair" },
   { name: "Account", icon: "person", route: "/profile" },
 ];
 
@@ -95,18 +96,22 @@ const CustomBottomNavigation = () => {
   };
 
   // Helper function to convert SF Symbols to Android-compatible names
+  // Correct mappings for `home` and `car-wrench`
   const getIconName = (iosName: string): string => {
-    // If it's already a MaterialIcon name (like 'directions-car'), just return it
+    if (iosName === "home") return "home";
+    if (iosName === "car-wrench") return "car-wrench";
     if (iosName === "directions-car") return "directions-car";
+    if (iosName === "person") return "person";
+    if (iosName === "search") return "search";
+
     if (Platform.OS === "ios") return iosName;
 
-    // Map iOS SF symbols to Android-compatible names
     const iconMap: { [key: string]: string } = {
       "car.fill": "car",
       magnifyingglass: "search",
       "person.fill": "person",
-      "house.fill": "home", // Correct mapping for Home
-      "wrench.fill": "build", // Correct mapping for Repair
+      home: "home", // Correct mapping for Home
+      repair: "car-wrench", // Correct mapping for Repair
     };
 
     return iconMap[iosName] || iosName;
