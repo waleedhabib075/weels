@@ -1,3 +1,6 @@
+import SocialIcons from "@/components/SocialIcons";
+import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
 import React from "react";
 import {
   Dimensions,
@@ -7,7 +10,6 @@ import {
   SafeAreaView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 
@@ -15,42 +17,44 @@ const screenWidth = Dimensions.get("window").width;
 const screenHeight = Dimensions.get("window").height;
 
 export default function HomeScreen() {
+  const router = useRouter();
+
   return (
     <SafeAreaView style={styles.container}>
+      <LinearGradient
+        colors={["#000000", "#1a1a1a", "#ffffff"]}
+        style={styles.heroContainer}
+      >
+        <View style={styles.socialIconsContainer}>
+          <SocialIcons />
+        </View>
+        <View style={styles.heroTextMobile}>
+          <Text style={styles.heroHeadingMobile}>
+            Finding and maintaining{"\n"}
+            your perfect used car
+          </Text>
+        </View>
+        <View style={styles.heroImageContainerMobile}>
+          <Image
+            source={require("../../assets/images/lamboo.png")}
+            style={styles.heroImageMobile}
+            resizeMode="contain"
+          />
+          <Text
+            style={styles.aboutLink}
+            onPress={() => router.push("/aboutWeels")}
+          >
+            About weels
+          </Text>
+        </View>
+      </LinearGradient>
+
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={{ flex: 1 }}
         keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 0}
       >
-        <View style={styles.header}>
-          <Image
-            source={require("../../assets/images/weelzLogo.png")}
-            style={styles.logo}
-            resizeMode="contain"
-          />
-        </View>
-        <View style={styles.mainContent}>
-          <Text style={styles.title}>
-            Searching, buying, and maintaining your perfect used car
-          </Text>
-          <Image
-            source={require("../../assets/images/lamboo.png")}
-            style={styles.carImage}
-            resizeMode="contain"
-          />
-        </View>
-        <View style={styles.buttonsContainer}>
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>Search Cars</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>View Deals</Text>
-          </TouchableOpacity>
-        </View>
-        <View style={styles.featuredCarsContainer}>
-          <Text style={styles.sectionTitle}>Featured Cars</Text>
-          {/* Add carousel or grid here */}
-        </View>
+        {/* Additional content */}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -61,15 +65,43 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#f9f9f9", // Light background
-    paddingHorizontal: screenWidth * 0.05, // 5% of screen width
+    backgroundColor: "#f9f9f9",
+  },
+  heroContainer: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width: screenWidth,
+    height: screenHeight,
+  },
+  heroContentMobile: {
+    marginTop: 20, // Adjusted to move text to the top
+    alignItems: "center",
+  },
+  heroTextMobile: {
+    marginTop: 10, // Positioned text under icons
+    alignItems: "center",
+  },
+  heroHeadingMobile: {
+    fontSize: 32, // Increased font size
+    fontWeight: "bold",
+    textAlign: "center",
+    color: "white",
+  },
+  heroImageContainerMobile: {
+    marginTop: 20,
+    alignItems: "center",
+  },
+  heroImageMobile: {
+    width: "90%", // Increased car image size
+    height: 300, // Adjusted height for better visibility
   },
   header: {
     flexDirection: "row",
     alignItems: "center",
     position: "absolute",
     top: screenHeight * 0.05, // Adjust top position
-    left: screenWidth * 0.05, // Adjust left position
+    left: screenWidth * 0.001, // Adjust left position
   },
   logo: {
     width: screenWidth * 0.15,
@@ -126,5 +158,15 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     marginBottom: screenHeight * 0.02, // 2% of screen height
     color: "#333", // Dark text color
+  },
+  socialIconsContainer: {
+    marginTop: 20,
+    alignItems: "center",
+  },
+  aboutLink: {
+    marginTop: 10,
+    fontSize: 18,
+    color: "#007BFF", // Styled link
+    textDecorationLine: "underline",
   },
 });

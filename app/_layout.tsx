@@ -233,6 +233,7 @@ export default function RootLayout() {
             options={{ headerShown: false }}
           />
           <Stack.Screen name="+not-found" />
+          <Stack.Screen name="aboutWeels" options={{ headerShown: false }} />
         </Stack>
       </CarSearchProvider>
     </ThemeProvider>

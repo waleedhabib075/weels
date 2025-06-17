@@ -1,12 +1,17 @@
 "use client";
-import { MaterialCommunityIcons, MaterialIcons } from "@expo/vector-icons";
-import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
+import {
+  FontAwesome,
+  FontAwesome5,
+  FontAwesome6,
+  MaterialCommunityIcons,
+} from "@expo/vector-icons";
+import React from "react";
 import {
   Linking,
   Pressable,
   StyleSheet,
-  useWindowDimensions,
   View,
+  useWindowDimensions,
 } from "react-native";
 
 export default function SocialIcons() {
@@ -33,11 +38,7 @@ export default function SocialIcons() {
             )
           }
         >
-          <MaterialCommunityIcons
-            name="facebook"
-            size={iconSize}
-            color="blue"
-          />
+          <FontAwesome name="facebook" size={iconSize} color="blue" />
         </Pressable>
         <Pressable
           style={styles.iconButton}
@@ -45,17 +46,13 @@ export default function SocialIcons() {
             Linking.openURL("https://www.instagram.com/weels.usa/")
           }
         >
-          <MaterialCommunityIcons
-            name="instagram"
-            size={iconSize}
-            color="#E4405F"
-          />
+          <FontAwesome name="instagram" size={iconSize} color="#E4405F" />
         </Pressable>
         <Pressable
           style={styles.iconButton}
           onPress={() => Linking.openURL("https://www.tiktok.com/@weels045")}
         >
-          <MaterialIcons name="tiktok" size={iconSize} color="black" />
+          <FontAwesome5 name="tiktok" size={iconSize} color="black" />
         </Pressable>
         <Pressable
           style={styles.iconButton}

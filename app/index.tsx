@@ -1,14 +1,14 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import {
   Dimensions,
   Image,
   Keyboard,
-  KeyboardAvoidingView,
-  Platform,
   SafeAreaView,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -17,6 +17,7 @@ import {
 } from "react-native";
 import { z } from "zod";
 
+import SocialIcons from "@/components/SocialIcons";
 import { getFontStyle } from "@/utils/fontHelper";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
 
@@ -34,6 +35,8 @@ export default function LoginScreen() {
   const router = useRouter();
   const { theme } = useTheme();
   const styles = useStyles();
+  const scrollRef = useRef<ScrollView>(null);
+  const loginRef = useRef<View>(null);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
 
   const {
@@ -53,179 +56,156 @@ export default function LoginScreen() {
     router.replace("/deals");
   };
 
-  // Replace getValues with watch to observe field values
-  const emailValue = watch("email");
-  const passwordValue = watch("password");
-
-  useEffect(() => {
-    console.log("Email field value:", emailValue);
-    console.log("Password field value:", passwordValue);
-  }, [emailValue, passwordValue]);
-
-  useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener(
-      "keyboardDidShow",
-      () => {
-        setKeyboardVisible(true);
+  const scrollToLogin = () => {
+    loginRef.current?.measureLayout(
+      scrollRef.current!.getInnerViewNode(),
+      (_x, y) => {
+        scrollRef.current?.scrollTo({ y, animated: true });
       }
     );
-    const keyboardDidHideListener = Keyboard.addListener(
-      "keyboardDidHide",
-      () => {
-        setKeyboardVisible(false);
-      }
-    );
+  };
 
+  useEffect(() => {
+    const show = Keyboard.addListener("keyboardDidShow", () =>
+      setKeyboardVisible(true)
+    );
+    const hide = Keyboard.addListener("keyboardDidHide", () =>
+      setKeyboardVisible(false)
+    );
     return () => {
-      keyboardDidHideListener.remove();
-      keyboardDidShowListener.remove();
+      show.remove();
+      hide.remove();
     };
   }, []);
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Image
-          source={require("../assets/images/weelzLogo.png")}
-          style={styles.logo}
-          resizeMode="contain"
-        />
-        <Text style={styles.logoText}>weels</Text>
+      <View style={styles.socialIconsContainer}>
+        <SocialIcons />
       </View>
-
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        style={{ flex: 1 }}
-        keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 0}
+      <LinearGradient
+        colors={["#000000", "#1a1a1a", "#ffffff"]}
+        style={styles.heroContainer}
       >
-        <View style={styles.mainContent}>
-          <Text style={styles.title}>
-            Searching, buying and maintaining your perfect used car
-          </Text>
-          <Image
-            source={require("../assets/images/lamboo.png")}
-            style={styles.carImage}
-            resizeMode="contain"
-          />
-        </View>
+        <ScrollView
+          ref={scrollRef}
+          contentContainerStyle={styles.scrollContainer}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View style={styles.header}>
+            <Text style={styles.logoText}>weels</Text>
+          </View>
 
-        <View style={styles.bottomContent}>
-          <View style={styles.inputsContainer}>
-            <Text style={styles.title1}>Email</Text>
-            <Controller
-              control={control}
-              name="email"
-              render={({ field }) => (
-                <View style={styles.inputWrapper}>
-                  <TextInput
-                    style={styles.input}
-                    placeholder="Email"
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                    onChangeText={field.onChange}
-                    value={field.value}
-                    placeholderTextColor={theme.colors.text.light}
-                  />
-                  {errors.email && (
-                    <Text style={styles.errorText}>{errors.email.message}</Text>
-                  )}
-                </View>
-              )}
+          <View style={styles.heroTextMobile}>
+            <Text style={styles.title}>
+              Searching, buying and maintaining your perfect used car
+            </Text>
+          </View>
+
+          <View style={styles.mainContent}>
+            <Image
+              source={require("../assets/images/lamboo.png")}
+              style={styles.carImage}
+              resizeMode="contain"
             />
-            <Text style={styles.title1}>Password</Text>
-            <Controller
-              control={control}
-              name="password"
-              render={({ field }) => (
-                <View style={styles.inputWrapper}>
-                  <TextInput
-                    style={styles.input}
-                    placeholder="Password"
-                    secureTextEntry
-                    onChangeText={field.onChange}
-                    value={field.value}
-                    placeholderTextColor={theme.colors.text.light}
-                  />
-                  {errors.password && (
-                    <Text style={styles.errorText}>
-                      {errors.password.message}
-                    </Text>
-                  )}
+          </View>
 
-                  <View
-                    style={{
-                      flexDirection: "row",
-                      justifyContent: "space-between",
-                      marginTop: theme.spacing.md,
-                    }}
-                  >
-                    <TouchableOpacity
-                      onPress={handleGuestAccess}
-                      style={styles.guestButton}
-                    >
-                      <Text style={styles.guestText}>Scroll as Guest</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={() => router.push("/deals")}
-                      style={styles.forgotPasswordButton}
-                    >
-                      <Text style={styles.forgotPasswordText}>
-                        Forgot Password?
+          <TouchableOpacity
+            style={styles.scrollDownButton}
+            onPress={scrollToLogin}
+          >
+            <Text style={styles.scrollDownText}>↓ Login</Text>
+          </TouchableOpacity>
+
+          <View ref={loginRef} style={styles.bottomContent}>
+            <View style={styles.inputsContainer}>
+              <Text style={styles.title1}>Email</Text>
+              <Controller
+                control={control}
+                name="email"
+                render={({ field }) => (
+                  <View style={styles.inputWrapper}>
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Email"
+                      keyboardType="email-address"
+                      autoCapitalize="none"
+                      onChangeText={field.onChange}
+                      value={field.value}
+                      placeholderTextColor={theme.colors.text.light}
+                    />
+                    {errors.email && (
+                      <Text style={styles.errorText}>
+                        {errors.email.message}
                       </Text>
-                    </TouchableOpacity>
+                    )}
                   </View>
-                </View>
-              )}
-            />
-          </View>
-
-          <View style={styles.buttonsContainer}>
-            <TouchableOpacity
-              onPress={handleSubmit(onSubmit)}
-              style={styles.loginButton}
-            >
-              <Text style={styles.loginButtonText}>Login</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              onPress={() => router.push("/contactInformation")}
-              style={styles.signupButton}
-            >
-              <Text style={styles.signupButtonText}>Sign up</Text>
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.dividerContainer}>
-            <View style={styles.dividerLine} />
-            <Text style={styles.dividerText}>OR</Text>
-            <View style={styles.dividerLine} />
-          </View>
-
-          <View style={styles.socialButtonsContainer}>
-            <TouchableOpacity
-              style={[styles.socialButton, { marginRight: theme.spacing.sm }]}
-            >
-              <Image
-                source={require("../assets/images/google.png")}
-                style={styles.socialLogo}
-                resizeMode="contain"
+                )}
               />
-              <Text style={styles.socialButtonText}>Login with Google</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.socialButton, { marginLeft: theme.spacing.sm }]}
-            >
-              <Image
-                source={require("../assets/images/apple.png")}
-                style={styles.socialLogo}
-                resizeMode="contain"
+              <Text style={styles.title1}>Password</Text>
+              <Controller
+                control={control}
+                name="password"
+                render={({ field }) => (
+                  <View style={styles.inputWrapper}>
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Password"
+                      secureTextEntry
+                      onChangeText={field.onChange}
+                      value={field.value}
+                      placeholderTextColor={theme.colors.text.light}
+                    />
+                    {errors.password && (
+                      <Text style={styles.errorText}>
+                        {errors.password.message}
+                      </Text>
+                    )}
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                        marginTop: theme.spacing.md,
+                      }}
+                    >
+                      <TouchableOpacity
+                        onPress={handleGuestAccess}
+                        style={styles.guestButton}
+                      >
+                        <Text style={styles.guestText}>Scroll as Guest</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={() => router.push("/deals")}
+                        style={styles.forgotPasswordButton}
+                      >
+                        <Text style={styles.forgotPasswordText}>
+                          Forgot Password?
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                )}
               />
-              <Text style={styles.socialButtonText}>Login with Apple</Text>
-            </TouchableOpacity>
+            </View>
+
+            <View style={styles.buttonsContainer}>
+              <TouchableOpacity
+                onPress={handleSubmit(onSubmit)}
+                style={styles.loginButton}
+              >
+                <Text style={styles.loginButtonText}>Login</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={() => router.push("/contactInformation")}
+                style={styles.signupButton}
+              >
+                <Text style={styles.signupButtonText}>Sign up</Text>
+              </TouchableOpacity>
+            </View>
           </View>
-        </View>
-      </KeyboardAvoidingView>
+        </ScrollView>
+      </LinearGradient>
     </SafeAreaView>
   );
 }
@@ -234,56 +214,68 @@ const useStyles = createThemedStyles((theme) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: theme.colors.background,
+      backgroundColor: "#000",
+    },
+    scrollContainer: {
+      paddingBottom: 80,
     },
     header: {
-      marginTop: screenHeight * 0.05, // Dynamic top margin
+      marginTop: screenHeight * 0.05,
       flexDirection: "row",
-      justifyContent: "flex-start", // Align logo to the left
-      alignItems: "flex-start", // Align logo to the top
-      maxHeight: screenHeight * 0.1, // Dynamic max height
-      paddingHorizontal: screenWidth * 0.05, // Dynamic horizontal padding
-      gap: screenWidth * 0.02, // Dynamic gap
-    },
-    logo: {
-      width: screenWidth * 0.08, // Dynamic width based on screen size
-      height: screenWidth * 0.08, // Dynamic height based on screen size
+      justifyContent: "flex-start",
+      alignItems: "flex-start",
+      paddingHorizontal: screenWidth * 0.05,
     },
     logoText: {
       fontSize: theme.typography.fontSize.lg,
       ...getFontStyle("Montserrat", "500"),
     },
-    mainContent: {
-      flex: 1.5,
-      justifyContent: "center",
+    heroContainer: {
+      flex: 1,
+    },
+    heroTextMobile: {
+      marginTop: 20,
       alignItems: "center",
-      paddingHorizontal: screenWidth * 0.05, // Dynamic horizontal padding
-      paddingTop: screenHeight * 0.05, // Adjusted top padding for balance
-      marginBottom: screenHeight * 0.05, // Adjusted bottom margin for balance
+    },
+    mainContent: {
+      marginTop: 10,
+      alignItems: "center",
     },
     title: {
       fontSize: theme.typography.fontSize.xxl,
       ...getFontStyle("Montserrat", "500"),
       lineHeight: 30,
       marginBottom: theme.spacing.md,
-      color: theme.colors.text.primary, // Added color property for clarity
+      color: "#FFFFFF",
+      top: 10,
+      paddingHorizontal: 20,
+      textAlign: "center",
     },
     title1: {
       fontSize: theme.typography.fontSize.sm,
       ...getFontStyle("Montserrat", "500"),
       lineHeight: 15,
-      marginBottom: theme.spacing.md,
+      marginBottom: theme.spacing.sm,
+      color: "#FFFFFF", // <-- Make label text white
     },
+
     carImage: {
-      width: "100%",
-      height: 200,
-      marginBottom: theme.spacing.lg,
+      width: "90%",
+      height: 300,
+    },
+    scrollDownButton: {
+      alignSelf: "center",
+      marginVertical: 20,
+    },
+    scrollDownText: {
+      color: "#fff",
+      fontSize: theme.typography.fontSize.lg,
+      textDecorationLine: "underline",
+      ...getFontStyle("Montserrat", "600"),
     },
     bottomContent: {
-      flex: 2,
-      justifyContent: "flex-end",
-      paddingHorizontal: screenWidth * 0.05, // Dynamic horizontal padding
-      paddingBottom: screenHeight * 0.05, // Adjusted bottom padding for balance
+      paddingHorizontal: screenWidth * 0.05,
+      paddingBottom: screenHeight * 0.05,
     },
     inputsContainer: {
       marginBottom: theme.spacing.md,
@@ -293,12 +285,14 @@ const useStyles = createThemedStyles((theme) =>
     },
     input: {
       width: "100%",
-      height: 40,
+      height: 50,
       borderRadius: theme.borderRadius.md,
       paddingHorizontal: theme.spacing.lg,
-      backgroundColor: "white",
-      fontSize: theme.typography.fontSize.sm,
-      color: theme.colors.text.primary,
+      backgroundColor: "#FFFFFF",
+      fontSize: theme.typography.fontSize.md,
+      color: "#000000",
+      borderWidth: 1,
+      borderColor: "#ccc",
       ...getFontStyle("Montserrat", "400"),
     },
     errorText: {
@@ -310,14 +304,14 @@ const useStyles = createThemedStyles((theme) =>
     guestButton: {
       marginTop: theme.spacing.md,
       alignItems: "flex-start",
-      justifyContent: "center",
     },
     guestText: {
-      color: theme.colors.text.secondary,
+      color: "#FFFFFF", // <-- Make guest link white
       fontSize: theme.typography.fontSize.sm,
       textDecorationLine: "underline",
       ...getFontStyle("Montserrat", "500"),
     },
+
     forgotPasswordButton: {
       alignSelf: "flex-end",
       marginTop: theme.spacing.xs,
@@ -359,49 +353,15 @@ const useStyles = createThemedStyles((theme) =>
       fontSize: theme.typography.fontSize.md,
       ...getFontStyle("Montserrat", "600"),
     },
-    dividerContainer: {
-      flexDirection: "row",
+    socialIconsContainer: {
+      position: "absolute",
+      top: 10,
+      left: 0,
+      right: 0,
+      zIndex: 10,
+      paddingTop: 10,
+      backgroundColor: "#000", // Optional: to match the header bg
       alignItems: "center",
-      marginVertical: theme.spacing.lg,
-    },
-    dividerLine: {
-      flex: 1,
-      height: 1,
-      backgroundColor: theme.colors.border,
-    },
-    dividerText: {
-      width: 50,
-      textAlign: "center",
-      color: theme.colors.text.secondary,
-      fontSize: theme.typography.fontSize.sm,
-      ...getFontStyle("Montserrat", "500"),
-    },
-    socialButtonsContainer: {
-      flexDirection: "row",
-      justifyContent: "space-between",
-      marginTop: theme.spacing.md,
-    },
-    socialButton: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      height: 40,
-      borderRadius: theme.borderRadius.md,
-      borderWidth: 1,
-      borderColor: theme.colors.border,
-      paddingHorizontal: theme.spacing.sm,
-      backgroundColor: theme.colors.background,
-      flex: 1,
-    },
-    socialLogo: {
-      width: 20,
-      height: 20,
-      marginRight: theme.spacing.sm,
-    },
-    socialButtonText: {
-      fontSize: theme.typography.fontSize.xxs,
-      ...getFontStyle("Montserrat", "500"),
-      color: theme.colors.text.primary,
     },
   })
 );

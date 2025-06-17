@@ -1,7 +1,6 @@
 import { getFontStyle } from "@/utils/fontHelper";
 import { Ionicons } from "@expo/vector-icons";
 import { Picker } from "@react-native-picker/picker";
-import axios from "axios";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
@@ -132,12 +131,20 @@ export default function PaymentScreen() {
     };
 
     try {
-      const response = await axios.post(url, requestPayload, {
+      const response = await fetch(url, {
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
+        body: JSON.stringify(requestPayload),
       });
-      return response.data;
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data;
     } catch (error) {
       console.error("Error processing ACH transaction:", error);
       throw error;
