@@ -1,7 +1,7 @@
 import { getFontStyle } from "@/utils/fontHelper";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useRouter } from "expo-router";
-import React from "react";
+import React, { useState } from "react";
 import {
   Image,
   Platform,
@@ -67,6 +67,17 @@ const CarCard: React.FC<CarCardProps> = ({
           style={styles.carImage}
         />
       </View>
+      <View style={styles.cardButtons}>
+        <TouchableOpacity style={styles.previewButton}>
+          <Text style={styles.buttonText}>Preview</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.detailsButton}
+          onPress={() => router.push("/carDetails")}
+        >
+          <Text style={styles.buttonText}>Full Details</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };
@@ -75,22 +86,63 @@ const DealsScreen: React.FC = () => {
   const router = useRouter();
   const { theme } = useTheme();
   const styles = useStyles();
+  const [activeTab, setActiveTab] = useState<"featured" | "your">("featured");
+  const [displayedCars, setDisplayedCars] = useState<Car[]>(cars);
+
+  const handleFavoritePress = (id: number) => {
+    setDisplayedCars((prev) => toggleFavorite(id, prev));
+  };
+
+  const filteredCars =
+    activeTab === "featured"
+      ? displayedCars
+      : displayedCars.filter((c) => c.isFavorite);
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.topContainer}>
-        <View>
-          <Text style={styles.headerText}>Hey John!</Text>
-        </View>
+        <Text style={styles.headerText}>Hey John!</Text>
         <Ionicons name={"heart-outline"} size={20} />
       </View>
 
+      <View style={styles.tabBar}>
+        <TouchableOpacity
+          style={[
+            styles.tabButton,
+            activeTab === "featured" && styles.activeTab,
+          ]}
+          onPress={() => setActiveTab("featured")}
+        >
+          <Text
+            style={[
+              styles.tabText,
+              activeTab === "featured" && styles.activeTabText,
+            ]}
+          >
+            Featured Deals
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.tabButton, activeTab === "your" && styles.activeTab]}
+          onPress={() => setActiveTab("your")}
+        >
+          <Text
+            style={[
+              styles.tabText,
+              activeTab === "your" && styles.activeTabText,
+            ]}
+          >
+            Your Deals
+          </Text>
+        </TouchableOpacity>
+      </View>
+
       <ScrollView style={styles.scrollView}>
-        {cars.map((car) => (
+        {filteredCars.map((car) => (
           <CarCard
             key={car.id}
             car={car}
-            onFavoritePress={() => toggleFavorite}
+            onFavoritePress={handleFavoritePress}
             theme={theme}
             styles={styles}
           />
@@ -120,26 +172,31 @@ const useStyles = createThemedStyles((theme) =>
       fontSize: theme.typography.fontSize.xl,
       ...getFontStyle("Montserrat", "600"),
     },
-    header: {
-      flexDirection: "row",
-      justifyContent: "space-between",
-      alignItems: "center",
-      padding: theme.spacing.lg,
-      backgroundColor: theme.colors.card,
-    },
-    headerTitle: {
-      fontSize: theme.typography.fontSize.lg,
-      ...getFontStyle("Montserrat", "600"),
-      color: theme.colors.primary,
-    },
-    headerRight: {
-      fontSize: theme.typography.fontSize.lg,
-      ...getFontStyle("Montserrat", "500"),
-      color: theme.colors.primary,
-    },
     scrollView: {
       flex: 1,
       padding: theme.spacing.lg,
+    },
+    tabBar: {
+      flexDirection: "row",
+      justifyContent: "center",
+      marginBottom: theme.spacing.md,
+      gap: theme.spacing.md,
+    },
+    tabButton: {
+      paddingVertical: theme.spacing.sm,
+      paddingHorizontal: theme.spacing.md,
+      borderRadius: theme.borderRadius.md,
+      backgroundColor: theme.colors.card,
+    },
+    activeTab: {
+      backgroundColor: theme.colors.primary,
+    },
+    tabText: {
+      ...getFontStyle("Montserrat", "500"),
+      color: theme.colors.text,
+    },
+    activeTabText: {
+      color: theme.colors.onPrimary,
     },
     card: {
       backgroundColor: theme.colors.card,
@@ -153,7 +210,6 @@ const useStyles = createThemedStyles((theme) =>
       height: 40,
       borderRadius: theme.borderRadius.md,
       alignItems: "center",
-      alignContent: "center",
       justifyContent: "center",
       backgroundColor: theme.colors.background,
     },
@@ -179,7 +235,6 @@ const useStyles = createThemedStyles((theme) =>
     carImageCont: {
       marginTop: theme.spacing.md,
       alignItems: "center",
-      alignContent: "center",
       justifyContent: "center",
       backgroundColor: theme.colors.background,
       borderRadius: theme.borderRadius.md,
@@ -201,16 +256,36 @@ const useStyles = createThemedStyles((theme) =>
       backgroundColor: theme.colors.background,
       padding: theme.spacing.sm,
       borderRadius: theme.borderRadius.md,
-      width: "32%",
       justifyContent: "center",
-      textAlign: "center",
-      alignContent: "center",
     },
     priceText: {
-      flex: 1,
       fontSize: theme.typography.fontSize.xs,
       ...getFontStyle("Montserrat", "400"),
-      paddingHorizontal: theme.spacing.xl,
+      textAlign: "center",
+    },
+    cardButtons: {
+      marginTop: theme.spacing.md,
+      flexDirection: "row",
+      justifyContent: "space-between",
+      gap: theme.spacing.md,
+    },
+    previewButton: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+      padding: theme.spacing.sm,
+      borderRadius: theme.borderRadius.md,
+      alignItems: "center",
+    },
+    detailsButton: {
+      flex: 1,
+      backgroundColor: theme.colors.primary,
+      padding: theme.spacing.sm,
+      borderRadius: theme.borderRadius.md,
+      alignItems: "center",
+    },
+    buttonText: {
+      ...getFontStyle("Montserrat", "500"),
+      color: theme.colors.text,
     },
   })
 );

@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   heroTextMobile: {
-    marginTop: 10, // Positioned text under icons
+    marginTop: screenHeight * 0.2, // Adjusted to make text visible
     alignItems: "center",
   },
   heroHeadingMobile: {
@@ -160,7 +160,13 @@ const styles = StyleSheet.create({
     color: "#333", // Dark text color
   },
   socialIconsContainer: {
-    marginTop: 20,
+    position: "absolute",
+    top: screenHeight * 0.03, // Lowered position for better visibility
+    left: 0,
+    right: 0,
+    zIndex: 10,
+    paddingTop: 10,
+    backgroundColor: "#000", // Optional: to match the header bg
     alignItems: "center",
   },
   aboutLink: {

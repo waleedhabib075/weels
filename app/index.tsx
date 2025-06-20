@@ -91,6 +91,10 @@ export default function LoginScreen() {
           ref={scrollRef}
           contentContainerStyle={styles.scrollContainer}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag" // Allow screen to scroll when dragging
+          scrollEnabled={
+            !keyboardVisible || !watch("password") || !watch("email")
+          } // Enable scrolling after entering password
         >
           <View style={styles.header}>
             <Text style={styles.logoText}>weels</Text>
@@ -98,7 +102,7 @@ export default function LoginScreen() {
 
           <View style={styles.heroTextMobile}>
             <Text style={styles.title}>
-              Searching, buying and maintaining your perfect used car
+              Finding and maintaining your perfect used car
             </Text>
           </View>
 
@@ -132,7 +136,7 @@ export default function LoginScreen() {
                       autoCapitalize="none"
                       onChangeText={field.onChange}
                       value={field.value}
-                      placeholderTextColor={theme.colors.text.light}
+                      placeholderTextColor="#000000" // Changed placeholder text color to full black
                     />
                     {errors.email && (
                       <Text style={styles.errorText}>
@@ -154,7 +158,7 @@ export default function LoginScreen() {
                       secureTextEntry
                       onChangeText={field.onChange}
                       value={field.value}
-                      placeholderTextColor={theme.colors.text.light}
+                      placeholderTextColor="#000000" // Changed placeholder text color to full black
                     />
                     {errors.password && (
                       <Text style={styles.errorText}>
@@ -246,9 +250,9 @@ const useStyles = createThemedStyles((theme) =>
       ...getFontStyle("Montserrat", "500"),
       lineHeight: 30,
       marginBottom: theme.spacing.md,
-      color: "#FFFFFF",
-      top: 10,
-      paddingHorizontal: 20,
+      color: "#FFFFFF", // Keep text above car image white
+      top: 30,
+      paddingHorizontal: 0,
       textAlign: "center",
     },
     title1: {
@@ -256,7 +260,7 @@ const useStyles = createThemedStyles((theme) =>
       ...getFontStyle("Montserrat", "500"),
       lineHeight: 15,
       marginBottom: theme.spacing.sm,
-      color: "#FFFFFF", // <-- Make label text white
+      color: "#000000", // Change all other text to full black
     },
 
     carImage: {
@@ -268,7 +272,7 @@ const useStyles = createThemedStyles((theme) =>
       marginVertical: 20,
     },
     scrollDownText: {
-      color: "#fff",
+      color: "#000000", // Change all other text to full black
       fontSize: theme.typography.fontSize.lg,
       textDecorationLine: "underline",
       ...getFontStyle("Montserrat", "600"),
@@ -285,11 +289,11 @@ const useStyles = createThemedStyles((theme) =>
     },
     input: {
       width: "100%",
-      height: 50,
+      height: 40, // Reduced height for thinner input boxes
       borderRadius: theme.borderRadius.md,
       paddingHorizontal: theme.spacing.lg,
       backgroundColor: "#FFFFFF",
-      fontSize: theme.typography.fontSize.md,
+      fontSize: theme.typography.fontSize.sm,
       color: "#000000",
       borderWidth: 1,
       borderColor: "#ccc",
@@ -306,7 +310,7 @@ const useStyles = createThemedStyles((theme) =>
       alignItems: "flex-start",
     },
     guestText: {
-      color: "#FFFFFF", // <-- Make guest link white
+      color: "#000000", // Change all other text to full black
       fontSize: theme.typography.fontSize.sm,
       textDecorationLine: "underline",
       ...getFontStyle("Montserrat", "500"),
@@ -317,7 +321,7 @@ const useStyles = createThemedStyles((theme) =>
       marginTop: theme.spacing.xs,
     },
     forgotPasswordText: {
-      color: theme.colors.text.secondary,
+      color: "#000000", // Change all other text to full black
       fontSize: theme.typography.fontSize.xs,
       ...getFontStyle("Montserrat", "400"),
     },
@@ -336,7 +340,7 @@ const useStyles = createThemedStyles((theme) =>
       marginRight: theme.spacing.sm,
     },
     loginButtonText: {
-      color: "#FFFFFF",
+      color: "#000000", // Change all other text to full black
       fontSize: theme.typography.fontSize.md,
       ...getFontStyle("Montserrat", "600"),
     },
@@ -351,11 +355,12 @@ const useStyles = createThemedStyles((theme) =>
     },
     signupButtonText: {
       fontSize: theme.typography.fontSize.md,
+      color: "#000000", // Change all other text to full black
       ...getFontStyle("Montserrat", "600"),
     },
     socialIconsContainer: {
       position: "absolute",
-      top: 10,
+      top: screenHeight * 0.03, // Lowered position for better visibility
       left: 0,
       right: 0,
       zIndex: 10,

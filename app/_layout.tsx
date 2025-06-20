@@ -234,6 +234,14 @@ export default function RootLayout() {
           />
           <Stack.Screen name="+not-found" />
           <Stack.Screen name="aboutWeels" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="RepairServices"
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="RecommendedShops"
+            options={{ headerShown: false }}
+          />
         </Stack>
       </CarSearchProvider>
     </ThemeProvider>

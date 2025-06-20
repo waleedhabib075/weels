@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 import { useRouter } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -27,11 +28,13 @@ export default function EditProfileScreen() {
   const [state, setState] = useState("");
   const [country, setCountry] = useState("");
   const [zipCode, setZipCode] = useState("");
+  const [carCount, setCarCount] = useState(0);
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const { theme } = useTheme();
   const styles = useStyles();
   const router = useRouter();
+  const navigation = useNavigation();
 
   useEffect(() => {
     Animated.timing(fadeAnim, {
@@ -40,6 +43,15 @@ export default function EditProfileScreen() {
       useNativeDriver: true,
     }).start();
   }, []);
+
+  const handleAddCar = () => {
+    const nextCarNumber = carCount + 1;
+    setCarCount(nextCarNumber);
+    router.push({
+      pathname: "/newcars",
+      params: { carNumber: nextCarNumber },
+    });
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -207,6 +219,9 @@ export default function EditProfileScreen() {
             onPress={() => router.push("/paymentMethods")}
           >
             <Text style={styles.buttonText}>Add Payment Method(s)</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.button} onPress={handleAddCar}>
+            <Text style={styles.buttonText}>Add Car</Text>
           </TouchableOpacity>
         </View>
       </Animated.ScrollView>
