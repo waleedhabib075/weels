@@ -220,8 +220,8 @@ export default function EditProfileScreen() {
           >
             <Text style={styles.buttonText}>Add Payment Method(s)</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.button} onPress={handleAddCar}>
-            <Text style={styles.buttonText}>Add Car</Text>
+          <TouchableOpacity style={styles.addCarButton} onPress={handleAddCar}>
+            <Text style={styles.addCarButtonText}>Add Car</Text>
           </TouchableOpacity>
         </View>
       </Animated.ScrollView>
@@ -317,6 +317,22 @@ const useStyles = createThemedStyles((theme) =>
       color: theme.colors.text.inverse,
       fontSize: theme.typography.fontSize.md,
       ...getFontStyle("Montserrat", "600"),
+    },
+    addCarButton: {
+      backgroundColor: theme.colors.primary,
+      borderRadius: theme.borderRadius.md,
+      paddingHorizontal: theme.components.button.paddingHorizontal,
+      height: theme.components.button.height,
+      alignItems: "center",
+      justifyContent: "center",
+      width: "100%",
+      marginBottom: theme.spacing.md,
+    },
+    addCarButtonText: {
+      color: theme.colors.text.inverse,
+      fontSize: theme.typography.fontSize.md,
+      ...getFontStyle("Montserrat", "600"),
+      textAlign: "center",
     },
   })
 );

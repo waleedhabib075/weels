@@ -32,7 +32,7 @@ const SplashScreen = ({ onAnimationEnd }: { onAnimationEnd: () => void }) => {
   return (
     <View style={styles.container}>
       <Animated.Image
-        source={require("../../assets/images/finallogo.png")}
+        source={require("../../assets/images/lamboo.png")}
         style={[
           styles.logo,
           {

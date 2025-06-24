@@ -1,5 +1,6 @@
 import React from "react";
 import { Image, SafeAreaView, StyleSheet, Text, View } from "react-native";
+import CustomBottomNavigation from "./components/customBottomNavigation";
 
 export default function AboutWeels() {
   return (
@@ -22,6 +23,7 @@ export default function AboutWeels() {
           You're now in control.
         </Text>
       </View>
+      <CustomBottomNavigation />
     </SafeAreaView>
   );
 }

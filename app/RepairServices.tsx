@@ -1,5 +1,12 @@
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import CustomBottomNavigation from "./components/customBottomNavigation";
 
 export default function RepairServices() {
   const router = useRouter();
@@ -27,6 +34,7 @@ export default function RepairServices() {
           </TouchableOpacity>
         ))}
       </View>
+      <CustomBottomNavigation />
     </ScrollView>
   );
 }

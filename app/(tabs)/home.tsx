@@ -1,6 +1,10 @@
 import SocialIcons from "@/components/SocialIcons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
+import { useTheme } from "../../hooks/useTheme";
+
+import theme from "@/constants/theme";
+import { getFontStyle } from "@/utils/fontHelper";
 import React from "react";
 import {
   Dimensions,
@@ -10,42 +14,47 @@ import {
   SafeAreaView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from "react-native";
+import CustomBottomNavigation from "../components/customBottomNavigation";
 
 const screenWidth = Dimensions.get("window").width;
 const screenHeight = Dimensions.get("window").height;
 
 export default function HomeScreen() {
   const router = useRouter();
+  const { theme } = useTheme();
 
   return (
     <SafeAreaView style={styles.container}>
       <LinearGradient
-        colors={["#000000", "#1a1a1a", "#ffffff"]}
+        colors={["#000000", "#000000", "#ffffff"]}
+        locations={[0, 0.5, 1]}
         style={styles.heroContainer}
       >
         <View style={styles.socialIconsContainer}>
           <SocialIcons />
         </View>
-        <View style={styles.heroTextMobile}>
+
+        <View style={styles.heroContentCentered}>
           <Text style={styles.heroHeadingMobile}>
             Finding and maintaining{"\n"}
             your perfect used car
           </Text>
-        </View>
-        <View style={styles.heroImageContainerMobile}>
+
           <Image
             source={require("../../assets/images/lamboo.png")}
             style={styles.heroImageMobile}
             resizeMode="contain"
           />
-          <Text
-            style={styles.aboutLink}
+
+          <TouchableOpacity
+            style={styles.aboutButton}
             onPress={() => router.push("/aboutWeels")}
           >
-            About weels
-          </Text>
+            <Text style={styles.aboutButtonText}>About weels</Text>
+          </TouchableOpacity>
         </View>
       </LinearGradient>
 
@@ -56,6 +65,9 @@ export default function HomeScreen() {
       >
         {/* Additional content */}
       </KeyboardAvoidingView>
+
+      {/* Correct bottom navigation */}
+      <CustomBottomNavigation />
     </SafeAreaView>
   );
 }
@@ -74,28 +86,34 @@ const styles = StyleSheet.create({
     width: screenWidth,
     height: screenHeight,
   },
-  heroContentMobile: {
-    marginTop: 20, // Adjusted to move text to the top
-    alignItems: "center",
-  },
   heroTextMobile: {
-    marginTop: screenHeight * 0.2, // Adjusted to make text visible
+    marginBottom: 20,
+  },
+  heroImageContainerMobile: {
     alignItems: "center",
+    justifyContent: "center",
+    flex: 1,
+    marginTop: 0, // Move image a little above
   },
   heroHeadingMobile: {
-    fontSize: 32, // Increased font size
+    fontSize: 24, // Increased font size
     fontWeight: "bold",
     textAlign: "center",
     color: "white",
   },
-  heroImageContainerMobile: {
-    marginTop: 20,
-    alignItems: "center",
-  },
   heroImageMobile: {
-    width: "90%", // Increased car image size
-    height: 300, // Adjusted height for better visibility
+    width: screenWidth * 0.9,
+    height: 300,
+    marginVertical: 20,
   },
+  heroContentCentered: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    marginTop: screenHeight * 0.1, // Offset below social icons
+  },
+
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -130,7 +148,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-around",
     width: "100%",
     padding: screenWidth * 0.03, // 3% of screen width
-    marginBottom: screenHeight * 0.03, // Add margin from bottom
+    marginBottom: screenHeight * 0.15, // Add margin from bottom
   },
   button: {
     backgroundColor: "#007bff",
@@ -169,10 +187,15 @@ const styles = StyleSheet.create({
     backgroundColor: "#000", // Optional: to match the header bg
     alignItems: "center",
   },
-  aboutLink: {
-    marginTop: 10,
-    fontSize: 18,
-    color: "#007BFF", // Styled link
-    textDecorationLine: "underline",
+  aboutButton: {
+    paddingVertical: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.screenPadding,
+    borderRadius: theme.borderRadius.md,
+    backgroundColor: theme.colors.primary, // Use primary color from theme
+  },
+  aboutButtonText: {
+    color: "#fff", // White font
+    ...getFontStyle("Montserrat", "600"),
+    letterSpacing: 0.5, // Optional: for consistency
   },
 });

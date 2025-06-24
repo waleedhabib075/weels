@@ -1,6 +1,7 @@
 import { RouteProp } from "@react-navigation/native";
 import React, { useState } from "react";
 import { SafeAreaView, StyleSheet, Text, TextInput, View } from "react-native";
+import CustomBottomNavigation from "./components/customBottomNavigation";
 
 interface NewCarsScreenProps {
   route: RouteProp<{ params: { carNumber: number } }, "params">;
@@ -46,6 +47,7 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
           placeholderTextColor="#888"
         />
       </View>
+      <CustomBottomNavigation />
     </SafeAreaView>
   );
 }

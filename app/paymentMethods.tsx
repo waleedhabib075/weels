@@ -18,6 +18,7 @@ import {
   View,
 } from "react-native";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
+import CustomBottomNavigation from "./components/customBottomNavigation";
 
 type PaymentMethod = "paypal" | "stripe" | "card" | "Bank Transfer";
 type PaymentScreen = "methods" | "form";
@@ -577,6 +578,7 @@ export default function PaymentScreen() {
             <Text style={styles.confirmButtonText}>Confirm Payment</Text>
           </TouchableOpacity>
         )}
+      <CustomBottomNavigation />
     </SafeAreaView>
   );
 }

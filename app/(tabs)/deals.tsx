@@ -14,6 +14,7 @@ import {
 } from "react-native";
 import { Car, cars, toggleFavorite } from "../../constants/cars";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import CustomBottomNavigation from "../components/customBottomNavigation";
 
 interface CarCardProps {
   car: Car;
@@ -68,9 +69,9 @@ const CarCard: React.FC<CarCardProps> = ({
         />
       </View>
       <View style={styles.cardButtons}>
-        <TouchableOpacity style={styles.previewButton}>
+        {/* <TouchableOpacity style={styles.previewButton}>
           <Text style={styles.buttonText}>Preview</Text>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <TouchableOpacity
           style={styles.detailsButton}
           onPress={() => router.push("/carDetails")}
@@ -116,7 +117,7 @@ const DealsScreen: React.FC = () => {
           <Text
             style={[
               styles.tabText,
-              activeTab === "featured" && styles.activeTabText,
+              activeTab === "featured" ? styles.activeTabText : null,
             ]}
           >
             Featured Deals
@@ -129,7 +130,7 @@ const DealsScreen: React.FC = () => {
           <Text
             style={[
               styles.tabText,
-              activeTab === "your" && styles.activeTabText,
+              activeTab === "your" ? styles.activeTabText : null,
             ]}
           >
             Your Deals
@@ -148,6 +149,7 @@ const DealsScreen: React.FC = () => {
           />
         ))}
       </ScrollView>
+      <CustomBottomNavigation />
     </SafeAreaView>
   );
 };
@@ -183,20 +185,20 @@ const useStyles = createThemedStyles((theme) =>
       gap: theme.spacing.md,
     },
     tabButton: {
+      flex: 1, // Use flex: 1 for equal width as preview/details buttons
       paddingVertical: theme.spacing.sm,
-      paddingHorizontal: theme.spacing.md,
       borderRadius: theme.borderRadius.md,
-      backgroundColor: theme.colors.card,
-    },
-    activeTab: {
       backgroundColor: theme.colors.primary,
+      alignItems: "center",
+      maxWidth: 150, // Optional: limit max width for better appearance
     },
+    activeTab: {},
     tabText: {
       ...getFontStyle("Montserrat", "500"),
-      color: theme.colors.text,
+      color: "#fff",
     },
     activeTabText: {
-      color: theme.colors.onPrimary,
+      color: "#fff",
     },
     card: {
       backgroundColor: theme.colors.card,
@@ -271,21 +273,24 @@ const useStyles = createThemedStyles((theme) =>
     },
     previewButton: {
       flex: 1,
-      backgroundColor: theme.colors.background,
-      padding: theme.spacing.sm,
-      borderRadius: theme.borderRadius.md,
-      alignItems: "center",
-    },
-    detailsButton: {
-      flex: 1,
       backgroundColor: theme.colors.primary,
       padding: theme.spacing.sm,
       borderRadius: theme.borderRadius.md,
       alignItems: "center",
+      minWidth: 0,
+    },
+    detailsButton: {
+      flex: 1,
+      marginHorizontal: 60,
+      backgroundColor: theme.colors.primary,
+      padding: theme.spacing.sm,
+      borderRadius: theme.borderRadius.md,
+      alignItems: "center",
+      minWidth: 0,
     },
     buttonText: {
-      ...getFontStyle("Montserrat", "500"),
-      color: theme.colors.text,
+      ...getFontStyle("Montserrat", "600"),
+      color: "#fff",
     },
   })
 );

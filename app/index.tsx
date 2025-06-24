@@ -49,11 +49,11 @@ export default function LoginScreen() {
   });
 
   const onSubmit = async (data: LoginForm) => {
-    router.replace("/deals");
+    router.replace("/home"); // Redirect to Home after login
   };
 
   const handleGuestAccess = () => {
-    router.replace("/deals");
+    router.replace("/home"); // Redirect to Home for guest access
   };
 
   const scrollToLogin = () => {
@@ -340,7 +340,7 @@ const useStyles = createThemedStyles((theme) =>
       marginRight: theme.spacing.sm,
     },
     loginButtonText: {
-      color: "#000000", // Change all other text to full black
+      color: "#fff", // Changed to white for contrast on blue button
       fontSize: theme.typography.fontSize.md,
       ...getFontStyle("Montserrat", "600"),
     },

@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
+import CustomBottomNavigation from "./components/customBottomNavigation";
 
 export default function RecommendedShops() {
   const shops = [
@@ -27,6 +28,8 @@ export default function RecommendedShops() {
           </View>
         ))}
       </View>
+            <CustomBottomNavigation />
+      
     </ScrollView>
   );
 }
