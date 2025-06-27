@@ -13,6 +13,10 @@ import {
   TouchableOpacity,
   View,
   ActivityIndicator,
+  StyleProp,
+  ViewStyle,
+  TextStyle,
+  ImageStyle,
 } from "react-native"
 import { getSupabaseClient } from "../config/supabase"
 
@@ -151,33 +155,26 @@ export default function HomeScreen() {
           </View>
         </LinearGradient>
 
-        {/* About Section */}
-        <View style={styles.section}>
-          <Text style={styles.sectionHeading}>About weels</Text>
-          <View style={styles.imageContainer}>
-            <Image source={require("../assets/images/car.png")} style={styles.aboutImage} resizeMode="contain" />
-          </View>
-        </View>
-
         {/* Our Mission Section */}
         <View style={styles.section}>
           <Text style={styles.sectionHeading}>Our Mission</Text>
+          <View style={styles.imageContainer}>
+            <Image source={require("../assets/images/car.png")} style={styles.aboutImage} resizeMode="contain" />
+          </View>
           <View style={styles.textContainer}>
             <Text style={styles.paragraph}>
-              <Text style={styles.bold}>weels</Text> is on a mission to change your car experience.{"\n\n"}
-              We're committed to:
+              <Text style={styles.bold}>weels</Text> is on a mission to empower car owners.
             </Text>
-
-            <View style={styles.bulletList}>
-              <Text style={styles.bulletItem}>• Honesty, trust, and transparency</Text>
-              <Text style={styles.bulletItem}>• A holistic approach during the life of your car</Text>
-            </View>
-
             <Text style={styles.paragraph}>
-              A car is your lifeline to work, school, and all of your daily activities — and a significant expense.
+              A car is your lifeline to work, school, and your daily activities.
             </Text>
-
-            <Text style={styles.boldParagraph}>You deserve better.</Text>
+            <Text style={styles.paragraph}>
+              It should be reliable, low cost, attractive, and fun.
+            </Text>
+            <Text style={styles.paragraph}>
+              We'll look out for your best interest in buying and maintaining your car.
+            </Text>
+            <Text style={styles.boldParagraph}>"OCCUPY BIG AUTO"</Text>
           </View>
         </View>
 
@@ -248,7 +245,7 @@ const styles = StyleSheet.create({
   // Hero Section
   heroContainer: {
     width: "100%",
-    minHeight: isDesktop ? SCREEN_HEIGHT * 0.4 : SCREEN_HEIGHT * 1.0,
+    minHeight: isDesktop ? SCREEN_HEIGHT * 0.3 : SCREEN_HEIGHT * 1.0,
     paddingHorizontal: scalePadding(16),
     justifyContent: "center",
     paddingTop: isDesktop ? 0 : 15,
@@ -268,7 +265,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "flex-start",
     alignSelf: "center",
-    paddingTop: 40,
+    paddingTop: 30,
   },
   heroTextMobile: {
     width: "100%",
@@ -280,7 +277,7 @@ const styles = StyleSheet.create({
   },
   heroTextDesktop: {
     width: "100%",
-    fontSize: scaleFont(50),
+    fontSize: scaleFont(40),
     alignItems: "flex-start",
     paddingHorizontal: 20,
     marginTop: 60,
@@ -319,24 +316,24 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   heroImageMobile: {
-    width: "90%",
+    width: "100%",
+    maxWidth: 500,
     height: undefined,
     aspectRatio: 1.5,
-    maxHeight: 300,
     resizeMode: "contain",
   },
   heroImageDesktop: {
-    width: "80%",
+    width: "100%",
+    maxWidth: 600,
     height: undefined,
-    aspectRatio: 4,
-    maxHeight: 450,
+    aspectRatio: 1.5,
     resizeMode: "contain",
   },
 
   // Sections
   section: {
     paddingHorizontal: scalePadding(16),
-    paddingVertical: scalePadding(40),
+    paddingVertical: scalePadding(60),
     backgroundColor: "#fff",
     alignItems: "center",
   },
@@ -464,3 +461,4 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
 })
+

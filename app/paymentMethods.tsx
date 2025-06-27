@@ -46,6 +46,15 @@ export default function PaymentScreen() {
   const [accountNumber, setAccountNumber] = useState("");
   const [routingNumber, setRoutingNumber] = useState("");
   const [accountType, setAccountType] = useState("checking"); // Default to checking
+  
+  // Billing Address states
+  const [billingFirstName, setBillingFirstName] = useState("");
+  const [billingLastName, setBillingLastName] = useState("");
+  const [billingAddress, setBillingAddress] = useState("");
+  const [billingCity, setBillingCity] = useState("");
+  const [billingState, setBillingState] = useState("");
+  const [billingZip, setBillingZip] = useState("");
+  const [billingCountry, setBillingCountry] = useState("United States");
 
   // Handle keyboard visibility
   useEffect(() => {
@@ -86,6 +95,43 @@ export default function PaymentScreen() {
     ]);
   };
 
+  const handleBankTransferSubmit = async () => {
+    if (!termsAccepted) {
+      Alert.alert("Error", "Please accept the terms and conditions");
+      return;
+    }
+
+    // Validate all required fields
+    if (!accountHolderName || !accountNumber || !routingNumber || !billingFirstName || 
+        !billingLastName || !billingAddress || !billingCity || !billingState || !billingZip || !billingCountry) {
+      Alert.alert("Error", "Please fill in all required fields");
+      return;
+    }
+
+    try {
+      // Get the amount from the plan (currently hardcoded as $50.00 in the UI)
+      // Remove any non-numeric characters except decimal point
+      const amount = "50.00".replace(/[^0-9.]/g, '');
+      
+      await processACHTransaction({
+        accountType,
+        routingNumber,
+        accountNumber,
+        nameOnAccount: accountHolderName,
+        firstName: billingFirstName,
+        lastName: billingLastName,
+        address: billingAddress,
+        city: billingCity,
+        state: billingState,
+        zip: billingZip,
+        country: billingCountry,
+      }, amount);
+      handleConfirmPayment();
+    } catch (error) {
+      console.error("Bank transfer error:", error);
+      Alert.alert("Error", "Failed to process bank transfer. Please try again.");
+    }
+  };
   const processACHTransaction = async (bankAccountDetails: {
     accountType: string;
     routingNumber: string;
@@ -98,18 +144,18 @@ export default function PaymentScreen() {
     state: string;
     zip: string;
     country: string;
-  }) => {
+  }, amount: string) => {
     const url = "https://api.authorize.net/xml/v1/request.api";
     const requestPayload = {
       createTransactionRequest: {
         merchantAuthentication: {
-          name: "API_LOGIN_ID",
-          transactionKey: "API_TRANSACTION_KEY",
+          name: process.env.AUTHORIZE_NET_API_LOGIN_ID,
+          transactionKey: process.env.AUTHORIZE_NET_API_TRANSACTION_KEY,
         },
         refId: "123456",
         transactionRequest: {
           transactionType: "authCaptureTransaction",
-          amount: "5",
+          amount,
           payment: {
             bankAccount: {
               accountType: bankAccountDetails.accountType,
@@ -491,6 +537,88 @@ export default function PaymentScreen() {
             onChangeText={setAccountNumber}
           />
 
+          <Text style={[styles.sectionTitle, {marginTop: 20}]}>Billing Address</Text>
+          
+          <View style={styles.rowInputs}>
+            <View style={styles.halfInput}>
+              <Text style={styles.formLabel}>First Name</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="First Name"
+                value={billingFirstName}
+                onChangeText={setBillingFirstName}
+              />
+            </View>
+            <View style={styles.halfInput}>
+              <Text style={styles.formLabel}>Last Name</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="Last Name"
+                value={billingLastName}
+                onChangeText={setBillingLastName}
+              />
+            </View>
+          </View>
+
+          <Text style={styles.formLabel}>Address</Text>
+          <TextInput
+            style={styles.textInput}
+            placeholder="Street Address"
+            value={billingAddress}
+            onChangeText={setBillingAddress}
+          />
+
+          <View style={styles.rowInputs}>
+            <View style={[styles.halfInput, {marginRight: 10}]}>
+              <Text style={styles.formLabel}>City</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="City"
+                value={billingCity}
+                onChangeText={setBillingCity}
+              />
+            </View>
+            <View style={[styles.halfInput, {marginLeft: 10}]}>
+              <Text style={styles.formLabel}>State</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="State"
+                value={billingState}
+                onChangeText={setBillingState}
+              />
+            </View>
+          </View>
+
+
+          <View style={styles.rowInputs}>
+            <View style={[styles.halfInput, {marginRight: 10}]}>
+              <Text style={styles.formLabel}>ZIP Code</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="ZIP Code"
+                keyboardType="number-pad"
+                value={billingZip}
+                onChangeText={setBillingZip}
+              />
+            </View>
+            <View style={[styles.halfInput, {marginLeft: 10}]}>
+              <Text style={styles.formLabel}>Country</Text>
+              <View style={styles.dropdownWrapper}>
+                <Picker
+                  selectedValue={billingCountry}
+                  onValueChange={(itemValue) => setBillingCountry(itemValue)}
+                  style={styles.dropdown}
+                >
+                  <Picker.Item label="United States" value="United States" />
+                  <Picker.Item label="Canada" value="Canada" />
+                  <Picker.Item label="United Kingdom" value="United Kingdom" />
+                  <Picker.Item label="Australia" value="Australia" />
+                  <Picker.Item label="Other" value="Other" />
+                </Picker>
+              </View>
+            </View>
+          </View>
+
           <View style={styles.termsContainer}>
             <Pressable
               style={styles.checkbox}
@@ -633,6 +761,13 @@ const useStyles = createThemedStyles((theme) =>
       fontSize: theme.typography.fontSize.md,
       ...getFontStyle("Montserrat", "600"),
     },
+    sectionTitle: {
+      fontSize: 18,
+      fontWeight: '600',
+      color: theme.colors.text,
+      marginTop: 20,
+      marginBottom: 15,
+    },
     detailsCard: {
       marginHorizontal: 20,
       backgroundColor: theme.colors.card,
@@ -744,7 +879,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     confirmButton: {
       position: "absolute",
-      bottom: 20,
+      bottom:100,
       left: 20,
       right: 20,
       backgroundColor: theme.colors.primary,
@@ -861,6 +996,6 @@ const useStyles = createThemedStyles((theme) =>
       borderWidth: 0,
       color: theme.colors.text.primary,
       ...getFontStyle("Montserrat", "normal"),
-    },
+    }
   })
 );
