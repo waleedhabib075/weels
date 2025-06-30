@@ -35,6 +35,7 @@ const navItems: NavItem[] = [
   { name: "Search", icon: "search", route: "/search" },
   { name: "Repair", icon: "car-wrench", route: "/repair" },
   { name: "Account", icon: "person", route: "/profile" },
+  { name: "Blog", icon: "blog", route: "/blog" },
 ];
 
 const CustomBottomNavigation = () => {
@@ -84,6 +85,7 @@ const CustomBottomNavigation = () => {
     | "/search"
     | "/repair"
     | "/profile"
+    | "/blog"
     | string;
 
   const handleNavigation = (route: AppRoute) => {
@@ -103,6 +105,7 @@ const CustomBottomNavigation = () => {
     if (iosName === "directions-car") return "directions-car";
     if (iosName === "person") return "person";
     if (iosName === "search") return "search";
+    if (iosName === "blog") return "blog";
 
     if (Platform.OS === "ios") return iosName;
 
@@ -112,6 +115,7 @@ const CustomBottomNavigation = () => {
       "person.fill": "person",
       home: "home", // Correct mapping for Home
       repair: "car-wrench", // Correct mapping for Repair
+      blog: "blog",
     };
 
     return iconMap[iosName] || iosName;
@@ -174,11 +178,11 @@ const styles = StyleSheet.create({
   },
   navigationBar: {
     flexDirection: "row",
-    justifyContent: "space-evenly",
+    justifyContent: "space-around",
     alignItems: "center",
     borderRadius: 20,
     height: 60,
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
     width: "100%",
   },
   iconsContainer: {

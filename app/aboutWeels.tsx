@@ -14,14 +14,36 @@ export default function AboutWeels() {
             resizeMode="contain"
           />
         </View>
-        <Text style={styles.text}>
-          weels is on a mission to empower car owners.{"\n\n"}A car is your
-          lifeline to work, school, and your daily activities.{"\n\n"}
-          It should be reliable, low cost, attractive, and fun.{"\n\n"}
-          we'el look out for your best interest in buying and maintaining your
-          car.{"\n\n"}
-          You're now in control.
-        </Text>
+        <View style={styles.textContainer}>
+          <Text style={styles.paragraph}>
+            <Text style={styles.bold}>weels</Text> is on a mission to empower
+            car owners.
+          </Text>
+          <Text style={styles.paragraph}>
+            A car is your lifeline to work, school, and your daily activities.
+          </Text>
+          <Text style={styles.paragraph}>
+            It should be reliable, low cost, attractive, and fun.
+          </Text>
+          <Text style={styles.paragraph}>
+            We'll look out for your best interest in buying and maintaining your
+            car by
+          </Text>
+          <View style={styles.bulletList}>
+            <Text style={styles.bulletItem}>
+              • searching for a car that meets your needs, is reliable and
+              maintainable, and a good value, and
+            </Text>
+            <Text style={styles.bulletItem}>
+              • informing you of needed repairs and maintenance and guiding you
+              to trustworthy service.
+            </Text>
+          </View>
+          <Text style={styles.paragraph}>
+            Join our Mailing List to see how we plan to{" "}
+            <Text style={styles.bold}>"OCCUPY BIG AUTO"</Text>
+          </Text>
+        </View>
       </View>
       <CustomBottomNavigation />
     </SafeAreaView>
@@ -54,11 +76,31 @@ const styles = StyleSheet.create({
     color: "#222",
     zIndex: 2,
   },
-  text: {
+  textContainer: {
+    width: "100%",
+    alignItems: "flex-start",
+    marginTop: 8,
+  },
+  paragraph: {
     fontSize: 16,
     color: "#333",
-    textAlign: "center",
-    marginTop: 8,
+    textAlign: "left",
+    marginBottom: 12,
+    lineHeight: 22,
+  },
+  bold: {
+    fontWeight: "bold",
+  },
+  bulletList: {
+    paddingLeft: 10,
+    marginBottom: 12,
+  },
+  bulletItem: {
+    fontSize: 16,
+    color: "#333",
+    textAlign: "left",
+    marginBottom: 8,
+    lineHeight: 22,
   },
   imageContainer: {
     alignItems: "center",

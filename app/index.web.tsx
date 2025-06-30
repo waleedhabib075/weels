@@ -172,9 +172,19 @@ export default function HomeScreen() {
               It should be reliable, low cost, attractive, and fun.
             </Text>
             <Text style={styles.paragraph}>
-              We'll look out for your best interest in buying and maintaining your car.
+              We'll look out for your best interest in buying and maintaining your car by
             </Text>
-            <Text style={styles.boldParagraph}>"OCCUPY BIG AUTO"</Text>
+            <View style={styles.bulletList}>
+              <Text style={styles.bulletItem}>
+                • searching for a car that meets your needs, is reliable and maintainable, and a good value, and
+              </Text>
+              <Text style={styles.bulletItem}>
+                • informing you of needed repairs and maintenance and guiding you to trustworthy service.
+              </Text>
+            </View>
+            <Text style={styles.paragraph}>
+              Join our Mailing List to see how we plan to <Text style={styles.bold}>"OCCUPY BIG AUTO"</Text>
+            </Text>
           </View>
         </View>
 
