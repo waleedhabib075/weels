@@ -2,7 +2,7 @@
 
 import { getFontStyle } from "@/utils/fontHelper";
 import { Ionicons } from "@expo/vector-icons";
-import React from "react";
+import React, { useState, useCallback } from "react";
 import {
   Platform,
   SafeAreaView,
@@ -12,10 +12,21 @@ import {
 } from "react-native";
 import WebView from "react-native-webview";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import { useFocusEffect } from "@react-navigation/native";
 
 const BlogScreen: React.FC = () => {
   const { theme } = useTheme();
   const styles = useStyles();
+
+    // State to force WebView reload by changing the URI
+  const [nocache, setNocache] = useState(Date.now());
+
+    // Refresh the nocache value when the screen is focused to prevent caching issues
+  useFocusEffect(
+    useCallback(() => {
+      setNocache(Date.now());
+    }, [])
+  );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -25,7 +36,7 @@ const BlogScreen: React.FC = () => {
       </View>
       <View style={styles.webviewContainer}>
         <WebView
-          source={{ uri: "https://micarbuddy.com/" }}
+          source={{ uri: `https://micarbuddy.com/?nocache=${nocache}` }}
           style={styles.webview}
         />
       </View>

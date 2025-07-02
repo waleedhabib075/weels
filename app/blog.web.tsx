@@ -1,31 +1,37 @@
-"use client"
-import Layout from "@/components/layout"
-import { useEffect } from "react"
-import { Dimensions, Platform, StyleSheet, View } from "react-native"
-import WebView from "react-native-webview"
-import Footer from "../components/footer"
+"use client";
+
+import Layout from "@/components/layout";
+import Footer from "../components/footer";
+import { useEffect, useState } from "react";
+import { Dimensions, Platform, StyleSheet, View } from "react-native";
+import WebView from "react-native-webview";
+
 export const options = {
   headerShown: false,
-}
-// Get device dimensions for scaling
-const { height: SCREEN_HEIGHT } = Dimensions.get("window")
+};
+
+const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
 export default function blog() {
-  useEffect(() => {
-    console.log("Blog page loaded")
-  }, [])
+    // State to force iframe/WebView reload by changing the URI
+  const [nocache, setNocache] = useState(Date.now());
 
-  // Always show web layout if in browser, regardless of screen size
+  useEffect(() => {
+        // Update nocache to a new timestamp to prevent caching issues
+    setNocache(Date.now()); // set once when page loads
+    console.log("Blog page loaded");
+  }, []);
+
   if (typeof window !== "undefined" && Platform.OS === "web") {
     return (
       <Layout>
         <View style={styles.container}>
           <View style={styles.webviewContainer}>
             <iframe
-              src="https://micarbuddy.com/"
+              src={`https://micarbuddy.com/?nocache=${nocache}`}
               style={{
                 width: "100%",
-                height: SCREEN_HEIGHT - 120, // Adjust height to account for header
+                height: SCREEN_HEIGHT - 120,
                 border: "none",
               }}
               frameBorder="0"
@@ -33,20 +39,23 @@ export default function blog() {
           </View>
         </View>
       </Layout>
-    )
+    );
   }
 
-  // Mobile app layout (native app)
+  // Mobile fallback (native app)
   return (
     <Layout>
       <View style={styles.container}>
         <View style={styles.webviewContainer}>
-          <WebView source={{ uri: "https://micarbuddy.com/" }} style={styles.webview} />
+          <WebView
+            source={{ uri: `https://micarbuddy.com/?nocache=${nocache}` }}
+            style={styles.webview}
+          />
         </View>
         <Footer />
       </View>
     </Layout>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
@@ -60,10 +69,10 @@ const styles = StyleSheet.create({
   },
   webview: {
     width: "100%",
-    height: SCREEN_HEIGHT - 120, // Adjust from 80 to 120
+    height: SCREEN_HEIGHT - 120,
   },
   iframe: {
     width: "100%",
     height: SCREEN_HEIGHT - 80,
   },
-})
+});
