@@ -228,6 +228,7 @@ export default function RootLayout() {
           <Stack.Screen name="questions" options={{ headerShown: false }} />
           <Stack.Screen name="carDetails" options={{ headerShown: false }} />
           <Stack.Screen name="forgotpass" options={{ headerShown: false }} />
+          <Stack.Screen name="newCarDetails" options={{ headerShown: false }} />
           <Stack.Screen
             name="accountTypeTest"
             options={{ headerShown: false }}

@@ -93,6 +93,12 @@ export default function TabLayout() {
               title: "Blog",
             }}
           />
+          <Tabs.Screen
+            name="mycar"
+            options={{
+              title: "My Car",
+            }}
+          />
         </Tabs>
         {/* Only show navigation when keyboard is not visible on Android */}
         {!(Platform.OS === "android" && isKeyboardVisible) && (
@@ -164,6 +170,15 @@ export default function TabLayout() {
           title: "Blog",
           tabBarIcon: ({ color }) => (
             <IconSymbol size={28} name="blog" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="mycar"
+        options={{
+          title: "My Car",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="car.fill" color={color} />
           ),
         }}
       />

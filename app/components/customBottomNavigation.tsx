@@ -13,7 +13,7 @@ import {
 } from "react-native";
 
 const screenWidth = Dimensions.get("window").width;
-const NAVIGATION_BAR_WIDTH = screenWidth * 0.9; // 90% of screen width
+const NAVIGATION_BAR_WIDTH = Math.min(screenWidth * 0.98, 500); // Slightly wider and with max width
 const NAVIGATION_BAR_MARGIN = (screenWidth - NAVIGATION_BAR_WIDTH) / 2; // Center the navigation bar
 
 // Highlight color for the selected icon
@@ -31,11 +31,11 @@ type NavItem = {
 // Update the `navItems` array to use the correct icon names
 const navItems: NavItem[] = [
   { name: "Home", icon: "home", route: "/home" },
-  { name: "Deals", icon: "directions-car", route: "/deals" },
+  { name: "Deals", icon: "local-offer", route: "/deals" },
   { name: "Search", icon: "search", route: "/search" },
-  { name: "Repair", icon: "car-wrench", route: "/repair" },
+  { name: "My Car", icon: "directions-car", route: "/mycar" },
   { name: "Account", icon: "person", route: "/profile" },
-  { name: "Blog", icon: "blog", route: "/blog" },
+  { name: "Blog", icon: "article", route: "/blog" },
 ];
 
 const CustomBottomNavigation = () => {
@@ -83,7 +83,7 @@ const CustomBottomNavigation = () => {
     | "/home"
     | "/deals"
     | "/search"
-    | "/repair"
+    | "/mycar"
     | "/profile"
     | "/blog"
     | string;
@@ -160,12 +160,12 @@ const CustomBottomNavigation = () => {
 const styles = StyleSheet.create({
   container: {
     position: "absolute",
-    bottom: 20,
+    bottom: 10,
     left: NAVIGATION_BAR_MARGIN,
-    width: NAVIGATION_BAR_WIDTH,
+    right: NAVIGATION_BAR_MARGIN,
     alignItems: "center",
     backgroundColor: "#FFFFFF",
-    borderRadius: 20,
+    borderRadius: 16,
     shadowColor: "#000",
     shadowOffset: {
       width: 0,
@@ -174,31 +174,45 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 5,
-    zIndex: 999, // Ensure it's above other components
+    zIndex: 999,
+    width: NAVIGATION_BAR_WIDTH,
+    alignSelf: 'center',
   },
   navigationBar: {
     flexDirection: "row",
-    justifyContent: "space-around",
+    justifyContent: "space-between",
     alignItems: "center",
-    borderRadius: 20,
-    height: 60,
-    paddingHorizontal: 10,
+    borderRadius: 16,
+    height: 56,
+    paddingHorizontal: 2,
     width: "100%",
   },
   iconsContainer: {
     flexDirection: "row",
-    justifyContent: "space-evenly",
+    justifyContent: "space-between",
+    alignItems: "center",
     flex: 1,
+    paddingHorizontal: 2,
   },
   iconButton: {
     alignItems: "center",
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    justifyContent: 'center',
+    flex: 1,
+    paddingVertical: 4,
+    minWidth: 36,
+    maxWidth: 70,
   },
   iconText: {
     color: "#555555",
-    fontSize: 11,
-    marginTop: 4,
+    fontSize: 9,
+    marginTop: 2,
+    textAlign: 'center',
+    includeFontPadding: false,
+  },
+  icon: {
+    width: 20,
+    height: 20,
+    marginBottom: 1,
   },
 });
 
