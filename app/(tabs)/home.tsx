@@ -1,4 +1,4 @@
-import SocialIcons from "@/components/SocialIcons";
+import SocialIconsMobile from "@/components/SocialIconMobile";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { useTheme } from "../../hooks/useTheme";
@@ -28,13 +28,18 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Weelz Logo Header */}
+      
+      
       <LinearGradient
         colors={["#000000", "#000000", "#ffffff"]}
         locations={[0, 0.5, 1]}
         style={styles.heroContainer}
       >
         <View style={styles.socialIconsContainer}>
-          <SocialIcons />
+          <SocialIconsMobile />
+
+         r
         </View>
 
         <View style={styles.heroContentCentered}>
@@ -48,6 +53,7 @@ export default function HomeScreen() {
             style={styles.heroImageMobile}
             resizeMode="contain"
           />
+           
 
           <TouchableOpacity
             style={styles.aboutButton}
@@ -66,6 +72,8 @@ export default function HomeScreen() {
         {/* Additional content */}
       </KeyboardAvoidingView>
 
+      
+
       {/* Correct bottom navigation */}
       <CustomBottomNavigation />
     </SafeAreaView>
@@ -73,11 +81,29 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  logoAndTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    marginVertical: 10,
+    paddingLeft: 20,
+    width: '100%',
+  },
+  logo: {
+    width: 40,
+    height: 40,
+    marginRight: 0,
+  },
+  weelsText: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: 'white',
+  },
   container: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#f9f9f9",
+    backgroundColor: "#fff",
   },
   heroContainer: {
     position: "absolute",
@@ -88,6 +114,7 @@ const styles = StyleSheet.create({
   },
   heroTextMobile: {
     marginBottom: 20,
+    color: 'white',
   },
   heroImageContainerMobile: {
     alignItems: "center",
@@ -98,7 +125,7 @@ const styles = StyleSheet.create({
   heroHeadingMobile: {
     fontSize: 24, // Increased font size
     fontWeight: "bold",
-    textAlign: "center",
+    textAlign: "left",
     color: "white",
   },
   heroImageMobile: {
@@ -110,7 +137,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    paddingHorizontal: 20,
+    paddingHorizontal: 0,
     marginTop: screenHeight * 0.1, // Offset below social icons
   },
 
@@ -121,10 +148,7 @@ const styles = StyleSheet.create({
     top: screenHeight * 0.05, // Adjust top position
     left: screenWidth * 0.001, // Adjust left position
   },
-  logo: {
-    width: screenWidth * 0.15,
-    height: screenHeight * 0.05,
-  },
+ 
   mainContent: {
     flex: 1,
     justifyContent: "center",
@@ -185,7 +209,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
     paddingTop: 10,
     backgroundColor: "#000", // Optional: to match the header bg
-    alignItems: "center",
+    alignItems: "flex-start",
   },
   aboutButton: {
     paddingVertical: theme.spacing.sm,

@@ -83,11 +83,38 @@ export default function Header() {
     }
   };
 
-  const scrollToMailingList = () => {
-    if (Platform.OS === "web") {
-      window.location.hash = "#mailingList";
+  const scrollToMailingList = async () => {
+    if (pathname !== "/") {
+      try {
+        // If not on home page, navigate to home first
+        await router.replace("/");
+        // Small delay to ensure the page has loaded
+        setTimeout(() => {
+          if (Platform.OS === "web") {
+            window.location.hash = "#mailingList";
+            // Smooth scroll to the element
+            const element = document.getElementById('mailingList');
+            if (element) {
+              element.scrollIntoView({ behavior: 'smooth' });
+            }
+          } else {
+            router.push("/#mailingList");
+          }
+        }, 100);
+      } catch (error) {
+        console.error("Error navigating to home page:", error);
+      }
     } else {
-      router.push("/#mailingList");
+      // Already on home page, just scroll to the section
+      if (Platform.OS === "web") {
+        window.location.hash = "#mailingList";
+        const element = document.getElementById('mailingList');
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        router.push("/#mailingList");
+      }
     }
   };
 

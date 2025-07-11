@@ -48,7 +48,26 @@ export default function WebLayout({ children }: { children: React.ReactNode }) {
 
         <Pressable
           style={styles.earlyAccessButton}
-          onPress={() => navigate("/#mailingList")}
+          onPress={() => {
+            if (window.location.pathname !== '/') {
+              // If not on home page, navigate to home with hash
+              window.location.href = '/#mailingList';
+            } else {
+              // If already on home page, just scroll to the section
+              const element = document.getElementById('mailingList');
+              if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+              } else {
+                // If element not found, try again after a short delay
+                setTimeout(() => {
+                  const el = document.getElementById('mailingList');
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }, 300);
+              }
+            }
+          }}
         >
           <Text style={styles.earlyAccessText}>EARLY APP ACCESS</Text>
         </Pressable>

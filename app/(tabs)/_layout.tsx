@@ -99,6 +99,12 @@ export default function TabLayout() {
               title: "My Car",
             }}
           />
+          <Tabs.Screen
+            name="SearchScreen"
+            options={{
+              title: "Search",
+            }}
+          />
         </Tabs>
         {/* Only show navigation when keyboard is not visible on Android */}
         {!(Platform.OS === "android" && isKeyboardVisible) && (
@@ -138,7 +144,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="search"
+        name="SearchScreen"
         options={{
           title: "Search",
           tabBarIcon: ({ color }) => (

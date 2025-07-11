@@ -13,9 +13,13 @@ import {
   TouchableOpacity,
   View,
   ActivityIndicator,
+  Alert
 } from "react-native";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
 import { getCarById } from "../utils/carStorage";
+import { getServices, Service, deleteService, ServiceType } from "@/utils/serviceStorage";
+import ServiceStats from "@/components/ServiceStats";
+import { Picker } from '@react-native-picker/picker';
 import { getFontStyle } from "@/utils/fontHelper";
 
 interface CarImage {
@@ -43,30 +47,186 @@ const SavedCarDetailsScreen = () => {
   const { carId } = useLocalSearchParams<{ carId: string }>();
   
   const [car, setCar] = useState<Car | null>(null);
+  const [services, setServices] = useState<Service[]>([]);
+  const [filteredServices, setFilteredServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState<ServiceType | 'all'>('all');
+  const [sortBy, setSortBy] = useState<'date' | 'mileage' | 'cost'>('date');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
+
+  // Get refresh param from URL if it exists
+  const { refresh } = useLocalSearchParams<{ refresh?: string }>();
+
+  const filterAndSortServices = (servicesToFilter: Service[]) => {
+    return servicesToFilter
+      .filter(service => filter === 'all' || service.serviceType === filter)
+      .sort((a, b) => {
+        let comparison = 0;
+        switch (sortBy) {
+          case 'date':
+            comparison = new Date(a.date).getTime() - new Date(b.date).getTime();
+            break;
+          case 'mileage':
+            comparison = parseInt(a.mileage) - parseInt(b.mileage);
+            break;
+          case 'cost':
+            comparison = parseFloat(a.cost) - parseFloat(b.cost);
+            break;
+        }
+        return sortOrder === 'asc' ? comparison : -comparison;
+      });
+  };
+
+  const calculateNextService = () => {
+    if (services.length === 0) return null;
+    
+    const sortedByDate = [...services].sort((a, b) => 
+      new Date(b.date).getTime() - new Date(a.date).getTime()
+    );
+    
+    const lastService = sortedByDate[0];
+    const lastMileage = parseInt(lastService.mileage) || 0;
+    const nextServiceMileage = lastMileage + 5000; // 5000 miles between services
+    const currentMileage = parseInt(car?.mileage || '0') || 0;
+    const milesRemaining = nextServiceMileage - currentMileage;
+    
+    return {
+      milesRemaining,
+      nextServiceMileage,
+      isDue: milesRemaining <= 0,
+      lastServiceDate: new Date(lastService.date).toLocaleDateString()
+    };
+  };
+
+  const calculateServiceStats = () => {
+    if (services.length === 0) {
+      return {
+        totalSpent: 0,
+        lastService: 'N/A',
+        nextService: 'N/A',
+        serviceCount: 0,
+      };
+    }
+
+    const totalSpent = services.reduce((sum, service) => sum + parseFloat(service.cost || '0'), 0);
+    const sortedByDate = [...services].sort((a, b) => 
+      new Date(b.date).getTime() - new Date(a.date).getTime()
+    );
+    
+    const lastService = sortedByDate[0];
+    const lastServiceDate = new Date(lastService.date).toLocaleDateString();
+    
+    // Calculate next service
+    const nextServiceInfo = calculateNextService();
+    const nextService = nextServiceInfo 
+      ? nextServiceInfo.isDue 
+        ? 'Due Now' 
+        : `in ${nextServiceInfo.milesRemaining} mi`
+      : 'N/A';
+
+    return {
+      totalSpent,
+      lastService: lastServiceDate,
+      nextService,
+      serviceCount: services.length,
+    };
+  };
+
+  const loadServices = async () => {
+    if (!carId) return;
+    try {
+      const carServices = await getServices(carId);
+      setServices(carServices);
+      setFilteredServices(filterAndSortServices(carServices));
+    } catch (error) {
+      console.error('Error loading services:', error);
+    }
+  };
 
   useEffect(() => {
-    const loadCar = async () => {
+    if (services.length > 0) {
+      setFilteredServices(filterAndSortServices(services));
+    }
+  }, [filter, sortBy, sortOrder]);
+
+  const handleAddService = () => {
+    if (!carId) {
+      console.error('No car ID available');
+      Alert.alert('Error', 'No car selected');
+      return;
+    }
+    
+    // Ensure carId is a string when passing it
+    const carIdString = carId.toString();
+    
+    router.push({
+      pathname: '/addServices',
+      params: { 
+        carId: carIdString
+      }
+    });
+  };
+
+  const handleEditService = (service: Service) => {
+    router.push({
+      pathname: '/addServices',
+      params: { 
+        carId: carId || '',
+        serviceId: service.id,
+        service: JSON.stringify(service)
+      }
+    });
+  };
+
+  const handleDeleteService = async (serviceId: string) => {
+    try {
+      await deleteService(serviceId);
+      // Refresh the services list
+      loadServices();
+      // Show success message
+      Alert.alert('Success', 'Service record deleted successfully');
+    } catch (error) {
+      console.error('Error deleting service:', error);
+      Alert.alert('Error', 'Failed to delete service. Please try again.');
+    }
+  };
+
+  const confirmDelete = (serviceId: string) => {
+    Alert.alert(
+      'Delete Service',
+      'Are you sure you want to delete this service record?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Delete', style: 'destructive', onPress: () => handleDeleteService(serviceId) }
+      ]
+    );
+  };
+
+  useEffect(() => {
+    const loadCarAndServices = async () => {
       try {
         if (carId) {
+          // Load car data
           const carData = await getCarById(carId);
-          if (carData) {
-            setCar(carData);
-          } else {
+          if (!carData) {
             console.error('Car not found');
             router.back();
+            return;
           }
+          setCar(carData);
+          
+          // Load services for this car
+          await loadServices();
         }
       } catch (error) {
-        console.error('Error loading car:', error);
-        router.back();
+        console.error('Error loading data:', error);
       } finally {
         setLoading(false);
       }
     };
 
-    loadCar();
-  }, [carId]);
+    loadCarAndServices();
+  }, [carId, refresh]); // Add refresh to dependencies
 
   if (loading || !car) {
     return (
@@ -76,16 +236,81 @@ const SavedCarDetailsScreen = () => {
     );
   }
 
-  return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
+  const renderServiceItem = (service: Service) => {
+    const formattedDate = new Date(service.date).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
 
+    return (
+      <View key={service.id} style={styles.serviceCard}>
+        <View style={styles.serviceHeader}>
+          <Text style={styles.serviceName} numberOfLines={1} ellipsizeMode="tail">
+            {service.name}
+          </Text>
+          <Text style={styles.serviceCost}>${parseFloat(service.cost).toFixed(2)}</Text>
+        </View>
+        
+        <View style={styles.serviceDetails}>
+          <View style={styles.detailRow}>
+            <Ionicons name="calendar" size={16} color={theme.colors.text.secondary} style={styles.detailIcon} />
+            <Text style={styles.serviceText}>{formattedDate}</Text>
+          </View>
+          
+          <View style={styles.detailRow}>
+            <Ionicons name="speedometer" size={16} color={theme.colors.text.secondary} style={styles.detailIcon} />
+            <Text style={styles.serviceText}>{parseInt(service.mileage).toLocaleString()} mi</Text>
+          </View>
+          
+          {service.notes ? (
+            <View style={styles.notesContainer}>
+              <Ionicons name="document-text" size={16} color={theme.colors.text.secondary} style={styles.detailIcon} />
+              <Text style={[styles.serviceText, styles.serviceNotes]} numberOfLines={2} ellipsizeMode="tail">
+                {service.notes}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+        
+        <View style={styles.serviceActions}>
+          <TouchableOpacity 
+            style={styles.actionButton}
+            onPress={() => handleEditService(service)}
+          >
+            <Ionicons name="create-outline" size={18} color={theme.colors.primary} />
+            <Text style={[styles.actionText, { color: theme.colors.primary }]}>Edit</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity 
+            style={[styles.actionButton, styles.deleteButton]}
+            onPress={() => confirmDelete(service.id)}
+          >
+            <Ionicons name="trash-outline" size={18} color={theme.colors.error} />
+            <Text style={[styles.actionText, { color: theme.colors.error }]}>Delete</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    );
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar
+        barStyle={Platform.OS === "ios" ? "dark-content" : "light-content"}
+      />
       {/* Header */}
       <View style={styles.header}>
         <Pressable onPress={() => router.back()} style={styles.backButton}>
           <Ionicons name="arrow-back" size={24} color={theme.colors.text.inverse} />
         </Pressable>
         <Text style={styles.headerTitle}>Car Details</Text>
+        <TouchableOpacity 
+          onPress={() => router.push('/addServices')} 
+          style={styles.addButton}
+        >
+          <Ionicons name="add" size={20} color={theme.colors.text.inverse} />
+        </TouchableOpacity>
         <View style={styles.headerRight}>
           <TouchableOpacity
             onPress={() => router.push({
@@ -184,23 +409,83 @@ const SavedCarDetailsScreen = () => {
           </View>
         )}
 
-        {/* Service History */}
+        {/* Service Statistics */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Service History</Text>
-          <Text style={styles.emptyText}>No service history recorded yet.</Text>
-          <TouchableOpacity
-            style={styles.addServiceButton}
-            onPress={() => router.push({
-            pathname: "/addService" as any,
-            params: { carId }
-          } as any)}
-          >
-            <Ionicons name="add" size={20} color={theme.colors.primary} />
-            <Text style={styles.addServiceText}>Add Service Record</Text>
-          </TouchableOpacity>
+          <ServiceStats {...calculateServiceStats()} />
+        </View>
+
+        {/* Service History Section */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Service History</Text>
+            <TouchableOpacity 
+              style={styles.addButton}
+              onPress={handleAddService}
+            >
+              <Ionicons name="add" size={20} color={theme.colors.primary} />
+              <Text style={styles.addButtonText}>Add Record</Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* Filter and Sort Controls */}
+          <View style={styles.filterContainer}>
+            <View style={styles.pickerContainer}>
+              <Picker
+                selectedValue={filter}
+                onValueChange={(value) => setFilter(value as ServiceType | 'all')}
+                style={styles.picker}
+                dropdownIconColor={theme.colors.text.primary}
+              >
+                <Picker.Item label="All Services" value="all" />
+                <Picker.Item label="Oil Change" value="oil" />
+                <Picker.Item label="Tire Rotation" value="tire" />
+                <Picker.Item label="Brake Service" value="brake" />
+                <Picker.Item label="Inspection" value="inspection" />
+                <Picker.Item label="Battery Check" value="battery" />
+                <Picker.Item label="Custom" value="custom" />
+              </Picker>
+            </View>
+            
+            <View style={styles.sortContainer}>
+              <Picker
+                selectedValue={`${sortBy}-${sortOrder}`}
+                onValueChange={(value) => {
+                  const [newSortBy, newSortOrder] = value.split('-') as ['date' | 'mileage' | 'cost', 'asc' | 'desc'];
+                  setSortBy(newSortBy);
+                  setSortOrder(newSortOrder);
+                }}
+                style={styles.picker}
+                dropdownIconColor={theme.colors.text.primary}
+              >
+                <Picker.Item label="Date (Newest First)" value="date-desc" />
+                <Picker.Item label="Date (Oldest First)" value="date-asc" />
+                <Picker.Item label="Mileage (High to Low)" value="mileage-desc" />
+                <Picker.Item label="Mileage (Low to High)" value="mileage-asc" />
+                <Picker.Item label="Cost (High to Low)" value="cost-desc" />
+                <Picker.Item label="Cost (Low to High)" value="cost-asc" />
+              </Picker>
+            </View>
+          </View>
+
+          {filteredServices.length === 0 ? (
+            <View style={styles.emptyState}>
+              <Ionicons 
+                name="search-outline" 
+                size={48} 
+                color={theme.colors.text.secondary} 
+                style={{ opacity: 0.5, marginBottom: 8 }}
+              />
+              <Text style={styles.emptyText}>No matching services found</Text>
+              <Text style={styles.emptySubtext}>Try adjusting your filters</Text>
+            </View>
+          ) : (
+            <View style={styles.serviceList}>
+              {filteredServices.map((service) => renderServiceItem(service))}
+            </View>
+          )}
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -223,6 +508,11 @@ const useStyles = createThemedStyles((theme) => ({
     padding: 16,
     backgroundColor: theme.colors.primary,
     paddingTop: Platform.OS === 'ios' ? 50 : 16,
+  },
+  addButton: {
+    padding: 8,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
   },
   headerTitle: {
     color: theme.colors.text.inverse,
@@ -305,22 +595,164 @@ const useStyles = createThemedStyles((theme) => ({
   },
   emptyText: {
     color: theme.colors.text.secondary,
-    fontStyle: 'italic' as const,
+    textAlign: 'center' as const,
+    marginTop: 8,
+    marginBottom: 16,
+  },
+  emptyState: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  serviceSection: {
+    padding: 16,
+    backgroundColor: theme.colors.background,
+  },
+  sectionHeader: {
+    flexDirection: 'row' as const,
+    justifyContent: 'space-between' as const,
+    alignItems: 'center' as const,
+    marginBottom: 16,
+  },
+  serviceList: {
+    marginTop: 12,
+  },
+  filterContainer: {
+    flexDirection: 'row',
+    marginBottom: 16,
+    gap: 8,
+    height: 40,
+  },
+  pickerContainer: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: 8,
+    height: 60,
+    overflow: 'hidden',
+  },
+  sortContainer: {
+    flex: 1,
+    borderWidth: 1,
+    height: 60,
+    borderColor: theme.colors.border,
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+  picker: {
+    height: 60,
+    color: theme.colors.text.primary,
+    backgroundColor: theme.colors.background,
+  },
+  serviceCard: {
+    backgroundColor: theme.colors.card,
+    borderRadius: 12,
+    padding: 16,
     marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
+  },
+  serviceHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  serviceDetails: {
+    marginBottom: 12,
+  },
+  detailRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 6,
+  },
+  detailIcon: {
+    marginRight: 8,
+    width: 20,
+    textAlign: 'center',
+  },
+  serviceText: {
+    ...getFontStyle('body2'),
+    color: theme.colors.text.secondary,
+  },
+  notesContainer: {
+    flexDirection: 'row',
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.border,
+  },
+  serviceActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.border,
+    paddingTop: 12,
+    marginTop: 'auto',
+  },
+  actionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginLeft: 16,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: 4,
+  },
+  deleteButton: {
+    borderColor: theme.colors.error,
+  },
+  actionText: {
+    ...getFontStyle('button'),
+    marginLeft: 4,
+    fontSize: 14,
+  },
+  serviceName: {
+    ...getFontStyle('subtitle1'),
+    fontWeight: '600',
+    color: theme.colors.text.primary,
+    flex: 1,
+    marginRight: 8,
+  },
+  serviceCost: {
+    ...getFontStyle('subtitle1'),
+    fontWeight: '600',
+    color: theme.colors.primary,
+  },
+  serviceNotes: {
+    ...getFontStyle('body2'),
+    color: theme.colors.text.secondary,
+    flex: 1,
+    marginLeft: 4,
+  },
+  addButtonText: {
+    ...getFontStyle('button'),
+    color: theme.colors.primary,
+    marginLeft: 4,
+  },
+  emptySubtext: {
+    ...getFontStyle('body2'),
+    color: theme.colors.text.secondary,
+    textAlign: 'center',
+    marginTop: 4,
   },
   addServiceButton: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
     padding: 12,
-    borderWidth: 1,
-    borderColor: theme.colors.primary,
     borderRadius: 8,
-    marginTop: 8,
+    marginTop: 16,
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderStyle: 'dashed',
   },
   addServiceText: {
     color: theme.colors.primary,
     marginLeft: 8,
+    fontSize: 16,
     fontWeight: '500' as const,
   },
   carModel: {
@@ -361,4 +793,3 @@ const useStyles = createThemedStyles((theme) => ({
     fontWeight: '600' as const,
   },
 }));
-    

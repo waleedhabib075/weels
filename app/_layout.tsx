@@ -243,6 +243,7 @@ export default function RootLayout() {
             name="RecommendedShops"
             options={{ headerShown: false }}
           />
+          <Stack.Screen name="addServices" options={{ headerShown: false }} />
         </Stack>
       </CarSearchProvider>
     </ThemeProvider>

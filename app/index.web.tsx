@@ -247,52 +247,86 @@ const scalePadding = (size: number) => {
   return Math.round(size * scale)
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create<{
+  container: ViewStyle;
+  heroContainer: ViewStyle;
+  heroContentMobile: ViewStyle;
+  heroContentDesktop: ViewStyle;
+  heroTextMobile: ViewStyle;
+  heroTextDesktop: ViewStyle;
+  heroHeadingMobile: TextStyle;
+  heroHeadingDesktop: TextStyle;
+  heroImageContainerMobile: ViewStyle;
+  heroImageContainerDesktop: ViewStyle;
+  heroImageMobile: ImageStyle;
+  heroImageDesktop: ImageStyle;
+  section: ViewStyle;
+  sectionHeading: TextStyle;
+  subHeading: TextStyle;
+  imageContainer: ViewStyle;
+  aboutImage: ImageStyle;
+  textContainer: ViewStyle;
+  paragraph: TextStyle;
+  bold: TextStyle;
+  boldParagraph: TextStyle;
+  bulletList: ViewStyle;
+  bulletItem: TextStyle;
+  formContainer: ViewStyle;
+  input: TextStyle;
+  textarea: TextStyle;
+  button: ViewStyle;
+  buttonText: TextStyle;
+  emailInput: TextStyle;
+  messageText: TextStyle;
+  successMessage: TextStyle;
+  errorMessage: TextStyle;
+  buttonDisabled: ViewStyle;
+}>({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-  },
+  } as ViewStyle,
   // Hero Section
   heroContainer: {
     width: "100%",
-    minHeight: isDesktop ? SCREEN_HEIGHT * 0.3 : SCREEN_HEIGHT * 1.0,
-    paddingHorizontal: scalePadding(16),
+    minHeight: isDesktop ? SCREEN_HEIGHT * 0.8 : SCREEN_HEIGHT,
+    paddingHorizontal: 0, // Remove horizontal padding
     justifyContent: "center",
-    paddingTop: isDesktop ? 0 : 15,
-  },
-  heroContentMobile: {
-    flex: 1,
-    width: "100%",
     alignItems: "center",
-    paddingTop: 10,
-    justifyContent: "flex-start",
-    paddingVertical: 20,
-  },
-  heroContentDesktop: {
+  } as ViewStyle,
+  heroContentMobile: {
     flex: 1,
     width: "100%",
     maxWidth: 1200,
     alignItems: "center",
-    justifyContent: "flex-start",
-    alignSelf: "center",
-    paddingTop: 30,
-  },
+    justifyContent: "center",
+    padding: 20,
+  } as ViewStyle,
+  heroContentDesktop: {
+    flex: 1,
+    width: "100%",
+    maxWidth: 800,
+    alignItems: "flex-start",
+    justifyContent: "center",
+    paddingLeft: 16, // Add left padding only
+    paddingRight: 20,
+    paddingVertical: 20,
+  } as ViewStyle,
   heroTextMobile: {
     width: "100%",
-    fontSize: scaleFont(15),
     alignItems: "flex-start",
     paddingHorizontal: 10,
-    marginTop: 50,
+    marginTop: 30,
     paddingLeft: 20,
-  },
+  } as ViewStyle,
   heroTextDesktop: {
     width: "100%",
-    fontSize: scaleFont(40),
     alignItems: "flex-start",
-    paddingHorizontal: 20,
-    marginTop: 60,
-    paddingLeft: 40,
-  },
+    justifyContent: "flex-start",
+    marginBottom: 20,
+    paddingLeft: 4, // Minimal left padding
+    alignSelf: 'flex-start',
+  } as ViewStyle,
   heroHeadingMobile: {
     color: "#fff",
     fontSize: scaleFont(24),
@@ -303,42 +337,43 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingHorizontal: 10,
     paddingLeft: 20,
-  },
+  } as TextStyle,
   heroHeadingDesktop: {
     color: "#fff",
-    fontSize: scaleFont(36),
+    fontSize: scaleFont(27), // Reduced by 25% from 36
     fontWeight: "700",
     textAlign: "left",
-    lineHeight: scaleFont(44),
-    marginBottom: 10,
-    paddingLeft: 40,
-  },
+    lineHeight: scaleFont(33), // Reduced by 25% from 44
+    marginBottom: 15, // Reduced spacing
+    alignSelf: 'flex-start', // Ensure left alignment
+  } as TextStyle,
   heroImageContainerMobile: {
     width: "100%",
-    alignItems: "center",
+    alignItems: "flex-start",
     justifyContent: "center",
-    marginTop: 10,
-  },
+    padding: 20,
+  } as ViewStyle,
   heroImageContainerDesktop: {
     width: "100%",
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 10,
-  },
+    padding: 20,
+  } as ViewStyle,
   heroImageMobile: {
     width: "100%",
     maxWidth: 500,
     height: undefined,
     aspectRatio: 1.5,
     resizeMode: "contain",
-  },
+  } as ImageStyle,
   heroImageDesktop: {
-    width: "100%",
-    maxWidth: 600,
+    width: "75%", // Reduced by 25% from 800
+    maxWidth: 600, // Reduced by 25% from 800
     height: undefined,
-    aspectRatio: 1.5,
+    aspectRatio: 2,
     resizeMode: "contain",
-  },
+    alignSelf: 'center', // Center the image
+  } as ImageStyle,
 
   // Sections
   section: {
@@ -350,14 +385,14 @@ const styles = StyleSheet.create({
   sectionHeading: {
     fontSize: scaleFont(28),
     fontWeight: "600",
-    textAlign: "center",
+    textAlign: "left",
     marginBottom: 32,
     color: "#1a1a1a",
   },
   subHeading: {
     fontSize: scaleFont(16),
     color: "#000",
-    textAlign: "center",
+    textAlign: "left",
     marginBottom: 24,
   },
   imageContainer: {

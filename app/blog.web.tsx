@@ -17,9 +17,28 @@ export default function blog() {
   const [nocache, setNocache] = useState(Date.now());
 
   useEffect(() => {
-        // Update nocache to a new timestamp to prevent caching issues
+    // Update nocache to a new timestamp to prevent caching issues
     setNocache(Date.now()); // set once when page loads
     console.log("Blog page loaded");
+    
+    // Set initial title
+    document.title = 'Blog | Weels';
+    
+    // Function to handle messages from iframe
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data && typeof event.data === 'object' && event.data.type === 'TITLE_UPDATE') {
+        document.title = `${event.data.title} | Weels Blog`;
+      }
+    };
+    
+    // Add event listener for messages from iframe
+    window.addEventListener('message', handleMessage);
+    
+    // Clean up
+    return () => {
+      window.removeEventListener('message', handleMessage);
+      document.title = 'Weels';
+    };
   }, []);
 
   if (typeof window !== "undefined" && Platform.OS === "web") {
@@ -35,6 +54,10 @@ export default function blog() {
                 border: "none",
               }}
               frameBorder="0"
+              onLoad={(e) => {
+                // Set a default title in case the iframe doesn't send a title update
+                document.title = 'Blog | Weels';
+              }}
             />
           </View>
         </View>

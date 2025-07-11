@@ -16,7 +16,7 @@
         "foregroundImage": "./assets/images/weelzLogo.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.waleed.weels"
+      "package": "com.waleedhabib.weels"
     },
     "web": {
       "bundler": "metro",
@@ -28,16 +28,11 @@
       }
     },
     "plugins": [
-      "expo-router",
+
       [
-        "expo-splash-screen",
-        {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
-        }
+        "expo-image-picker"
       ],
+      "expo-router",
       [
         "expo-font",
         {
@@ -55,7 +50,7 @@
         "origin": false
       },
       "eas": {
-        "projectId": "beb264cf-f8de-437e-ab58-6fc517b5c96a"
+        "projectId": "da05ac1c-422b-4f3c-a116-29b5d7120be7"
       }
     }
   }

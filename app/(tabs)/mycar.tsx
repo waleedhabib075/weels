@@ -58,6 +58,52 @@ export default function MyCars() {
     });
   };
 
+  const renderCarItem = (car: Car) => (
+    <View key={car.id} style={styles.carItemContainer}>
+      <TouchableOpacity 
+        style={styles.carItem}
+        onPress={() => handleCarPress(car)}
+      >
+        {car.images.length > 0 ? (
+          <Image 
+            source={{ uri: car.images[0].uri }} 
+            style={styles.carImage}
+            resizeMode="cover"
+          />
+        ) : (
+          <View style={styles.noImage}>
+            <Ionicons name="car-sport-outline" size={48} color={theme.colors.text.primary} style={{ opacity: 0.5 }} />
+          </View>
+        )}
+        <View style={styles.carInfo}>
+          <Text style={styles.carTitle}>
+            {car.vin || 'New Car'}
+          </Text>
+          <View style={styles.carDetails}>
+            <Text style={styles.carDetail}>Mileage: {car.mileage} mi</Text>
+            <Text style={styles.carDetail}>Added: {car.date}</Text>
+          </View>
+        </View>
+        <Ionicons 
+          name="chevron-forward" 
+          size={24} 
+          color={theme.colors.text.primary} 
+          style={{ opacity: 0.5 }} 
+        />
+      </TouchableOpacity>
+      <TouchableOpacity 
+        style={styles.repairButton}
+        onPress={() => router.push({
+          pathname: '/repair',
+          params: { carId: car.id, carName: `${car.year} ${car.make} ${car.model}` }
+        })}
+      >
+        <Ionicons name="build" size={20} color={theme.colors.text.inverse} />
+        <Text style={styles.repairButtonText}>Repair</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
   if (isLoading) {
     return (
       <View style={styles.container}>
@@ -91,40 +137,7 @@ export default function MyCars() {
           </View>
         ) : (
           <View style={styles.carsList}>
-            {cars.map((car) => (
-              <TouchableOpacity 
-                key={car.id} 
-                style={styles.carCard}
-                onPress={() => handleCarPress(car)}
-              >
-                {car.images.length > 0 ? (
-                  <Image 
-                    source={{ uri: car.images[0].uri }} 
-                    style={styles.carImage}
-                    resizeMode="cover"
-                  />
-                ) : (
-                  <View style={styles.noImage}>
-                    <Ionicons name="car-sport-outline" size={48} color={theme.colors.text.primary} style={{ opacity: 0.5 }} />
-                  </View>
-                )}
-                <View style={styles.carInfo}>
-                  <Text style={styles.carTitle}>
-                    {car.vin || 'New Car'}
-                  </Text>
-                  <View style={styles.carDetails}>
-                    <Text style={styles.carDetail}>Mileage: {car.mileage} mi</Text>
-                    <Text style={styles.carDetail}>Added: {car.date}</Text>
-                  </View>
-                </View>
-                <Ionicons 
-                  name="chevron-forward" 
-                  size={24} 
-                  color={theme.colors.text.primary} 
-                  style={{ opacity: 0.5 }} 
-                />
-              </TouchableOpacity>
-            ))}
+            {cars.map((car) => renderCarItem(car))}
           </View>
         )}
       </ScrollView>
@@ -183,18 +196,34 @@ const useStyles = createThemedStyles((theme) => StyleSheet.create({
   carsList: {
     padding: 16,
   },
-  carCard: {
+  carItemContainer: {
+    marginBottom: 12,
+  },
+  carItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: theme.colors.card,
-    borderRadius: 12,
     padding: 16,
-    marginBottom: 12,
+    backgroundColor: theme.colors.background,
+    borderRadius: 8,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
-    shadowRadius: 4,
+    shadowRadius: 2,
     elevation: 2,
+  },
+  repairButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.colors.primary,
+    padding: 12,
+    borderRadius: 8,
+    marginTop: 8,
+  },
+  repairButtonText: {
+    color: theme.colors.text.inverse,
+    marginLeft: 8,
+    ...getFontStyle('button'),
   },
   carImage: {
     width: 80,

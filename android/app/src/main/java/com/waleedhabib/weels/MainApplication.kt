@@ -1,4 +1,4 @@
-package com.waleed.weels
+package com.waleedhabib.weels
 
 import android.app.Application
 import android.content.res.Configuration
