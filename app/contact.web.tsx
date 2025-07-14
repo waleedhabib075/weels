@@ -1,6 +1,7 @@
 "use client";
 import Layout from "@/components/layout";
 import { useState } from "react";
+import { getFontStyle } from "@/utils/fontHelper";
 import {
   Dimensions,
   Platform,
@@ -30,6 +31,7 @@ const scalePadding = (size: number) => {
 };
 
 export default function contact() {
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -96,7 +98,7 @@ ${formData.name}
         <View style={styles.contactContainer}>
           <Text style={styles.contactHeading}>CONTACT US</Text>
           <View style={styles.contactInfoBox}>
-          <Text style={[styles.contactLabelMobile, { fontWeight: "bold" }]}>Email:</Text>
+          <Text style={[styles.contactLabelMobile, { fontWeight: "normal" }]}>Email:</Text>
           <Text style={styles.contactEmail}>hello@weels.ai</Text>
           </View>
         </View>
@@ -112,7 +114,7 @@ ${formData.name}
         <View style={styles.contactContainerMobile}>
           <Text style={styles.contactHeadingMobile}>CONTACT US</Text>
           <View style={styles.contactInfoBoxMobile}>
-            <Text style={[styles.contactLabelMobile, { fontWeight: "bold" }]}>Email:</Text>
+            <Text style={[styles.contactLabelMobile, { fontWeight: "normal" }]}>Email:</Text>
             <Text style={styles.contactEmailMobile}>hello@weels.ai</Text>
           </View>
         </View>
@@ -145,9 +147,8 @@ const styles = StyleSheet.create({
   },
   contactHeadingMobile: {
     fontSize: 24,
-    fontWeight: '700',
+    fontFamily: 'monospace, monospace',
     color: '#2C4EEE',
-    fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     textTransform: 'uppercase',
     marginBottom: 24,
     letterSpacing: 1,
@@ -170,15 +171,15 @@ const styles = StyleSheet.create({
   contactLabelMobile: {
     fontSize: 16,
     color: '#333',
-    fontWeight: 'bold',
-    fontFamily: 'Montserrat',
+    fontWeight: 'normal',
+    fontFamily: 'monospace, monospace',
     letterSpacing: 0.5,
   },
   contactEmailMobile: {
     fontSize: 16,
-    color: '#000',
-    fontWeight: 'bold',
-    fontFamily: 'Montserrat',
+    color: '#333',
+    fontWeight: 'normal',
+    fontFamily: 'monospace, monospace',
     letterSpacing: 0.5,
   },
   contactContainer: {
@@ -198,13 +199,10 @@ const styles = StyleSheet.create({
     marginRight: 'auto',
   },
   contactHeading: {
-    fontSize: scaleFont(24),
-    fontWeight: '700',
+    fontSize: 32,
+    ...getFontStyle("Montserrat", "700"),
     color: '#2C4EEE',
-    fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-    textTransform: 'uppercase',
-    marginBottom: 24,
-    letterSpacing: 1,
+    marginBottom: 20,
     textAlign: 'center',
   },
 
@@ -220,15 +218,15 @@ const styles = StyleSheet.create({
   contactLabel: {
     fontSize: 16,
     color: '#333',
-    fontWeight: 'bold',
-    fontFamily: 'Montserrat',
+    fontWeight: 'normal',
+    fontFamily: 'monospace, monospace',
     letterSpacing: 0.5,
   },
   contactEmail: {
     fontSize: 16,
-    color: '#000',
-    fontWeight: 'bold',
-    fontFamily: 'Montserrat',
+    color: '#333',
+    fontWeight: 'normal',
+    fontFamily: 'monospace, monospace',
     letterSpacing: 0.5,
   },
   scrollContent: {

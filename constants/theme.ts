@@ -55,7 +55,7 @@ const theme = {
   typography: {
     // Font families
     fontFamily: {
-      primary: 'Montserrat',
+      primary: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       secondary: 'System', // Fallback font
     },
     
@@ -91,32 +91,32 @@ const theme = {
       header: {
         fontSize: 24,
         fontWeight: '600' as FontWeight,
-        fontFamily: 'Montserrat',
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       },
       subheader: {
         fontSize: 18,
         fontWeight: '600' as FontWeight,
-        fontFamily: 'Montserrat',
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       },
       title: {
         fontSize: 16,
         fontWeight: '600' as FontWeight,
-        fontFamily: 'Montserrat',
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       },
       body: {
         fontSize: 16,
         fontWeight: '400' as FontWeight,
-        fontFamily: 'Montserrat',
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       },
       caption: {
         fontSize: 14,
         fontWeight: '400' as FontWeight,
-        fontFamily: 'Montserrat',
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       },
       small: {
         fontSize: 12,
         fontWeight: '400' as FontWeight,
-        fontFamily: 'Montserrat',
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       },
     },
   },

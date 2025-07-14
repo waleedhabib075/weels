@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   },
   webviewContainer: {
     flex: 1,
-    marginTop: 16,
+    marginTop: 50,
   },
   webview: {
     width: "100%",

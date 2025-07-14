@@ -19,6 +19,7 @@ import {
   ImageStyle,
 } from "react-native"
 import { getSupabaseClient } from "../config/supabase"
+import { getFontStyle } from "@/utils/fontHelper"
 
 // Get device dimensions
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window")
@@ -157,7 +158,7 @@ export default function HomeScreen() {
 
         {/* Our Mission Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionHeading}>Our Mission</Text>
+          <Text style={styles.sectionHeading}>OUR MISSION</Text>
           <View style={styles.imageContainer}>
             <Image source={require("../assets/images/car.png")} style={styles.aboutImage} resizeMode="contain" />
           </View>
@@ -190,7 +191,7 @@ export default function HomeScreen() {
 
         {/* Mailing List Section */}
         <View style={styles.section} id="mailingList">
-          <Text style={styles.sectionHeading}>Join Our Mailing List</Text>
+          <Text style={styles.sectionHeading}>JOIN OUR MAILING LIST</Text>
           <Text style={styles.subHeading}>Be the first to be notified of the launch of our mobile app!</Text>
           <View style={styles.formContainer}>
             <TextInput
@@ -383,11 +384,11 @@ const styles = StyleSheet.create<{
     alignItems: "center",
   },
   sectionHeading: {
-    fontSize: scaleFont(28),
-    fontWeight: "600",
-    textAlign: "left",
-    marginBottom: 32,
-    color: "#1a1a1a",
+   fontSize: 32,
+       ...getFontStyle("Montserrat", "700"),
+       color: '#2C4EEE',
+       marginBottom: 20,
+       textAlign: 'center',
   },
   subHeading: {
     fontSize: scaleFont(16),
