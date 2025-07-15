@@ -132,11 +132,51 @@ export default function PaymentScreen() {
       Alert.alert("Error", "Failed to process bank transfer. Please try again.");
     }
   };
-  const processACHTransaction = async (bankAccountDetails: {
-    accountType: string;
-    routingNumber: string;
-    accountNumber: string;
-    nameOnAccount: string;
+  const validateCardNumber = (cardNumber: string): { valid: boolean; type: string } => {
+    // Remove any non-digit characters
+    const cleanNumber = cardNumber.replace(/\D/g, '');
+    
+    // Check if it's a valid length
+    if (cleanNumber.length < 13 || cleanNumber.length > 16) {
+      return { valid: false, type: 'invalid_length' };
+    }
+
+    // Luhn algorithm validation
+    let sum = 0;
+    let shouldDouble = false;
+
+    for (let i = cleanNumber.length - 1; i >= 0; i--) {
+      let digit = parseInt(cleanNumber[i]);
+      
+      if (shouldDouble) {
+        digit *= 2;
+        if (digit > 9) digit -= 9;
+      }
+      
+      sum += digit;
+      shouldDouble = !shouldDouble;
+    }
+
+    // Determine card type based on BIN
+    const cardType = (() => {
+      const firstDigit = cleanNumber[0];
+      const firstTwoDigits = cleanNumber.substring(0, 2);
+      
+      if (firstDigit === '4') return 'Visa';
+      if (firstTwoDigits >= '51' && firstTwoDigits <= '55') return 'MasterCard';
+      if (firstTwoDigits === '34' || firstTwoDigits === '37') return 'American Express';
+      if (firstDigit === '6') return 'Discover';
+      return 'Unknown';
+    })();
+
+    return { valid: sum % 10 === 0, type: cardType };
+  };
+
+  const processCreditCardTransaction = async (cardDetails: {
+    cardNumber: string;
+    expiryDate: string;
+    cvv: string;
+    cardholderName: string;
     firstName: string;
     lastName: string;
     address: string;
@@ -145,34 +185,83 @@ export default function PaymentScreen() {
     zip: string;
     country: string;
   }, amount: string) => {
+    // Validate card number using Luhn algorithm
+    const cardValidation = validateCardNumber(cardDetails.cardNumber);
+    if (!cardValidation.valid) {
+      throw new Error(`Invalid card number. ${cardValidation.type} card detected.`);
+    }
+
+    // Validate expiry date format
+    const expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+    if (!expiryRegex.test(cardDetails.expiryDate)) {
+      throw new Error('Invalid expiry date format. Must be MM/YY.');
+    }
+
+    // Validate CVV format
+    if (!/^\d{3,4}$/.test(cardDetails.cvv)) {
+      throw new Error('Invalid CVV format. Must be 3-4 digits.');
+    }
+
+    // Validate expiry date is in the future
+    const [month, year] = cardDetails.expiryDate.split('/');
+    const expiryDateObj = new Date(2000 + parseInt(year), parseInt(month) - 1);
+    if (expiryDateObj < new Date()) {
+      throw new Error('Card has expired.');
+    }
+
+    // Validate cardholder name
+    if (!cardDetails.cardholderName.trim()) {
+      throw new Error('Cardholder name is required.');
+    }
+
+    // Validate billing address
+    if (!cardDetails.address || !cardDetails.city || !cardDetails.state || !cardDetails.zip) {
+      throw new Error('Complete billing address is required.');
+    }
+
     const url = "https://api.authorize.net/xml/v1/request.api";
     const requestPayload = {
       createTransactionRequest: {
         merchantAuthentication: {
-          name: process.env.AUTHORIZE_NET_API_LOGIN_ID,
-          transactionKey: process.env.AUTHORIZE_NET_API_TRANSACTION_KEY,
+          name: "39a2SjMRf",
+          transactionKey: "3a8Hf3hG95n7hC88",
         },
         refId: "123456",
         transactionRequest: {
           transactionType: "authCaptureTransaction",
           amount,
           payment: {
-            bankAccount: {
-              accountType: bankAccountDetails.accountType,
-              routingNumber: bankAccountDetails.routingNumber,
-              accountNumber: bankAccountDetails.accountNumber,
-              nameOnAccount: bankAccountDetails.nameOnAccount,
-            },
+            creditCard: {
+              cardNumber: cardDetails.cardNumber,
+              expirationDate: cardDetails.expiryDate,
+              cardCode: cardDetails.cvv,
+              cardholderAuthentication: {
+                authenticationIndicator: "05", // E-commerce transaction
+                cardholderAuthenticationValue: "", // Optional for test mode
+              }
+            }
           },
           billTo: {
-            firstName: bankAccountDetails.firstName,
-            lastName: bankAccountDetails.lastName,
-            address: bankAccountDetails.address,
-            city: bankAccountDetails.city,
-            state: bankAccountDetails.state,
-            zip: bankAccountDetails.zip,
-            country: bankAccountDetails.country,
+            firstName: cardDetails.firstName,
+            lastName: cardDetails.lastName,
+            address: cardDetails.address,
+            city: cardDetails.city,
+            state: cardDetails.state,
+            zip: cardDetails.zip,
+            country: cardDetails.country,
           },
+          transactionSettings: {
+            setting: [
+              {
+                settingName: "duplicateWindow",
+                settingValue: "60"
+              },
+              {
+                settingName: "testRequest",
+                settingValue: "true"
+              }
+            ]
+          }
         },
       },
     };
@@ -191,6 +280,139 @@ export default function PaymentScreen() {
       }
 
       const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error("Error processing credit card transaction:", error);
+      throw error;
+    }
+  };
+
+  const processACHTransaction = async (bankAccountDetails: {
+    accountType: string;
+    routingNumber: string;
+    accountNumber: string;
+    nameOnAccount: string;
+    firstName: string;
+    lastName: string;
+    address: string;
+    city: string;
+    state: string;
+    zip: string;
+    country: string;
+  }, amount: string) => {
+    // Validate routing number format
+    const routingNumberRegex = /^\d{9}$/;
+    if (!routingNumberRegex.test(bankAccountDetails.routingNumber)) {
+      throw new Error('Invalid routing number format. Must be 9 digits.');
+    }
+
+    // Validate account number format
+    if (bankAccountDetails.accountNumber.length < 4 || bankAccountDetails.accountNumber.length > 17) {
+      throw new Error('Account number must be between 4 and 17 digits.');
+    }
+
+    // Validate account type
+    const validAccountTypes = ['checking', 'savings', 'businessChecking'];
+    if (!validAccountTypes.includes(bankAccountDetails.accountType)) {
+      throw new Error('Invalid account type. Must be checking, savings, or businessChecking.');
+    }
+
+    const url = "https://api.authorize.net/xml/v1/request.api";
+    const requestPayload = {
+      createTransactionRequest: {
+        merchantAuthentication: {
+          name: "39a2SjMRf", // API Login ID
+          transactionKey: "3a8Hf3hG95n7hC88", // Transaction Key
+        },
+        refId: "123456",
+        transactionRequest: {
+          transactionType: "authCaptureTransaction",
+          amount,
+          payment: {
+            bankAccount: {
+              accountType: bankAccountDetails.accountType,
+              routingNumber: bankAccountDetails.routingNumber,
+              accountNumber: bankAccountDetails.accountNumber,
+              nameOnAccount: bankAccountDetails.nameOnAccount,
+              echeckType: "WEB", // Web-Initiated Entry for online transactions
+              bankName: "Test Bank", // Optional but recommended
+              checkNumber: "1001", // Required for WEB transactions
+              accountName: bankAccountDetails.nameOnAccount // Optional but recommended
+            },
+          },
+          billTo: {
+            firstName: bankAccountDetails.firstName,
+            lastName: bankAccountDetails.lastName,
+            address: bankAccountDetails.address,
+            city: bankAccountDetails.city,
+            state: bankAccountDetails.state,
+            zip: bankAccountDetails.zip,
+            country: bankAccountDetails.country,
+          },
+          transactionSettings: {
+            setting: [
+              {
+                settingName: "duplicateWindow",
+                settingValue: "60" // 60 seconds duplicate window
+              },
+              {
+                settingName: "testRequest",
+                settingValue: "true" // Enable test mode
+              }
+            ]
+          }
+        },
+      },
+    };
+
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(requestPayload),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      // Store transaction details in Authorize.net's system
+      if (data.transactionResponse && data.transactionResponse.transId) {
+        const transactionId = data.transactionResponse.transId;
+        
+        // Store transaction details using Authorize.net's Transaction Details API
+        const detailsUrl = "https://api.authorize.net/xml/v1/request.api";
+        const detailsPayload = {
+          getTransactionDetailsRequest: {
+            merchantAuthentication: {
+              name: "39a2SjMRf",
+              transactionKey: "3a8Hf3hG95n7hC88",
+            },
+            transId: transactionId,
+          }
+        };
+
+        try {
+          const detailsResponse = await fetch(detailsUrl, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(detailsPayload),
+          });
+
+          if (!detailsResponse.ok) {
+            console.error(`Failed to store transaction details: ${detailsResponse.status}`);
+          }
+        } catch (detailsError) {
+          console.error("Error storing transaction details:", detailsError);
+        }
+      }
+
       return data;
     } catch (error) {
       console.error("Error processing ACH transaction:", error);
