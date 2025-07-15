@@ -36,6 +36,7 @@ const navItems: NavItem[] = [
   { name: "My Car", icon: "directions-car", route: "/mycar" },
   { name: "Account", icon: "person", route: "/profile" },
   { name: "Blog", icon: "article", route: "/blog" },
+  { name: "Help", icon: "questionmark", route: "/help" },
 ];
 
 const CustomBottomNavigation = () => {
@@ -86,6 +87,7 @@ const CustomBottomNavigation = () => {
     | "/mycar"
     | "/profile"
     | "/blog"
+    | "/help"
     | string;
 
   const handleNavigation = (route: AppRoute) => {
@@ -106,6 +108,7 @@ const CustomBottomNavigation = () => {
     if (iosName === "person") return "person";
     if (iosName === "search") return "search";
     if (iosName === "blog") return "blog";
+    if (iosName === "help") return "help";
 
     if (Platform.OS === "ios") return iosName;
 
@@ -116,6 +119,7 @@ const CustomBottomNavigation = () => {
       home: "home", // Correct mapping for Home
       repair: "car-wrench", // Correct mapping for Repair
       blog: "blog",
+      help: "help",
     };
 
     return iconMap[iosName] || iosName;

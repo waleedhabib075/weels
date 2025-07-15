@@ -139,25 +139,7 @@ export default function TabLayout() {
         options={{
           title: "Deals",
           tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="car.fill" color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="SearchScreen"
-        options={{
-          title: "Search",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="magnifyingglass" color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="repair"
-        options={{
-          title: "Repair",
-          tabBarIcon: ({ color }) => (
-            <MaterialCommunityIcons name="car-wrench" size={24} color="black" />
+            <IconSymbol size={28} name="local-offer" color={color} />
           ),
         }}
       />
@@ -185,6 +167,51 @@ export default function TabLayout() {
           title: "My Car",
           tabBarIcon: ({ color }) => (
             <IconSymbol size={28} name="car.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="help"
+        options={{
+          title: "Help",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="questionmark" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="person.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="blog"
+        options={{
+          title: "Blog",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="blog" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="mycar"
+        options={{
+          title: "My Car",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="car.fill" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="help"
+        options={{
+          title: "Help",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={28} name="questionmark" color={color} />
           ),
         }}
       />

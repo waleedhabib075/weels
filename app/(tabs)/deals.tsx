@@ -89,6 +89,11 @@ const DealsScreen: React.FC = () => {
   const styles = useStyles();
   const [activeTab, setActiveTab] = useState<"featured" | "your">("featured");
   const [displayedCars, setDisplayedCars] = useState<Car[]>(cars);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const handleSearch = () => {
+    router.push("/search");
+  };
 
   const handleFavoritePress = (id: number) => {
     setDisplayedCars((prev) => toggleFavorite(id, prev));
@@ -161,6 +166,7 @@ const useStyles = createThemedStyles((theme) =>
       backgroundColor: theme.colors.background,
       paddingBottom: 100,
     },
+
     topContainer: {
       flex: 1,
       maxHeight: 60,
