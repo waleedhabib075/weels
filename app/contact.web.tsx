@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from 'expo-router';
 import Layout from "@/components/layout";
 import { useState } from "react";
 import { getFontStyle } from "@/utils/fontHelper";
@@ -12,7 +13,13 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import Footer from "../components/footer"; // Import Footer
+import Footer from "../components/footer";
+import { Ionicons } from '@expo/vector-icons';
+import theme from "@/constants/theme";
+import dynamic from 'next/dynamic';
+
+// Import the SocialIntentsChat component directly for web
+import SocialIntentsChat from '@/components/web/SocialIntentsChat';
 
 export const options = {
   headerShown: false,
@@ -31,12 +38,15 @@ const scalePadding = (size: number) => {
 };
 
 export default function contact() {
-
+  const [isChatVisible, setIsChatVisible] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
   });
+
+  const pathname = usePathname();
+  const isContactPage = pathname === '/contact';
 
   const handleChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -94,15 +104,19 @@ ${formData.name}
   // Always show web layout if in browser, regardless of screen size
   if (typeof window !== "undefined" && Platform.OS === "web") {
     return (
-      <Layout>
-        <View style={styles.contactContainer}>
-          <Text style={styles.contactHeading}>CONTACT US</Text>
-          <View style={styles.contactInfoBox}>
-          <Text style={[styles.contactLabelMobile, { fontWeight: "normal" }]}>Email:</Text>
-          <Text style={styles.contactEmail}>hello@weels.ai</Text>
+      <View style={styles.pageContainer}>
+        <Layout>
+          <View style={styles.contactContainer}>
+            <Text style={styles.contactHeading}>CONTACT US</Text>
+            <View style={styles.contactInfoBox}>
+              <Text style={[styles.contactLabel, { fontWeight: "normal" }]}>Email:</Text>
+              <Text style={styles.contactEmail}>hello@weels.ai</Text>
+            </View>
           </View>
-        </View>
-      </Layout>
+        </Layout>
+        {/* Render SocialIntentsChat only on contact page */}
+        {isContactPage && <SocialIntentsChat />}
+      </View>
     );
   }
 
@@ -117,6 +131,11 @@ ${formData.name}
             <Text style={[styles.contactLabelMobile, { fontWeight: "normal" }]}>Email:</Text>
             <Text style={styles.contactEmailMobile}>hello@weels.ai</Text>
           </View>
+          </View>
+          <View style={styles.chatButtonContainer}>
+            <TouchableOpacity style={styles.chatButton}>
+              <Text>Chat with US</Text>
+            </TouchableOpacity>
         </View>
       </ScrollView>
       <Footer />
@@ -291,5 +310,36 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     textAlign: "center",
     fontSize: scaleFont(16),
+  },
+  pageContainer: {
+    flex: 1,
+    position: 'relative',
+  },
+  chatButtonContainer: {
+    position: 'fixed',
+    bottom: 30,
+    right: 20,
+    zIndex: 1000,
+    elevation: 50, // For Android
+  },
+  chatButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 30,
+    backgroundColor: theme.colors.primary,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+  chatButtonText: {
+    color: '#fff',
+    marginLeft: 8,
+    fontWeight: '600',
+    fontSize: 16,
   },
 });

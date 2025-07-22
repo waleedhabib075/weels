@@ -305,8 +305,16 @@ export default function Search() {
           <View>
             <Text style={styles.headerText}>Hey John!</Text>
           </View>
-          <TouchableOpacity style={styles.heartContainer}>
+          {/* <TouchableOpacity style={styles.heartContainer}>
             <View style={styles.heartOutline} />
+          </TouchableOpacity> */}
+
+          <TouchableOpacity
+            onPress={() => router.push("/deals")}
+            style={styles.backToSearchButton}
+          >
+            <Ionicons name="car" size={24} color={theme.colors.primary} />
+            <Text style={styles.backToSearchText}>Deals</Text>
           </TouchableOpacity>
         </View>
 

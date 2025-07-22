@@ -1,11 +1,55 @@
 "use client"
 import type React from "react"
-import { View, StyleSheet, ScrollView } from "react-native"
+import { View, StyleSheet, ScrollView, Platform } from "react-native"
 import FooterNavigation from "./FooterNavigation"
 import Header from "../components/Header"
 import SocialIcons from "../components/SocialIcons"
 import Footer from "./footer"
 import { useWindowDimensions } from "react-native"
+import { useEffect, useState } from "react"
+
+// Create a simple component that will be used as a fallback
+const FallbackComponent = () => null;
+
+// Initialize with fallback component
+let SocialIntentsChat: React.ComponentType = FallbackComponent;
+
+// Only attempt to load the actual component on the client side
+if (typeof window !== 'undefined') {
+  try {
+    // Use require instead of dynamic import for better compatibility
+    const loadComponent = () => {
+      try {
+        // @ts-ignore - Using require to avoid dynamic import issues
+        const module = require('./web/SocialIntentsChat').default;
+        SocialIntentsChat = module;
+      } catch (error) {
+        console.warn('Failed to load SocialIntentsChat component', error);
+      }
+    };
+    
+    // Load the component
+    loadComponent();
+    
+    // Add global error handler for Social Intents
+    const handleError = (event: ErrorEvent) => {
+      if ((event.message && event.message.includes('SocialIntents')) || 
+          (event.filename && event.filename.includes('socialintents'))) {
+        console.error('Social Intents error:', event.error);
+        // You might want to implement a fallback or retry mechanism here
+      }
+    };
+    
+    window.addEventListener('error', handleError);
+    
+    // Cleanup event listener on unmount
+    window.addEventListener('beforeunload', () => {
+      window.removeEventListener('error', handleError);
+    });
+  } catch (error) {
+    console.error('Error setting up Social Intents:', error);
+  }
+}
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   const { width } = useWindowDimensions()
@@ -36,6 +80,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       <View style={styles.fixedBottom}>
         <FooterNavigation />
       </View>
+
+      {/* Social Intents Chat - Only on web */}
+      {Platform.OS === 'web' && <SocialIntentsChat />}
     </View>
   )
 }
