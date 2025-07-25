@@ -7,16 +7,45 @@
     "icon": "./assets/images/weelzLogo.png",
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
+    "jsEngine": "hermes",
+    "splash": {
+      "image": "./assets/images/weelzLogo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.waleedhabib.weels",
+      "splash": {
+        "image": "./assets/images/weelzLogo.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#000000"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/weelzLogo.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#000000"
       },
-      "package": "com.waleedhabib.weels"
+      "package": "com.waleedhabib.weels",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "splash": {
+        "mdpi": "./assets/images/weelzLogo.png",
+        "hdpi": "./assets/images/weelzLogo.png",
+        "xhdpi": "./assets/images/weelzLogo.png",
+        "xxhdpi": "./assets/images/weelzLogo.png",
+        "xxxhdpi": "./assets/images/weelzLogo.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#000000"
+      }
     },
     "web": {
       "bundler": "metro",
@@ -28,7 +57,9 @@
       }
     },
     "plugins": [
-
+      [
+        "expo-dev-client"
+      ],
       [
         "expo-image-picker"
       ],

@@ -305,16 +305,13 @@ export default function Search() {
           <View>
             <Text style={styles.headerText}>Hey John!</Text>
           </View>
-          {/* <TouchableOpacity style={styles.heartContainer}>
-            <View style={styles.heartOutline} />
-          </TouchableOpacity> */}
 
           <TouchableOpacity
             onPress={() => router.push("/deals")}
-            style={styles.backToSearchButton}
+            style={styles.dealsButton}
           >
-            <Ionicons name="car" size={24} color={theme.colors.primary} />
-            <Text style={styles.backToSearchText}>Deals</Text>
+            <Ionicons name="car" size={20} color="white" />
+            <Text style={styles.dealsButtonText}>Deals</Text>
           </TouchableOpacity>
         </View>
 
@@ -514,7 +511,7 @@ const useStyles = createThemedStyles((theme) => {
     // Original search interface styles
     headerContainer: {
       paddingHorizontal: theme.spacing.screenPadding,
-      paddingTop: 30,
+      paddingTop: 50,
       backgroundColor: theme.colors.background,
     },
     topContainer: {
@@ -527,15 +524,19 @@ const useStyles = createThemedStyles((theme) => {
       fontSize: theme.typography.fontSize.xl,
       ...getFontStyle("Montserrat", "600"),
     },
-    heartContainer: {
-      padding: 4,
+    dealsButton: {
+      backgroundColor: theme.colors.primary,
+      paddingVertical: theme.spacing.sm,
+      paddingHorizontal: theme.spacing.md,
+      borderRadius: theme.borderRadius.md,
+      flexDirection: "row",
+      alignItems: "center",
     },
-    heartOutline: {
-      width: 20,
-      height: 20,
-      borderWidth: 2,
-      borderColor: theme.colors.text.secondary,
-      borderRadius: 2,
+    dealsButtonText: {
+      fontSize: theme.typography.fontSize.md,
+      color: "white",
+      ...getFontStyle("Montserrat", "500"),
+      marginLeft: theme.spacing.sm,
     },
     searchContainer: {
       flexDirection: "row",

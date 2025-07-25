@@ -39,7 +39,7 @@ export default function HomeScreen() {
         <View style={styles.socialIconsContainer}>
           <SocialIconsMobile />
 
-         r
+         
         </View>
 
         <View style={styles.heroContentCentered}>

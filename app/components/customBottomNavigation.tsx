@@ -31,7 +31,7 @@ type NavItem = {
 // Update the `navItems` array to use the correct icon names
 const navItems: NavItem[] = [
   { name: "Home", icon: "home", route: "/home" },
-  { name: "Deals", icon: "local-offer", route: "/deals" },
+  // { name: "Deals", icon: "local-offer", route: "/deals" },
   { name: "Search", icon: "search", route: "/search" },
   { name: "My Car", icon: "directions-car", route: "/mycar" },
   { name: "Account", icon: "person", route: "/profile" },
@@ -82,7 +82,7 @@ const CustomBottomNavigation = () => {
   type AppRoute =
     | "/"
     | "/home"
-    | "/deals"
+    // | "/deals"
     | "/search"
     | "/mycar"
     | "/profile"

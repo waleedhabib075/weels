@@ -18,8 +18,9 @@ import { Ionicons } from '@expo/vector-icons';
 import theme from "@/constants/theme";
 import dynamic from 'next/dynamic';
 
-// Import the SocialIntentsChat component directly for web
-import SocialIntentsChat from '@/components/web/SocialIntentsChat';
+// Import the MicrosoftChatbot component for web
+import MicrosoftChatbot from '@/components/web/MicrosoftChatbot';
+import WebChatWidget from '@/components/web/MicrosoftChatbot';
 
 export const options = {
   headerShown: false,
@@ -114,8 +115,9 @@ ${formData.name}
             </View>
           </View>
         </Layout>
-        {/* Render SocialIntentsChat only on contact page */}
-        {isContactPage && <SocialIntentsChat />}
+        {/* Render MicrosoftChatbot only on contact page */}
+        <WebChatWidget />
+
       </View>
     );
   }
