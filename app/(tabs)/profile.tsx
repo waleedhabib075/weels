@@ -17,6 +17,7 @@ import {
 
 import { getFontStyle } from "@/utils/fontHelper";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import CustomButton from "../components/custombutton";
 
 export default function EditProfileScreen() {
   const [username, setUsername] = useState("");
@@ -215,19 +216,12 @@ export default function EditProfileScreen() {
           />
         </View>
 
-        <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>Update</Text>
-        </TouchableOpacity>
-        <View style={styles.inputContainer}>
-          <TouchableOpacity
-            style={styles.button}
-            onPress={() => router.push("/paymentMethods")}
-          >
-            <Text style={styles.buttonText}>Add Payment Method(s)</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.addCarButton} onPress={handleAddCar}>
-            <Text style={styles.addCarButtonText}>Add Car</Text>
-          </TouchableOpacity>
+
+        <View style={styles.buttonContainer}>
+
+       <CustomButton title="Update" onPress={()=>{}} style={{backgroundColor: theme.colors.primary}} icon ="person-outline" />
+       <CustomButton title="Add Payment Method(s)" onPress={() => router.push("/paymentMethods")} style={{backgroundColor: theme.colors.primary}} icon="card-outline" />
+       <CustomButton title="Add Car" onPress={handleAddCar} style={{backgroundColor: theme.colors.primary}} icon="car-sport-outline" />
         </View>
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Subscription</Text>
@@ -274,6 +268,14 @@ const useStyles = createThemedStyles((theme) =>
     },
     shareButton: {
       padding: 5,
+    },
+    buttonContainer: {
+      flexDirection: "column",
+      gap: theme.spacing.md,
+      justifyContent: "center",
+      alignItems: "center",
+      marginTop: theme.spacing.md,
+      marginBottom: theme.spacing.md,
     },
     editProfileImageSection: {
       alignItems: "center",

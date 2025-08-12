@@ -18,6 +18,8 @@ import {
   View,
 } from "react-native";
 import CustomBottomNavigation from "../components/customBottomNavigation";
+import CustomButton from "../components/custombutton";
+import LogoWithText from "../components/LogoWithText";
 
 const screenWidth = Dimensions.get("window").width;
 const screenHeight = Dimensions.get("window").height;
@@ -55,12 +57,12 @@ export default function HomeScreen() {
           />
            
 
-          <TouchableOpacity
-            style={styles.aboutButton}
+          <CustomButton
+            title="About weels"
             onPress={() => router.push("/aboutWeels")}
-          >
-            <Text style={styles.aboutButtonText}>About weels</Text>
-          </TouchableOpacity>
+            icon="information-circle"
+            style={{ width: "40%" }}
+          />
         </View>
       </LinearGradient>
 
@@ -74,12 +76,7 @@ export default function HomeScreen() {
         {/* Logo and Text in bottom left corner */}
         <View style={styles.bottomLeftContainer}>
           <View style={styles.logoAndTextContainer}>
-            <Image 
-              source={require("../../assets/images/weelzLogo.png")} 
-              style={styles.logo}
-              resizeMode="contain"
-            />
-            <Text style={styles.typewriterText}>weels</Text>
+            <LogoWithText/>
           </View>
         </View>
         
@@ -114,7 +111,7 @@ const styles = StyleSheet.create({
   typewriterText: {
     fontFamily: Platform.OS === 'web' ? '"Poppins", sans-serif' : 'Poppins-SemiBold',
     fontSize: 30,
-    fontWeight: Platform.OS === 'web' ? '500' : 'normal',
+    fontWeight: Platform.OS === 'web' ? '400' : 'normal',
     letterSpacing: 0.1,
     marginLeft: 2,
     color: '#000000',
@@ -233,12 +230,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#000", // Optional: to match the header bg
     alignItems: "flex-start",
   },
-  aboutButton: {
-    paddingVertical: theme.spacing.sm,
-    paddingHorizontal: theme.spacing.screenPadding,
-    borderRadius: theme.borderRadius.md,
-    backgroundColor: theme.colors.primary, // Use primary color from theme
-  },
+ 
   aboutButtonText: {
     color: "#fff", // White font
     ...getFontStyle("Montserrat", "600"),

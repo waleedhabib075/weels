@@ -211,7 +211,7 @@
           options={{
             title: "Support",
             tabBarIcon: ({ color }) => (
-              <IconSymbol size={28} name="chat" color={color} />
+              <IconSymbol size={28} name="bubble" color={color} />
             ),
           }}
         />

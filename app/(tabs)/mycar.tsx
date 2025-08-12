@@ -6,6 +6,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { createThemedStyles } from '@/hooks/useTheme';
 import { getFontStyle } from '@/utils/fontHelper';
 import { getCars, Car as CarType } from '@/utils/carStorage';
+import CustomButton from '../components/custombutton';
 
 const { width } = Dimensions.get('window');
 
@@ -142,13 +143,12 @@ export default function MyCars() {
         )}
       </ScrollView>
 
-      <TouchableOpacity 
-        style={styles.addButton}
-        onPress={handleAddNewCar}
-      >
-        <Ionicons name="add" size={24} color="white" />
-        <Text style={styles.addButtonText}>Add New Car</Text>
-      </TouchableOpacity>
+        <CustomButton
+          title="Add New Car"
+          onPress={handleAddNewCar}
+          icon="add"
+          style={{ width: "40%" , justifyContent: "center", alignItems: "flex-start", position: "absolute", bottom: 70, left: "30%" }}
+        />
     </View>
   );
 }
@@ -259,20 +259,15 @@ const useStyles = createThemedStyles((theme) => StyleSheet.create({
     color: theme.colors.textSecondary,
     marginRight: 12,
   },
-  addButton: {
-    flexDirection: 'row',
+  buttonContainer: {
+    padding: 20,
+    width: '100%',
     alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.colors.primary,
-    bottom: 50,
-    padding: 16,
-    margin: 16,
-    borderRadius: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 3,
+    position: 'absolute',
+    bottom: 70,
+    left: 0,
+    right: 0,
+    zIndex: 10,
   },
   addButtonText: {
     ...getFontStyle('Montserrat', '600'),

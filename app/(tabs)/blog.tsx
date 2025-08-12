@@ -14,10 +14,11 @@ import {
 } from "react-native";
 import WebView from "react-native-webview";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useFocusEffect } from "@react-navigation/native";
+import { useRouter } from "expo-router";
 
 const BlogScreen: React.FC = () => {
-  const navigation = useNavigation();
+  const router = useRouter();
   const [nocache, setNocache] = useState<number>(Date.now());
   const { theme } = useTheme();
   const styles = useStyles();
@@ -29,7 +30,7 @@ const BlogScreen: React.FC = () => {
   );
 
   const goToSearch = () => {
-    navigation.navigate("SearchScreen"); // Make sure SearchScreen is registered in your stack
+    router.push("/(tabs)/SearchScreen"); // Make sure SearchScreen is registered in your stack
   };
 
   return (

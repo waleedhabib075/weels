@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from "../../hooks/useTheme";
+import CustomButton from "../components/custombutton";
 
 const theme = {
   spacing: {
@@ -50,7 +51,7 @@ export default function HelpScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.pageTitle}>HELP & SUPPORT</Text>
+        <Text style={styles.pageTitle}>SUPPORT</Text>
       </View>
       
       <View style={styles.content}>
@@ -59,14 +60,18 @@ export default function HelpScreen() {
           Our team is here to help you with any questions or issues you may have.
         </Text>
         <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.supportButton} onPress={() => {}}>
-            <Ionicons name="chatbubble-ellipses" size={20} color="#fff" style={styles.buttonIcon} />
-            <Text style={styles.buttonText}>Live Chat</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.supportButton} onPress={handleEmailPress}>
-            <Ionicons name="mail" size={20} color="#fff" style={styles.buttonIcon} />
-            <Text style={styles.buttonText}>Email Us</Text>
-          </TouchableOpacity>
+          <CustomButton
+            title="Live Chat"
+            onPress={() => {}}
+            icon="chatbubble-ellipses"
+            style={{ flex: 1 }}
+          />
+          <CustomButton
+            title="Email Us"
+            onPress={handleEmailPress}
+            icon="mail"
+            style={{ flex: 1 }}
+          />
         </View>
       </View>
     </View>
