@@ -84,7 +84,7 @@ export default function SocialIcons() {
         </Pressable>
         
       </View>
-<Divider width={1.3} color="black"/>
+{/* <Divider width={1.3} color="black"/>
         <View style={styles.logoAndTextContainer}>
                     <Image 
                       source={require("../assets/images/weelzLogo.png")} 
@@ -92,7 +92,7 @@ export default function SocialIcons() {
                       resizeMode="contain"
                     />
                     <Text style={styles.weelsText}>Weels</Text>
-                  </View>
+                  </View> */}
       
     </View>
   );

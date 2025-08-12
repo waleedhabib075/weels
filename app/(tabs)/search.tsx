@@ -306,13 +306,13 @@ export default function Search() {
             <Text style={styles.headerText}>Hey John!</Text>
           </View>
 
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={() => router.push("/deals")}
             style={styles.dealsButton}
           >
             <Ionicons name="car" size={20} color="white" />
             <Text style={styles.dealsButtonText}>Deals</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
 
         {/* Search Container - Now opens modal */}

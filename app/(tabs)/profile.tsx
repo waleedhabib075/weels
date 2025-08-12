@@ -6,6 +6,7 @@ import {
   Animated,
   Platform,
   SafeAreaView,
+  ScrollView,
   StatusBar,
   StyleSheet,
   Text,
@@ -51,6 +52,10 @@ export default function EditProfileScreen() {
       pathname: "/newcars",
       params: { carNumber: nextCarNumber },
     });
+  };
+
+  const navigateToSubscriptions = () => {
+    router.push('/subscriptions');
   };
 
   return (
@@ -224,6 +229,22 @@ export default function EditProfileScreen() {
             <Text style={styles.addCarButtonText}>Add Car</Text>
           </TouchableOpacity>
         </View>
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Subscription</Text>
+          <TouchableOpacity 
+            style={styles.subscriptionButton}
+            onPress={navigateToSubscriptions}
+          >
+            <View style={styles.subscriptionInfo}>
+              <Ionicons name="card-outline" size={24} color={theme.colors.primary} />
+              <View style={styles.subscriptionTextContainer}>
+                <Text style={styles.subscriptionTitle}>Manage Subscription</Text>
+                <Text style={styles.subscriptionSubtitle}>View and update your subscription plan</Text>
+              </View>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={theme.colors.text.secondary} />
+          </TouchableOpacity>
+        </View>
       </Animated.ScrollView>
     </SafeAreaView>
   );
@@ -333,6 +354,43 @@ const useStyles = createThemedStyles((theme) =>
       fontSize: theme.typography.fontSize.md,
       ...getFontStyle("Montserrat", "600"),
       textAlign: "center",
+    },
+    section: {
+      marginBottom: 24,
+      paddingHorizontal: 16,
+    },
+    sectionTitle: {
+      fontSize: 18,
+      fontWeight: '600',
+      color: theme.colors.text.primary,
+      marginBottom: 12,
+    },
+    subscriptionButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      backgroundColor: theme.colors.card,
+      borderRadius: 12,
+      padding: 16,
+      borderWidth: 1,
+      borderColor: theme.colors.border,
+    },
+    subscriptionInfo: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    subscriptionTextContainer: {
+      marginLeft: 12,
+    },
+    subscriptionTitle: {
+      fontSize: 16,
+      fontWeight: '500',
+      color: theme.colors.text.primary,
+      marginBottom: 2,
+    },
+    subscriptionSubtitle: {
+      fontSize: 14,
+      color: theme.colors.text.secondary,
     },
   })
 );

@@ -37,9 +37,16 @@ export default function RootLayout() {
     "Montserrat-Light": require("../assets/fonts/Montserrat-Light.ttf"),
     "Montserrat-Black": require("../assets/fonts/Montserrat-Black.ttf"),
     "Montserrat-Thin": require("../assets/fonts/Montserrat-Thin.ttf"),
-    Nunito: require("../assets/fonts/Nunito-Regular.ttf"), // Added Nunito font
-    Poppins: require("../assets/fonts/Poppins-Regular.ttf"), // Added Poppins font
-    Manrope: require("../assets/fonts/Manrope-Regular.ttf"), // Added Manrope font
+    Nunito: require("../assets/fonts/Nunito-Regular.ttf"),
+    
+    // Poppins fonts for consistent text rendering
+    'Poppins': require("../assets/fonts/Poppins-Regular.ttf"),
+    'Poppins-Regular': require("../assets/fonts/Poppins-Regular.ttf"),
+    'Poppins-Medium': require("../assets/fonts/Poppins-Medium.ttf"),
+    'Poppins-SemiBold': require("../assets/fonts/Poppins-SemiBold.ttf"),
+    'Poppins-Bold': require("../assets/fonts/Poppins-Bold.ttf"),
+    
+    Manrope: require("../assets/fonts/Manrope-Regular.ttf"),
   });
 
   // Animation values
@@ -160,14 +167,15 @@ export default function RootLayout() {
   if (!appIsReady || !fontsLoaded || isLoggedIn === null) {
     return null;
   }
-
   if (!isSplashAnimationComplete) {
+    <Animated.Text style={styles.typewriterText}>{displayText}</Animated.Text>
+
     // Interpolate the background color from black to #F0F0F0
     const backgroundColor = bgColorAnimation.interpolate({
       inputRange: [0, 1],
       outputRange: ["#F8F8F8", "#F8F8F8"],
     });
-
+  
     return (
       <Animated.View
         style={[styles.container, { backgroundColor }]}
@@ -177,12 +185,17 @@ export default function RootLayout() {
           <Animated.Image
             source={require("../assets/images/weelzLogo.png")}
             style={[styles.logo, { opacity: logoOpacity }]}
+            resizeMode="contain"
           />
-          <Text style={styles.typewriterText}>{displayText}</Text>
+          {/* ✅ Add this */}
+          <Animated.Text style={styles.typewriterText}>
+            {displayText}
+          </Animated.Text>
         </View>
       </Animated.View>
     );
   }
+  
 
   return (
     <ThemeProvider>
@@ -268,10 +281,13 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
   },
   typewriterText: {
-    fontFamily: "Poppins, sans-serif", // Using Poppins from Google Fonts
+    fontFamily: Platform.OS === 'web' ? '"Poppins", sans-serif' : 'Poppins-SemiBold',
     fontSize: 30,
-    fontWeight: "500", // Medium weight
-    letterSpacing: 0.1, // Increased spacing to make text more loose
-    marginLeft: 2, // Increased margin to create more space between logo and text
+    fontWeight: Platform.OS === 'web' ? '500' : 'normal',
+    letterSpacing: 0.1,
+    marginLeft: 2,
+    color: '#000000',
+    includeFontPadding: false,
+    textAlignVertical: 'center',
   },
 });

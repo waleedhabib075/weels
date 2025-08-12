@@ -70,22 +70,39 @@ export default function HomeScreen() {
         keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 0}
       >
         {/* Additional content */}
+        
+        {/* Logo and Text in bottom left corner */}
+        <View style={styles.bottomLeftContainer}>
+          <View style={styles.logoAndTextContainer}>
+            <Image 
+              source={require("../../assets/images/weelzLogo.png")} 
+              style={styles.logo}
+              resizeMode="contain"
+            />
+            <Text style={styles.typewriterText}>weels</Text>
+          </View>
+        </View>
+        
       </KeyboardAvoidingView>
 
-      
-
-      {/* Correct bottom navigation */}
+      {/* Bottom navigation */}
       <CustomBottomNavigation />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  bottomLeftContainer: {
+    position: 'absolute',
+    bottom: 75,
+    left: -190,
+    width: '100%',
+    zIndex: 10,
+  },
   logoAndTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
-    marginVertical: 10,
     paddingLeft: 20,
     width: '100%',
   },
@@ -94,10 +111,15 @@ const styles = StyleSheet.create({
     height: 40,
     marginRight: 0,
   },
-  weelsText: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: 'white',
+  typewriterText: {
+    fontFamily: Platform.OS === 'web' ? '"Poppins", sans-serif' : 'Poppins-SemiBold',
+    fontSize: 30,
+    fontWeight: Platform.OS === 'web' ? '500' : 'normal',
+    letterSpacing: 0.1,
+    marginLeft: 2,
+    color: '#000000',
+    includeFontPadding: false,
+    textAlignVertical: 'center',
   },
   container: {
     flex: 1,
@@ -124,7 +146,7 @@ const styles = StyleSheet.create({
   },
   heroHeadingMobile: {
     fontSize: 24, // Increased font size
-    fontWeight: "bold",
+    fontWeight: "500",
     textAlign: "left",
     color: "white",
   },

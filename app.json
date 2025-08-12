@@ -1,69 +1,39 @@
 {
   "expo": {
-    "name": "weels",
-    "slug": "weels",
+    "name": "mi-car-buddy",
+    "slug": "mi-car-buddy",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/weelzLogo.png",
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
-    "jsEngine": "hermes",
-    "splash": {
-      "image": "./assets/images/weelzLogo.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#000000"
-    },
-    "updates": {
-      "fallbackToCacheTimeout": 0
-    },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.waleedhabib.weels",
-      "splash": {
-        "image": "./assets/images/weelzLogo.png",
-        "resizeMode": "contain",
-        "backgroundColor": "#000000"
-      }
+      "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/weelzLogo.png",
-        "backgroundColor": "#000000"
-      },
-      "package": "com.waleedhabib.weels",
-      "permissions": [
-        "android.permission.RECORD_AUDIO"
-      ],
-      "splash": {
-        "mdpi": "./assets/images/weelzLogo.png",
-        "hdpi": "./assets/images/weelzLogo.png",
-        "xhdpi": "./assets/images/weelzLogo.png",
-        "xxhdpi": "./assets/images/weelzLogo.png",
-        "xxxhdpi": "./assets/images/weelzLogo.png",
-        "resizeMode": "contain",
-        "backgroundColor": "#000000"
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
       }
     },
     "web": {
       "bundler": "metro",
       "output": "static",
       "favicon": "./assets/images/weelzLogo.png",
-      "name": "weels",
-      "router": {
-        "mode": "hash"
-      }
+      "name": "weels"
     },
     "plugins": [
-      [
-        "expo-dev-client"
-      ],
-      [
-        "expo-image-picker"
-      ],
       "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
       [
         "expo-font",
         {
@@ -81,7 +51,7 @@
         "origin": false
       },
       "eas": {
-        "projectId": "da05ac1c-422b-4f3c-a116-29b5d7120be7"
+        "projectId": "3f2c9249-143a-4c73-ad81-bd5d2d1f8afd"
       }
     }
   }

@@ -2,26 +2,27 @@
 
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { SymbolWeight } from "expo-symbols";
 import React from "react";
-import { OpaqueColorValue, StyleProp, ViewStyle } from "react-native";
+import { OpaqueColorValue, StyleProp, ViewStyle, Image, ImageStyle } from "react-native";
 
 // Add your SFSymbol to MaterialIcons mappings here.
 const MAPPING = {
-  // See MaterialIcons here: https://icons.expo.fyi
-  // See SF Symbols in the SF Symbols app on Mac.
   home: "home",
   "house.fill": "home",
+  car: "directions-car",
   "car.fill": "directions-car",
-  car: "directions-car", // fallback for plain 'car' too
   magnifyingglass: "search",
-  "person.fill": "person",
-  "directions-car": "directions-car",
-  repair: "car-wrench",
-  // "car-wrench": "car-wrench",
   search: "search",
+  "person.fill": "person",
   person: "person",
-} as Partial<
+  "chat": "chat", // mapped to MaterialIcons' "help"
+  "blog": "library-books", // maps to blog-style icon
+  "article": "article", // fallback
+  "local-offer": "local-offer",
+  "car-wrench": "car-repair", // updated if using Material
+}as Partial<
   Record<
     import("expo-symbols").SymbolViewProps["name"],
     React.ComponentProps<typeof MaterialIcons>["name"]
@@ -58,6 +59,11 @@ export function IconSymbol({
   if (!iconName && (name === "house.fill" || name === "wrench.fill")) {
     iconName = name === "house.fill" ? "home" : "build";
   }
+  if (!iconName && (name === "chatbubble-ellipses" || name === "chat" || name === "bubble")) {
+    return <Ionicons name="chatbubble-ellipses" size={size} color={color as string} style={style as any} />;
+  }
+  
+  
   if (!iconName) {
     iconName = "directions-car"; // Default to car icon for unknowns
   }

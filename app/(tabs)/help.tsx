@@ -1,56 +1,75 @@
-import { StyleSheet, View, SafeAreaView, ScrollView, Text } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Stack } from 'expo-router';
-import SocialIntentsChat from '../../components/web/SocialIntentsChat';
+import React from "react";
+import {
+  StyleSheet,
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  Image,
+  Linking,
+  Platform
+} from "react-native";
+import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from "../../hooks/useTheme";
+
+const theme = {
+  spacing: {
+    sm: 8,
+    md: 16,
+    lg: 24,
+    screenPadding: 20,
+  },
+  borderRadius: {
+    sm: 4,
+    md: 8,
+    lg: 12,
+  },
+  colors: {
+    primary: '#2C4EEE',
+    secondary: '#6c757d',
+  },
+};
 
 export default function HelpScreen() {
-  const insets = useSafeAreaInsets();
+  const handleEmailPress = () => {
+    // Open default email client
+    const email = 'support@weels.ai';
+    const subject = 'Support Request';
+    const body = 'Hello Weels Support Team,\n\nI need assistance with:';
+    const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+   
+    // For web
+    if (typeof window !== 'undefined' && Platform.OS === 'web') {
+      window.open(mailtoUrl, '_blank');
+    } else {
+      // For React Native
+      Linking.openURL(mailtoUrl);
+    }
+  };
 
   return (
-    <SafeAreaView style={[styles.container, { paddingTop: insets.top }]}>
-      <Stack.Screen
-        options={{
-          title: 'Help & Support',
-          headerShown: true,
-        }}
-      />
-      <ScrollView style={styles.content}>
-        <View style={styles.section}>
-          <Text style={styles.title}>How can we help you?</Text>
-          <Text style={styles.subtitle}>
-            Our support team is here to help you with any questions or issues you may have.
-          </Text>
-          
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>Live Chat Support</Text>
-            <Text style={styles.cardText}>
-              Chat with our support team in real-time. We're available 24/7 to assist you.
-            </Text>
-            <View style={styles.chatContainer}>
-              <SocialIntentsChat />
-            </View>
-          </View>
-
-          <View style={styles.faqSection}>
-            <Text style={styles.sectionTitle}>Frequently Asked Questions</Text>
-            
-            <View style={styles.faqItem}>
-              <Text style={styles.question}>How do I reset my password?</Text>
-              <Text style={styles.answer}>
-                You can reset your password by clicking on 'Forgot Password' on the login screen.
-              </Text>
-            </View>
-
-            <View style={styles.faqItem}>
-              <Text style={styles.question}>What payment methods do you accept?</Text>
-              <Text style={styles.answer}>
-                We accept all major credit cards, PayPal, and bank transfers.
-              </Text>
-            </View>
-          </View>
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.pageTitle}>HELP & SUPPORT</Text>
+      </View>
+      
+      <View style={styles.content}>
+        <Text style={styles.title}>How can we help you?</Text>
+        <Text style={styles.description}>
+          Our team is here to help you with any questions or issues you may have.
+        </Text>
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity style={styles.supportButton} onPress={() => {}}>
+            <Ionicons name="chatbubble-ellipses" size={20} color="#fff" style={styles.buttonIcon} />
+            <Text style={styles.buttonText}>Live Chat</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.supportButton} onPress={handleEmailPress}>
+            <Ionicons name="mail" size={20} color="#fff" style={styles.buttonIcon} />
+            <Text style={styles.buttonText}>Email Us</Text>
+          </TouchableOpacity>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+      </View>
+    </View>
   );
 }
 
@@ -58,76 +77,77 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8f9fa',
+    justifyContent: 'flex-start',
   },
-  content: {
-    flex: 1,
-    padding: 16,
+
+  header: {
+    paddingTop: Platform.OS === 'ios' ? 100 : 90,
+    paddingBottom: 20,
+    alignItems: 'center',
   },
-  section: {
-    marginBottom: 32,
-  },
-  title: {
+
+  pageTitle: {
     fontSize: 28,
     fontWeight: 'bold',
-    marginBottom: 8,
-    color: '#1a1a1a',
+    color: '#2C4EEE',
+    textAlign: 'center',
+    marginBottom: 10,
   },
-  subtitle: {
-    fontSize: 16,
-    color: '#666',
-    marginBottom: 24,
+
+  content: {
+    flex: 1,
+    justifyContent: 'space-evenly',
+    alignItems: 'center',
+    paddingHorizontal: 32,
+    paddingVertical: 100,
+    marginBottom: 70,
+    marginTop: -100, // move entire content upward
   },
-  card: {
-    backgroundColor: 'white',
-    borderRadius: 12,
-    padding: 20,
-    marginBottom: 24,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  cardTitle: {
-    fontSize: 20,
+
+
+  title: {
+    fontSize: 22,
     fontWeight: '600',
-    marginBottom: 12,
     color: '#1a1a1a',
+    textAlign: 'center',
+    lineHeight: 28,
   },
-  cardText: {
-    fontSize: 15,
+
+  description: {
+    fontSize: 16,
     color: '#4a4a4a',
-    marginBottom: 20,
-    lineHeight: 22,
+    textAlign: 'center',
+    lineHeight: 24,
+    paddingHorizontal: 20,
   },
-  chatContainer: {
-    minHeight: 200,
-    marginTop: 16,
+
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    maxWidth: 400,
+    gap: 16,
   },
-  faqSection: {
-    marginTop: 16,
+
+  supportButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.screenPadding,
+    borderRadius: theme.borderRadius.md,
+    backgroundColor: theme.colors.primary,
+    minWidth: 120,
   },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: '600',
-    marginBottom: 16,
-    color: '#1a1a1a',
+
+  buttonIcon: {
+    marginRight: 8,
   },
-  faqItem: {
-    marginBottom: 20,
-    paddingBottom: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-  },
-  question: {
+
+  buttonText: {
+    color: '#fff',
     fontSize: 16,
     fontWeight: '600',
-    marginBottom: 8,
-    color: '#2c3e50',
-  },
-  answer: {
-    fontSize: 14,
-    color: '#666',
-    lineHeight: 20,
   },
 });
