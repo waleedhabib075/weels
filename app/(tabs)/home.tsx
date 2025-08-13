@@ -20,7 +20,7 @@ import {
 import CustomBottomNavigation from "../components/customBottomNavigation";
 import CustomButton from "../components/custombutton";
 import LogoWithText from "../components/LogoWithText";
-
+import DrawerContent from "../components/drawer";
 const screenWidth = Dimensions.get("window").width;
 const screenHeight = Dimensions.get("window").height;
 
@@ -41,8 +41,9 @@ export default function HomeScreen() {
         <View style={styles.socialIconsContainer}>
           <SocialIconsMobile />
 
-         
+        
         </View>
+         
 
         <View style={styles.heroContentCentered}>
           <Text style={styles.heroHeadingMobile}>

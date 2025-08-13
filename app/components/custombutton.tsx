@@ -31,12 +31,12 @@ const styles = StyleSheet.create({
     justifyContent: "center"
   },
   buttonIcon: {
-    marginRight: 8
-  },
+    marginRight: 5  },
   buttonText: {
     color: "#fff",
     fontSize: 16,
-    fontWeight: "500"
+    fontWeight: "500",
+    textAlign: "center"
   }
 });
 

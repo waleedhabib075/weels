@@ -34,31 +34,27 @@ const BlogScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Blog</Text>
-        <TouchableOpacity onPress={goToSearch} style={styles.searchButton}>
+      {/* <View style={styles.header}>
+        <Text style={styles.headerTitle}>BLOG</Text>
+        {/* <TouchableOpacity onPress={goToSearch} style={styles.searchButton}>
           <Text style={styles.searchButtonText}>Search Articles</Text>
           <Ionicons name="arrow-forward" size={18} color="white" />
-        </TouchableOpacity>
-      </View>
+        </TouchableOpacity> */}
+      {/* </View> */}
 
       {/* Blog Content */}
-      <ScrollView contentContainerStyle={styles.contentContainer}>
-        <View style={styles.card}>
-          <Text style={styles.sectionTitle}>Latest Articles</Text>
-          <View style={styles.webviewContainer}>
+      
+      
             <WebView
               source={{ uri: `https://micarbuddy.com/?nocache=${nocache}` }}
               style={styles.webview}
-              nestedScrollEnabled
+              nestedScrollEnabled 
               scrollEnabled
             />
-          </View>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+     
+    </View>
   );
 };
 
@@ -66,12 +62,13 @@ const useStyles = createThemedStyles((theme) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: theme.colors.background,
+      backgroundColor: "white",
+      paddingTop: Platform.OS === "ios" ? 100 : 90,
     },
-    header: {
+    header: { 
       flexDirection: "row",
-      justifyContent: "space-between",
       alignItems: "center",
+      justifyContent: "center",
       paddingHorizontal: 16,
       paddingTop: Platform.OS === "android" ? 40 : 16,
       paddingBottom: 12,

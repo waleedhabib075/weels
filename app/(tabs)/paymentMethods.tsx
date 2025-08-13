@@ -17,8 +17,8 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { createThemedStyles, useTheme } from "../hooks/useTheme";
-import CustomBottomNavigation from "./components/customBottomNavigation";
+import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import CustomBottomNavigation from "../components/customBottomNavigation";
 
 type PaymentMethod = "paypal" | "stripe" | "card" | "Bank Transfer";
 type PaymentScreen = "methods" | "form";

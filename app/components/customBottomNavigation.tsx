@@ -27,8 +27,8 @@ const navItems: NavItem[] = [
   { name: "Home", icon: "home", route: "/home" },
   { name: "Car Search", icon: "search", route: "/carsearch" },
   { name: "My Cars", icon: "car.fill", route: "/mycar" },
-  { name: "Account", icon: "person.fill", route: "/profile" },
-  { name: "Blog", icon: "blog", route: "/blog" },
+  { name: "Subscribe", icon: "cube-outline", route: "/subscriptionspage" },
+  { name: "Blog", icon: "blog", route: "/blogpage" },
   { name: "Support", icon: "bubble", route: "/help" },
 ];
 
