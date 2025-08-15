@@ -55,7 +55,7 @@ export default function HelpScreen() {
       </View>
       
       <View style={styles.content}>
-        <Text style={styles.title}>How can we help you?</Text>
+        <Text style={styles.title}>How may we help you?</Text>
         <Text style={styles.description}>
           Our team is here to help you with any questions or issues you may have.
         </Text>

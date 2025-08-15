@@ -219,25 +219,8 @@ export default function EditProfileScreen() {
 
         <View style={styles.buttonContainer}>
 
-       <CustomButton title="Update" onPress={()=>{}} style={{backgroundColor: theme.colors.primary}} icon ="person-outline" />
-       <CustomButton title="Add Payment Method(s)" onPress={() => router.push("/paymentMethods")} style={{backgroundColor: theme.colors.primary}} icon="card-outline" />
-       <CustomButton title="Add Car" onPress={handleAddCar} style={{backgroundColor: theme.colors.primary}} icon="car-sport-outline" />
-        </View>
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Subscription</Text>
-          <TouchableOpacity 
-            style={styles.subscriptionButton}
-            onPress={navigateToSubscriptions}
-          >
-            <View style={styles.subscriptionInfo}>
-              <Ionicons name="card-outline" size={24} color={theme.colors.primary} />
-              <View style={styles.subscriptionTextContainer}>
-                <Text style={styles.subscriptionTitle}>Manage Subscription</Text>
-                <Text style={styles.subscriptionSubtitle}>View and update your subscription plan</Text>
-              </View>
-            </View>
-            <Ionicons name="chevron-forward" size={20} color={theme.colors.text.secondary} />
-          </TouchableOpacity>
+       <CustomButton title="Update" onPress={()=>{}} style={{backgroundColor: theme.colors.primary}} icon="person-outline"/>
+       
         </View>
       </Animated.ScrollView>
     </SafeAreaView>

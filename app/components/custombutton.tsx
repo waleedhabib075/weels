@@ -21,23 +21,23 @@ const CustomButton: React.FC<CustomButtonProps> = ({ title, onPress, icon, style
 const styles = StyleSheet.create({
   button: {
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "center", // ensures vertical centering
     backgroundColor: "#2C4EEE",
     paddingVertical: 10,
-    paddingHorizontal: 16,
+    
+    paddingHorizontal: 16, // consistent side padding
     borderRadius: 8,
-    width: 200, // Same width as Help button
-    height: 44, // Same height as Help button
-    justifyContent: "center"
+    width: 200,
+    height: 44,
   },
   buttonIcon: {
-    marginRight: 5  },
+    marginRight: 8, // fixed space between icon and text
+  },
   buttonText: {
     color: "#fff",
     fontSize: 16,
     fontWeight: "500",
-    textAlign: "center"
-  }
+  },
 });
 
 export default CustomButton;

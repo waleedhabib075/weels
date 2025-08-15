@@ -27,26 +27,27 @@ export default function SubscriptionsPage() {
         The basic features of this app are free to use. However, you may Subscribe for one or more of our premium services, and add your Account details and Payment method(s).        </Text>
         {/* Buttons */}
         <View style={styles.buttonContainer}>
-        <CustomButton
-            title="Subscribe"
-            onPress={() => router.push("../subscriptions")}
-            icon="cube-outline"
-            style={{ flex: 1 ,  }}
-          />
-          <CustomButton
-            title="Account"
-            onPress={() => router.push("/(tabs)/profile")}
-            icon="newspaper-outline"
-            style={{ flex: 1 , }}
-          />
-          <CustomButton
-            title="Payment"
-            onPress={() => router.push("/(tabs)/paymentMethods")}
-            icon="card-outline"
-            style={{ flex: 1 , }}
-          />
-         
-        </View>
+  <CustomButton
+    title="Subscribe"
+    onPress={() => router.push("../subscriptions")}
+    icon="notifications"
+    style={{ width: "100%", minHeight: 45 }}
+  />
+  <CustomButton
+    title="Account"
+    onPress={() => router.push("/(tabs)/profile")}
+    icon="newspaper"
+    style={{ width: "100%", minHeight: 45 }}
+  />
+  <CustomButton
+    title="Payment"
+    onPress={() => router.push("/(tabs)/paymentMethods")}
+    icon="card"
+    style={{ width: "100%", minHeight: 45 ,}}
+  />
+</View>
+
+
       </View>
 
       {/* Bottom Navigation */}
@@ -70,6 +71,8 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "bold",
     color: "#2C4EEE",
+    paddingBottom: 20,
+
     textAlign: "center",
     marginBottom: 10,
   },
@@ -79,6 +82,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 32,
     paddingVertical: 100,
+    paddingBottom: 20,
+
     marginBottom: 70,
     marginTop: -100, // same trick as HelpScreen to move content upward
   },
@@ -86,6 +91,8 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: "600",
     color: "#1a1a1a",
+    paddingBottom: 20,
+
     textAlign: "left",
     lineHeight: 28,
   },
@@ -94,15 +101,17 @@ const styles = StyleSheet.create({
     color: "#4a4a4a",
     textAlign: "left",
     lineHeight: 24,
+    paddingBottom: 20,
+
     paddingHorizontal: 20,
   },
   buttonContainer: {
     flexDirection: "column",
     justifyContent: "center",
-    alignItems: "center",
-    height: "32%",
-    maxHeight: 150,
+    alignItems: "center", 
+    width: "50%",
+    maxWidth: 250,
     gap: 16,
-   
-  },
+  }
+  
 });

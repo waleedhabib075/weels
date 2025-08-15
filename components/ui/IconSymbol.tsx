@@ -62,6 +62,10 @@ export function IconSymbol({
   if (!iconName && (name === "chatbubble-ellipses" || name === "chat" || name === "bubble")) {
     return <Ionicons name="chatbubble-ellipses" size={size} color={color as string} style={style as any} />;
   }
+ 
+  if (!iconName && (name === "notifications-outline")) {
+    return <Ionicons name="notifications-outline" size={size} color={color as string} style={style as any} />;
+  }
   
   
   if (!iconName) {

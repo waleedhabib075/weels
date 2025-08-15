@@ -191,6 +191,7 @@ export default function RootLayout() {
           <Animated.Text style={styles.typewriterText}>
             {displayText}
           </Animated.Text>
+
         </View>
       </Animated.View>
     );
