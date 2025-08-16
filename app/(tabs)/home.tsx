@@ -62,7 +62,7 @@ export default function HomeScreen() {
             title="About weels"
             onPress={() => router.push("/aboutWeels")}
             icon="information-circle"
-            style={{ width: "40%" }}
+            style={{ width: "40%" ,alignSelf: "center", top: 30}}
           />
         </View>
       </LinearGradient>
@@ -159,6 +159,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 0,
     marginTop: screenHeight * 0.1, // Offset below social icons
+    bottom: 70,
   },
 
   header: {

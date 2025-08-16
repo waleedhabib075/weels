@@ -100,13 +100,13 @@ export default function LoginScreen() {
             <Text style={styles.logoText}>weels</Text>
           </View>
 
-          <View style={styles.heroTextMobile}>
-            <Text style={styles.title}>
-              Finding and maintaining your perfect used car
+          {/* Updated hero content section to match home.tsx */}
+          <View style={styles.heroContentCentered}>
+            <Text style={styles.heroHeadingMobile}>
+              Finding and maintaining{"\n"}
+              your perfect used car
             </Text>
-          </View>
 
-          <View style={styles.mainContent}>
             <Image
               source={require("../assets/images/lamboo.png")}
               style={styles.carImage}
@@ -114,14 +114,14 @@ export default function LoginScreen() {
             />
           </View>
 
-          <TouchableOpacity
+
+          <View ref={loginRef} style={styles.bottomContent}>
+          {/* <TouchableOpacity
             style={styles.scrollDownButton}
             onPress={scrollToLogin}
           >
             <Text style={styles.scrollDownText}>↓ Login</Text>
-          </TouchableOpacity>
-
-          <View ref={loginRef} style={styles.bottomContent}>
+          </TouchableOpacity> */}
             <View style={styles.inputsContainer}>
               <Text style={styles.title1}>Email</Text>
               <Controller
@@ -222,6 +222,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     scrollContainer: {
       paddingBottom: 80,
+      minHeight: screenHeight, // Ensure full screen height
     },
     header: {
       marginTop: screenHeight * 0.05,
@@ -237,39 +238,40 @@ const useStyles = createThemedStyles((theme) =>
     heroContainer: {
       flex: 1,
     },
-    heroTextMobile: {
-      marginTop: 20,
+    // Updated to match home.tsx styling but with better positioning
+    heroContentCentered: {
+      justifyContent: "center",
       alignItems: "center",
+      paddingHorizontal: 20,
+      marginTop: screenHeight * 0.08, // More space below social icons
+      marginBottom: 115, // Space above scroll button
     },
-    mainContent: {
-      marginTop: 10,
-      alignItems: "center",
-    },
-    title: {
-      fontSize: theme.typography.fontSize.xxl,
-      ...getFontStyle("Montserrat", "500"),
+    // Updated to match home.tsx text styling
+    heroHeadingMobile: {
+      fontSize: 24, // Increased font size to match home.tsx
+      fontWeight: "500",
+      textAlign: "left",
+      color: "white",
       lineHeight: 30,
-      marginBottom: theme.spacing.md,
-      color: "#FFFFFF", // Keep text above car image white
-      top: 30,
-      paddingHorizontal: 0,
-      textAlign: "center",
+      marginBottom: 20,
     },
     title1: {
-      fontSize: theme.typography.fontSize.sm,
+      fontSize: 16,
       ...getFontStyle("Montserrat", "500"),
       lineHeight: 15,
       marginBottom: theme.spacing.sm,
       color: "#000000", // Change all other text to full black
     },
-
+    // Updated car image styling to match home.tsx but smaller to fit screen
     carImage: {
-      width: "90%",
-      height: 300,
+      width: screenWidth * 0.9, // Slightly smaller than home
+      height: 300, // Reduced height to fit better
+      marginVertical: 20,
     },
     scrollDownButton: {
       alignSelf: "center",
-      marginVertical: 20,
+      marginVertical: 15, // Reduced margin
+      marginBottom: 20,
     },
     scrollDownText: {
       color: "#000000", // Change all other text to full black
@@ -278,8 +280,9 @@ const useStyles = createThemedStyles((theme) =>
       ...getFontStyle("Montserrat", "600"),
     },
     bottomContent: {
-      paddingHorizontal: screenWidth * 0.05,
-      paddingBottom: screenHeight * 0.05,
+      paddingHorizontal: screenWidth * 0.09,
+      paddingBottom: screenHeight * 0.10,
+      bottom: "10%",
     },
     inputsContainer: {
       marginBottom: theme.spacing.md,
