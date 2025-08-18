@@ -1,17 +1,10 @@
-import { getFontStyle } from "@/utils/fontHelper";
 import { useRouter } from "expo-router";
 import React from "react";
-import {
-  Dimensions,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Dimensions, Platform, StyleSheet, Text, View } from "react-native";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import CustomButton from "../components/custombutton";
 
 const screenWidth = Dimensions.get("window").width;
-const screenHeight = Dimensions.get("window").height;
 
 export default function RepairScreen() {
   const router = useRouter();
@@ -20,26 +13,33 @@ export default function RepairScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Top Box */}
-      <View style={styles.mainBox}>
-        <Text style={styles.mainTitle}>Repairs</Text>
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.pageTitle}>REPAIR</Text>
       </View>
 
-      {/* Sub-boxes */}
-      <View style={styles.subContainer}>
-        <TouchableOpacity
-          style={styles.button}
-          onPress={() => router.push("/RepairServices")}
-        >
-          <Text style={styles.buttonText}>Repairs</Text>
-        </TouchableOpacity>
+      {/* Content */}
+      <View style={styles.content}>
+        <Text style={styles.title}>Vehicle Services</Text>
+        <Text style={styles.description}>
+          Get professional repairs and find trusted repair shops for your
+          vehicle
+        </Text>
+        <View style={styles.buttonContainer}>
+          <CustomButton
+            title="Repair"
+            onPress={() => router.push("/RepairServices")}
+            icon="build"
+            style={{ flex: 1 }}
+          />
 
-        <TouchableOpacity
-          style={styles.button}
-          onPress={() => router.push("/RecommendedShops")}
-        >
-          <Text style={styles.buttonText}>Repair Shops</Text>
-        </TouchableOpacity>
+          <CustomButton
+            title="Shops"
+            onPress={() => router.push("/RecommendedShops")}
+            icon="business"
+            style={{ flex: 1 }}
+          />
+        </View>
       </View>
     </View>
   );
@@ -49,52 +49,50 @@ const useStyles = createThemedStyles((theme) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: "#fff",
-      paddingTop: screenHeight * 0.1,
+      backgroundColor: "#f8f9fa",
+      justifyContent: "flex-start",
+    },
+    header: {
+      paddingTop: Platform.OS === "ios" ? 100 : 90,
+      paddingBottom: 20,
       alignItems: "center",
     },
-    mainBox: {
-      width: screenWidth * 0.7,
-      height: 80,
-      backgroundColor: "#f5f5f5",
-      borderWidth: 1,
-      borderColor: "#aaa",
-      shadowColor: "#000",
-      shadowOffset: { width: 2, height: 2 },
-      shadowOpacity: 0.3,
-      shadowRadius: 2,
-      elevation: 4,
-      justifyContent: "center",
-      alignItems: "center",
-      marginBottom: 40,
-    },
-    mainTitle: {
-      fontSize: 20,
+    pageTitle: {
+      fontSize: 28,
       fontWeight: "bold",
+      color: "#2C4EEE",
+      textAlign: "center",
+      marginBottom: 10,
     },
-    subContainer: {
+    content: {
+      flex: 1,
+      justifyContent: "space-evenly",
+      alignItems: "center",
+      paddingHorizontal: 32,
+      paddingVertical: 100,
+      marginBottom: 70,
+      marginTop: -100, // move entire content upward
+    },
+    title: {
+      fontSize: 22,
+      fontWeight: "600",
+      color: "#1a1a1a",
+      textAlign: "center",
+      lineHeight: 28,
+    },
+    description: {
+      fontSize: 16,
+      color: "#4a4a4a",
+      textAlign: "center",
+      lineHeight: 24,
+      paddingHorizontal: 20,
+    },
+    buttonContainer: {
       flexDirection: "row",
       justifyContent: "space-between",
-      width: screenWidth * 0.9,
-      paddingHorizontal: 10,
-      gap: theme.spacing.md,
-    },
-    button: {
-      flex: 1,
-      backgroundColor: theme.colors.primary,
-      padding: theme.spacing.sm,
-      borderRadius: theme.borderRadius.md,
-      alignItems: "center",
-      justifyContent: "center",
-      marginHorizontal: 0,
-      minWidth: 0,
-      elevation: 2,
-    },
-    buttonText: {
-      ...getFontStyle("Montserrat", "600"),
-      color: "#fff",
-      fontSize: theme.typography.fontSize.md,
-      textAlign: "center",
+      width: "100%",
+      maxWidth: 400,
+      gap: 16,
     },
   })
 );

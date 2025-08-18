@@ -6,7 +6,7 @@ import { Stack, usePathname, useRouter } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Animated, Platform, StyleSheet, Text, View } from "react-native";
+import { Animated, Platform, StyleSheet, View } from "react-native";
 import "react-native-reanimated";
 
 // Import our custom theme provider and theme
@@ -38,14 +38,14 @@ export default function RootLayout() {
     "Montserrat-Black": require("../assets/fonts/Montserrat-Black.ttf"),
     "Montserrat-Thin": require("../assets/fonts/Montserrat-Thin.ttf"),
     Nunito: require("../assets/fonts/Nunito-Regular.ttf"),
-    
+
     // Poppins fonts for consistent text rendering
-    'Poppins': require("../assets/fonts/Poppins-Regular.ttf"),
-    'Poppins-Regular': require("../assets/fonts/Poppins-Regular.ttf"),
-    'Poppins-Medium': require("../assets/fonts/Poppins-Medium.ttf"),
-    'Poppins-SemiBold': require("../assets/fonts/Poppins-SemiBold.ttf"),
-    'Poppins-Bold': require("../assets/fonts/Poppins-Bold.ttf"),
-    
+    Poppins: require("../assets/fonts/Poppins-Regular.ttf"),
+    "Poppins-Regular": require("../assets/fonts/Poppins-Regular.ttf"),
+    "Poppins-Medium": require("../assets/fonts/Poppins-Medium.ttf"),
+    "Poppins-SemiBold": require("../assets/fonts/Poppins-SemiBold.ttf"),
+    "Poppins-Bold": require("../assets/fonts/Poppins-Bold.ttf"),
+
     Manrope: require("../assets/fonts/Manrope-Regular.ttf"),
   });
 
@@ -120,22 +120,16 @@ export default function RootLayout() {
     console.log("appIsReady:", appIsReady, "fontsLoaded:", fontsLoaded);
 
     if (appIsReady && fontsLoaded) {
-      // Hide the native splash screen
-      await SplashScreen.hideAsync();
-      console.log("Splash screen hidden.");
+      // Don't hide the native splash screen immediately
+      // Let it stay visible until your custom splash is ready
 
-      // Fade in the logo
-      Animated.timing(logoOpacity, {
-        toValue: 1,
-        duration: 800,
-        useNativeDriver: true,
-      }).start();
+      // Fade in the logo immediately
+      logoOpacity.setValue(1);
 
       // Start typewriter effect after logo appears
       setTimeout(() => {
         let currentIndex = 0;
 
-        // Create interval for typewriter effect
         const typewriterInterval = setInterval(() => {
           if (currentIndex <= fullText.length) {
             setDisplayText(fullText.substring(0, currentIndex));
@@ -150,7 +144,9 @@ export default function RootLayout() {
                 duration: 800,
                 useNativeDriver: false, // Color animations can't use native driver
               }).start(() => {
-                // After all animations complete, finish
+                // Now hide the native splash screen
+                SplashScreen.hideAsync();
+
                 setTimeout(() => {
                   console.log("Splash animation complete.");
                   setIsSplashAnimationComplete(true);
@@ -168,14 +164,12 @@ export default function RootLayout() {
     return null;
   }
   if (!isSplashAnimationComplete) {
-    <Animated.Text style={styles.typewriterText}>{displayText}</Animated.Text>
-
-    // Interpolate the background color from black to #F0F0F0
+    // Interpolate the background color from #F8F8F8 to #F8F8F8 (no change)
     const backgroundColor = bgColorAnimation.interpolate({
       inputRange: [0, 1],
-      outputRange: ["#F8F8F8", "#F8F8F8"],
+      outputRange: ["#F8F8F8", "#F8F8F8"], // Keep consistent with native splash
     });
-  
+
     return (
       <Animated.View
         style={[styles.container, { backgroundColor }]}
@@ -187,16 +181,13 @@ export default function RootLayout() {
             style={[styles.logo, { opacity: logoOpacity }]}
             resizeMode="contain"
           />
-          {/* ✅ Add this */}
           <Animated.Text style={styles.typewriterText}>
             {displayText}
           </Animated.Text>
-
         </View>
       </Animated.View>
     );
   }
-  
 
   return (
     <ThemeProvider>
@@ -282,13 +273,14 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
   },
   typewriterText: {
-    fontFamily: Platform.OS === 'web' ? '"Poppins", sans-serif' : 'Poppins-SemiBold',
+    fontFamily:
+      Platform.OS === "web" ? '"Poppins", sans-serif' : "Poppins-SemiBold",
     fontSize: 30,
-    fontWeight: Platform.OS === 'web' ? '500' : 'normal',
+    fontWeight: Platform.OS === "web" ? "500" : "normal",
     letterSpacing: 0.1,
     marginLeft: 2,
-    color: '#000000',
+    color: "#000000",
     includeFontPadding: false,
-    textAlignVertical: 'center',
+    textAlignVertical: "center",
   },
 });
