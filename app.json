@@ -1,37 +1,25 @@
 {
   "expo": {
-    "name": "mi-car-buddy",
-    "slug": "mi-car-buddy",
+    "name": "weels",
+    "slug": "weels",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/weelzLogo.png",
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/images/weelzLogo.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#F8F8F8"
+      "image": "./assets/images/splash2.png",
+      "backgroundColor": "#ffffff",
+      "resizeMode": "cover"
     },
     "ios": {
-      "supportsTablet": true,
-      "icon": "./assets/images/weelzLogo.png",
-      "splash": {
-        "image": "./assets/images/weelzLogo.png",
-        "resizeMode": "contain",
-        "backgroundColor": "#F8F8F8"
-      }
+      "supportsTablet": true
     },
     "android": {
-      "icon": "./assets/images/weelzLogo.png",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/weelzLogo.png",
-        "backgroundColor": "#F8F8F8"
-      },
-      "splash": {
-        "image": "./assets/images/weelzLogo.png",
-        "resizeMode": "contain",
-        "backgroundColor": "#F8F8F8"
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff",
+        "resizeMode": "cover"
       }
     },
     "web": {
@@ -41,16 +29,6 @@
       "name": "weels"
     },
     "plugins": [
-      "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "image": "./assets/images/weelzLogo.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#F8F8F8"
-        }
-      ],
       [
         "expo-font",
         {
@@ -68,7 +46,7 @@
         "origin": false
       },
       "eas": {
-        "projectId": "3f2c9249-143a-4c73-ad81-bd5d2d1f8afd"
+        "projectId": "2a475dda-5fe0-47bb-937e-69848d3e4926"
       }
     }
   }

@@ -26,7 +26,7 @@
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="myapp"/>
-        <data android:scheme="com.waleedhabib.weels"/>
+        <data android:scheme="com.waleedg.weels"/>
         <data android:scheme="exp+weels"/>
       </intent-filter>
     </activity>

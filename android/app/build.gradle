@@ -86,9 +86,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'com.waleedhabib.weels'
+    namespace 'com.waleedg.weels'
     defaultConfig {
-        applicationId 'com.waleedhabib.weels'
+        applicationId 'com.waleedg.weels'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

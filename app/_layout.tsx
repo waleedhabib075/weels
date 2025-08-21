@@ -15,7 +15,7 @@ import { ThemeProvider } from "@/hooks/useTheme";
 
 import { CarSearchProvider } from "../context/preferencesContext";
 
-// Keep the splash screen visible while we fetch resources
+// CRITICAL: Prevent auto hide and configure splash
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -26,9 +26,8 @@ export default function RootLayout() {
   const [isSplashAnimationComplete, setIsSplashAnimationComplete] =
     useState(false);
 
-  // Improved font loading with explicit names for different platforms and weights
+  // Font loading
   const [fontsLoaded] = useFonts({
-    // Register all the font variants you need
     Montserrat: require("../assets/fonts/Montserrat-Regular.ttf"),
     "Montserrat-Regular": require("../assets/fonts/Montserrat-Regular.ttf"),
     "Montserrat-Medium": require("../assets/fonts/Montserrat-Medium.ttf"),
@@ -38,53 +37,50 @@ export default function RootLayout() {
     "Montserrat-Black": require("../assets/fonts/Montserrat-Black.ttf"),
     "Montserrat-Thin": require("../assets/fonts/Montserrat-Thin.ttf"),
     Nunito: require("../assets/fonts/Nunito-Regular.ttf"),
-
-    // Poppins fonts for consistent text rendering
     Poppins: require("../assets/fonts/Poppins-Regular.ttf"),
     "Poppins-Regular": require("../assets/fonts/Poppins-Regular.ttf"),
     "Poppins-Medium": require("../assets/fonts/Poppins-Medium.ttf"),
     "Poppins-SemiBold": require("../assets/fonts/Poppins-SemiBold.ttf"),
     "Poppins-Bold": require("../assets/fonts/Poppins-Bold.ttf"),
-
     Manrope: require("../assets/fonts/Manrope-Regular.ttf"),
   });
 
   // Animation values
   const logoOpacity = useRef(new Animated.Value(0)).current;
-  const textWidth = useRef(new Animated.Value(0)).current;
+  const bgColorAnimation = useRef(new Animated.Value(0)).current;
 
   // Typewriter effect state
   const [displayText, setDisplayText] = useState("");
   const fullText = "weels";
-
-  // Background color animation
-  const bgColorAnimation = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     async function prepare() {
       try {
         console.log("Preparing app...");
 
+        // IMMEDIATELY hide the native splash screen to prevent grid
+        await SplashScreen.hideAsync();
+
         // Check login status
         const userToken = await AsyncStorage.getItem("userToken");
         console.log("User token:", userToken);
         setIsLoggedIn(!!userToken);
-        if (!userToken) {
-          router.replace("/");
-        }
 
-        // Artificially delay for a smoother transition
-        await new Promise((resolve) => setTimeout(resolve, 500));
+        // Small delay for smooth transition
+        await new Promise((resolve) => setTimeout(resolve, 300));
       } catch (e) {
         console.warn("Error during preparation:", e);
+        await SplashScreen.hideAsync(); // Ensure splash is hidden even on error
       } finally {
         console.log("App is ready.");
         setAppIsReady(true);
       }
     }
 
-    prepare();
-  }, []);
+    if (fontsLoaded) {
+      prepare();
+    }
+  }, [fontsLoaded]);
 
   useEffect(() => {
     if (Platform.OS === "web" && typeof window !== "undefined") {
@@ -106,7 +102,6 @@ export default function RootLayout() {
     if (Platform.OS === "web" && typeof document !== "undefined") {
       document.title = "Weels";
 
-      // Add Google Fonts link for Poppins
       const link = document.createElement("link");
       link.rel = "stylesheet";
       link.href =
@@ -115,59 +110,61 @@ export default function RootLayout() {
     }
   }, []);
 
+  const startSplashAnimation = useCallback(() => {
+    console.log("Starting splash animation");
+
+    // Start custom splash animation immediately
+    logoOpacity.setValue(1);
+
+    // Start typewriter effect
+    setTimeout(() => {
+      let currentIndex = 0;
+      const typewriterInterval = setInterval(() => {
+        if (currentIndex <= fullText.length) {
+          setDisplayText(fullText.substring(0, currentIndex));
+          currentIndex++;
+        } else {
+          clearInterval(typewriterInterval);
+
+          setTimeout(() => {
+            Animated.timing(bgColorAnimation, {
+              toValue: 1,
+              duration: 800,
+              useNativeDriver: false,
+            }).start(() => {
+              setTimeout(() => {
+                console.log("Splash animation complete.");
+                setIsSplashAnimationComplete(true);
+              }, 200);
+            });
+          }, 500);
+        }
+      }, 150);
+    }, 500);
+  }, [logoOpacity, bgColorAnimation, fullText]);
+
   const onLayoutRootView = useCallback(async () => {
-    console.log("onLayoutRootView called.");
-    console.log("appIsReady:", appIsReady, "fontsLoaded:", fontsLoaded);
-
-    if (appIsReady && fontsLoaded) {
-      // Don't hide the native splash screen immediately
-      // Let it stay visible until your custom splash is ready
-
-      // Fade in the logo immediately
-      logoOpacity.setValue(1);
-
-      // Start typewriter effect after logo appears
-      setTimeout(() => {
-        let currentIndex = 0;
-
-        const typewriterInterval = setInterval(() => {
-          if (currentIndex <= fullText.length) {
-            setDisplayText(fullText.substring(0, currentIndex));
-            currentIndex++;
-          } else {
-            clearInterval(typewriterInterval);
-
-            // After typewriter completes, animate background color
-            setTimeout(() => {
-              Animated.timing(bgColorAnimation, {
-                toValue: 1,
-                duration: 800,
-                useNativeDriver: false, // Color animations can't use native driver
-              }).start(() => {
-                // Now hide the native splash screen
-                SplashScreen.hideAsync();
-
-                setTimeout(() => {
-                  console.log("Splash animation complete.");
-                  setIsSplashAnimationComplete(true);
-                }, 200);
-              });
-            }, 500);
-          }
-        }, 150); // Interval between each character appearing
-      }, 1000);
+    if (appIsReady && fontsLoaded && !isSplashAnimationComplete) {
+      console.log("onLayoutRootView called - starting animation");
+      startSplashAnimation();
     }
-  }, [appIsReady, fontsLoaded]);
+  }, [
+    appIsReady,
+    fontsLoaded,
+    isSplashAnimationComplete,
+    startSplashAnimation,
+  ]);
 
-  // Don't proceed until fonts are loaded and app is ready
-  if (!appIsReady || !fontsLoaded || isLoggedIn === null) {
+  // Return null while fonts/app are loading (removed STEP 1)
+  if (!fontsLoaded || !appIsReady) {
     return null;
   }
+
+  // STEP 2: When app is ready but animation not complete → show animated splash
   if (!isSplashAnimationComplete) {
-    // Interpolate the background color from #F8F8F8 to #F8F8F8 (no change)
     const backgroundColor = bgColorAnimation.interpolate({
       inputRange: [0, 1],
-      outputRange: ["#F8F8F8", "#F8F8F8"], // Keep consistent with native splash
+      outputRange: ["#F8F8F8", "#F8F8F8"],
     });
 
     return (
@@ -177,9 +174,9 @@ export default function RootLayout() {
       >
         <View style={styles.logoContainer}>
           <Animated.Image
-            source={require("../assets/images/weelzLogo.png")}
+            source={require("../assets/images/icon.png")}
             style={[styles.logo, { opacity: logoOpacity }]}
-            resizeMode="contain"
+            resizeMode="center"
           />
           <Animated.Text style={styles.typewriterText}>
             {displayText}
@@ -189,13 +186,14 @@ export default function RootLayout() {
     );
   }
 
+  // Show main app with proper navigation
   return (
     <ThemeProvider>
       <CarSearchProvider>
         <StatusBar style="auto" backgroundColor={theme.colors.background} />
         <Stack
           screenOptions={{
-            headerShown: false, // Consistently hide the default header
+            headerShown: false,
             headerStyle: {
               backgroundColor: theme.colors.background,
             },
@@ -228,7 +226,6 @@ export default function RootLayout() {
           <Stack.Screen name="filters" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="carsSwipers" options={{ headerShown: false }} />
-
           <Stack.Screen name="questionaire" options={{ headerShown: false }} />
           <Stack.Screen name="questions" options={{ headerShown: false }} />
           <Stack.Screen name="carDetails" options={{ headerShown: false }} />
@@ -263,10 +260,9 @@ const styles = StyleSheet.create({
   },
   logoContainer: {
     flexDirection: "row",
-    alignItems: "center", // <-- Changed from "flex-end"
+    alignItems: "center",
     justifyContent: "center",
   },
-
   logo: {
     width: 60,
     height: 60,
@@ -274,12 +270,11 @@ const styles = StyleSheet.create({
   },
   typewriterText: {
     fontFamily:
-      Platform.OS === "web" ? '"Poppins", sans-serif' : "Poppins-SemiBold",
-    fontSize: 30,
-    fontWeight: Platform.OS === "web" ? "500" : "normal",
+      Platform.OS === "web" ? '"Poppins", sans-serif' : "Poppins-Regular",
+    fontWeight: Platform.OS === "web" ? "400" : "normal",
     letterSpacing: 0.1,
-    marginLeft: 2,
     color: "#000000",
+    fontSize: 30,
     includeFontPadding: false,
     textAlignVertical: "center",
   },

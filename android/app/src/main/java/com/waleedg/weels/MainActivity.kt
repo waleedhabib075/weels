@@ -1,4 +1,4 @@
-package com.waleedhabib.weels
+package com.waleedg.weels
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build
