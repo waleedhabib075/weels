@@ -93,9 +93,9 @@ export default function Header() {
           if (Platform.OS === "web") {
             window.location.hash = "#mailingList";
             // Smooth scroll to the element
-            const element = document.getElementById('mailingList');
+            const element = document.getElementById("mailingList");
             if (element) {
-              element.scrollIntoView({ behavior: 'smooth' });
+              element.scrollIntoView({ behavior: "smooth" });
             }
           } else {
             router.push("/#mailingList");
@@ -108,9 +108,9 @@ export default function Header() {
       // Already on home page, just scroll to the section
       if (Platform.OS === "web") {
         window.location.hash = "#mailingList";
-        const element = document.getElementById('mailingList');
+        const element = document.getElementById("mailingList");
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+          element.scrollIntoView({ behavior: "smooth" });
         }
       } else {
         router.push("/#mailingList");
@@ -209,7 +209,7 @@ export default function Header() {
               pathname === "/contact" && styles.activeNavText,
             ]}
           >
-            Contact
+            Support
           </Text>
         </Pressable>
 

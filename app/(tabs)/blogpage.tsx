@@ -1,12 +1,6 @@
-import React from "react";
-import {
-  StyleSheet,
-  View,
-  Text,
-  Platform,
-  SafeAreaView,
-} from "react-native";
 import { useRouter } from "expo-router";
+import React from "react";
+import { Platform, SafeAreaView, StyleSheet, Text, View } from "react-native";
 import CustomBottomNavigation from "../components/customBottomNavigation";
 import CustomButton from "../components/custombutton";
 
@@ -22,16 +16,18 @@ export default function CarSearch() {
 
       {/* Content */}
       <View style={styles.content}>
-        <Text style={styles.title}>Providing helpful information on used cars</Text>
+        <Text style={styles.title}>
+          Providing helpful information on used cars
+        </Text>
         <Text style={styles.description}>
-        Please enjoy our recent blog posts or search within our past posts
+          Please enjoy our recent blog posts or search within our past posts
         </Text>
         {/* Buttons */}
         <View style={styles.buttonContainer}>
           <CustomButton
             title="Posts"
             onPress={() => router.push("/blog")}
-            icon="newspaper-outline"
+            icon="newspaper"
             style={{ flex: 1 }}
           />
           <CustomButton

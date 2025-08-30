@@ -1,11 +1,10 @@
 "use client";
 import Layout from "@/components/layout";
-import theme from "@/constants/theme";
-import { getFontStyle } from "@/utils/fontHelper";
 import { usePathname } from "expo-router";
 import { useState } from "react";
 import {
   Dimensions,
+  Linking,
   Platform,
   ScrollView,
   StyleSheet,
@@ -21,6 +20,7 @@ import WebChatWidget from "@/components/web/MicrosoftChatbot";
 export const options = {
   headerShown: false,
 };
+
 // Get device dimensions
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
@@ -49,6 +49,24 @@ export default function contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleEmailPress = () => {
+    // Open default email client
+    const email = "hello@weels.ai";
+    const subject = "Support Request";
+    const body = "Hello Weels Support Team,\n\nI need assistance with:";
+    const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+
+    // For web
+    if (typeof window !== "undefined" && Platform.OS === "web") {
+      window.open(mailtoUrl, "_blank");
+    } else {
+      // For React Native
+      Linking.openURL(mailtoUrl);
+    }
+  };
+
   const handleContactSubmit = () => {
     // Validate form fields
     if (!formData.name || !formData.email || !formData.message) {
@@ -57,15 +75,15 @@ export default function contact() {
     }
 
     // Format the email subject and body for a professional look
-    const subject = encodeURIComponent("Contact Form Inquiry");
+    const subject = encodeURIComponent("Support Request");
 
     // Create a professional email body with proper formatting
     const currentDate = new Date().toLocaleDateString();
 
     const bodyContent = `
-Dear Team,
+Dear Support Team,
 
-I am reaching out through your website contact form.
+I am reaching out through your website support form.
 
 Contact Information:
 - Name: ${formData.name}
@@ -94,7 +112,7 @@ ${formData.name}
 
     // Show success message
     alert(
-      "Email client opened with your message. Please send the email to complete your inquiry."
+      "Email client opened with your message. Please send the email to complete your support request."
     );
   };
 
@@ -103,21 +121,41 @@ ${formData.name}
     return (
       <View style={styles.pageContainer}>
         <Layout>
-          <View style={styles.contactContainer}>
-            <Text style={styles.contactHeading}>CONTACT US</Text>
-            <View style={styles.contactInfoBox}>
-              <Text style={[styles.contactLabel, { fontWeight: "normal" }]}>
-                Email:
+          <View style={styles.container}>
+            <View style={styles.header}>
+              <Text style={styles.pageTitle}>SUPPORT</Text>
+            </View>
+
+            <View style={styles.content}>
+              <Text style={styles.title}>How may we help you?</Text>
+              <Text style={styles.description}>
+                Our team is here to help you with any questions or issues you
+                may have.
               </Text>
-              <Text style={styles.contactEmail}>hello@weels.ai</Text>
+              <View style={styles.buttonContainer}>
+                <TouchableOpacity
+                  style={styles.supportButton}
+                  onPress={() => setIsChatVisible(true)}
+                >
+                  <Text style={styles.buttonText}>Chat</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.supportButton}
+                  onPress={handleEmailPress}
+                >
+                  <Text style={styles.buttonText}>Email </Text>
+                </TouchableOpacity>
+              </View>
             </View>
           </View>
         </Layout>
 
         {/* Microsoft Chat Widget - Fixed in right bottom corner */}
-        <div style={styles.chatWidgetContainer}>
-          <WebChatWidget />
-        </div>
+        {isChatVisible && (
+          <div style={styles.chatWidgetContainer}>
+            <WebChatWidget />
+          </div>
+        )}
       </View>
     );
   }
@@ -127,19 +165,32 @@ ${formData.name}
     <Layout>
       {/* <FooterNavigation activePage={"/contact"} /> */}
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.contactContainerMobile}>
-          <Text style={styles.contactHeadingMobile}>CONTACT US</Text>
-          <View style={styles.contactInfoBoxMobile}>
-            <Text style={[styles.contactLabelMobile, { fontWeight: "normal" }]}>
-              Email:
-            </Text>
-            <Text style={styles.contactEmailMobile}>hello@weels.ai</Text>
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <Text style={styles.pageTitle}>SUPPORT</Text>
           </View>
-        </View>
-        <View style={styles.chatButtonContainer}>
-          <TouchableOpacity style={styles.chatButton}>
-            <Text>Chat with US</Text>
-          </TouchableOpacity>
+
+          <View style={styles.content}>
+            <Text style={styles.title}>How may we help you?</Text>
+            <Text style={styles.description}>
+              Our team is here to help you with any questions or issues you may
+              have.
+            </Text>
+            <View style={styles.buttonContainer}>
+              <TouchableOpacity
+                style={styles.supportButton}
+                onPress={() => setIsChatVisible(true)}
+              >
+                <Text style={styles.buttonText}>Chat</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.supportButton}
+                onPress={handleEmailPress}
+              >
+                <Text style={styles.buttonText}>Email</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
         </View>
       </ScrollView>
       <Footer />
@@ -148,209 +199,85 @@ ${formData.name}
 }
 
 const styles = StyleSheet.create({
-  contactContainerMobile: {
-    minHeight: 300,
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#f4f8fb", // matches web
-    borderRadius: 20,
-    shadowColor: "#2C4EEE",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.07,
-    shadowRadius: 16,
-    elevation: 8,
-    padding: 32,
-    marginTop: 60,
-    marginBottom: 60,
-    marginHorizontal: 16,
-    maxWidth: 500,
-    alignSelf: "center",
-  },
-  contactHeadingMobile: {
-    fontSize: 24,
-    fontFamily: "monospace, monospace",
-    color: "#2C4EEE",
-    textTransform: "uppercase",
-    marginBottom: 24,
-    letterSpacing: 1,
-    textAlign: "center",
-  },
-  contactInfoBoxMobile: {
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 24,
-    alignItems: "center",
-    shadowColor: "#2C4EEE",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 4,
-    borderWidth: 1,
-    borderColor: "#e3e8f0",
-    marginTop: 8,
-  },
-  contactLabelMobile: {
-    fontSize: 16,
-    color: "#333",
-    fontWeight: "normal",
-    fontFamily: "monospace, monospace",
-    letterSpacing: 0.5,
-  },
-  contactEmailMobile: {
-    fontSize: 16,
-    color: "#333",
-    fontWeight: "normal",
-    fontFamily: "monospace, monospace",
-    letterSpacing: 0.5,
-  },
-  contactContainer: {
-    minHeight: "60%",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#f4f8fb",
-    borderRadius: 20,
-    boxShadow: "0 8px 32px rgba(44, 78, 238, 0.07)",
-    padding: 40,
-    marginTop: 60,
-    marginBottom: 60,
-    maxWidth: 500,
-    marginLeft: "auto",
-    marginRight: "auto",
-  },
-  contactHeading: {
-    fontSize: 32,
-    ...getFontStyle("Montserrat", "700"),
-    color: "#2C4EEE",
-    marginBottom: 20,
-    textAlign: "center",
-  },
-
-  contactInfoBox: {
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 24,
-    alignItems: "center",
-    boxShadow: "0 4px 16px rgba(44, 78, 238, 0.08)",
-    borderWidth: 1,
-    borderColor: "#e3e8f0",
-  },
-  contactLabel: {
-    fontSize: 16,
-    color: "#333",
-    fontWeight: "normal",
-    fontFamily: "monospace, monospace",
-    letterSpacing: 0.5,
-  },
-  contactEmail: {
-    fontSize: 16,
-    color: "#333",
-    fontWeight: "normal",
-    fontFamily: "monospace, monospace",
-    letterSpacing: 0.5,
-  },
-  scrollContent: {
-    flexGrow: 1,
-    justifyContent: "flex-start",
-    paddingBottom: scalePadding(10),
-  },
-
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    justifyContent: "flex-start",
-  },
-  content: {
-    paddingHorizontal: scalePadding(16),
-    paddingTop: scalePadding(80),
-    paddingBottom: scalePadding(20),
-    alignItems: "center",
-  },
-  heading: {
-    fontSize: scaleFont(28),
-    fontWeight: "600",
-    textAlign: "center",
-    marginBottom: 32,
-    color: "#1a1a1a",
-  },
-  formContainer: {
-    width: "100%",
-    maxWidth: 640,
-    gap: 16,
-  },
-  input: {
-    width: "100%",
-    borderWidth: 1,
-    borderColor: "#d1d5db",
-    borderRadius: 4,
-    padding: 16,
-    fontSize: scaleFont(16),
-    backgroundColor: "#fff",
-    marginBottom: 8,
-  },
-  textarea: {
-    height: 100,
-    textAlignVertical: "top",
-  },
-  button: {
-    alignSelf: "center", // centers the button
-    width: "33%", // one-third of the container width
-    backgroundColor: "#2C4EEE",
-    borderRadius: 4,
-    paddingVertical: 10,
-    marginTop: 8,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-
-  buttonText: {
-    color: "#fff",
-    fontWeight: "600",
-    textAlign: "center",
-    fontSize: scaleFont(16),
-  },
   pageContainer: {
     flex: 1,
     position: "relative",
   },
-  chatButtonContainer: {
-    position: "fixed",
-    bottom: 30,
-    right: 20,
-    zIndex: 1000,
-    elevation: 50, // For Android
+  container: {
+    flex: 1,
+    backgroundColor: "#f8f9fa",
+    justifyContent: "flex-start",
   },
-  chatButton: {
+  header: {
+    paddingTop: Platform.OS === "ios" ? 120 : 110,
+    paddingBottom: 32,
+    alignItems: "center",
+  },
+  pageTitle: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#2C4EEE",
+    textAlign: "center",
+    marginBottom: 10,
+  },
+  content: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 32,
+    paddingVertical: 80,
+    marginBottom: 70,
+    marginTop: -50, // Reduced negative margin for better balance
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: "600",
+    color: "#1a1a1a",
+    textAlign: "center",
+    lineHeight: 28,
+    marginBottom: 48, // Increased space below title
+  },
+  description: {
+    fontSize: 16,
+    color: "#4a4a4a",
+    textAlign: "center",
+    lineHeight: 24,
+    paddingHorizontal: 20,
+    marginBottom: 64, // Increased space below description
+  },
+  buttonContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "100%",
+    maxWidth: 400,
+    gap: 24, // Increase gap between buttons
+  },
+  supportButton: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 12,
     paddingHorizontal: 20,
-    borderRadius: 30,
-    backgroundColor: theme.colors.primary,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
+    borderRadius: 8,
+    backgroundColor: "#2C4EEE",
+    minWidth: 120,
+    minHeight: 48,
   },
-  chatButtonText: {
+  buttonText: {
     color: "#fff",
-    marginLeft: 8,
-    fontWeight: "600",
     fontSize: 16,
+    fontWeight: "600",
+  },
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: 16,
+    paddingTop: 20,
   },
   chatWidgetContainer: {
     position: "fixed",
     bottom: 20,
     right: 20,
     zIndex: 1000,
-    pointerEvents: "auto", // Ensure chat widget is clickable
   },
 });

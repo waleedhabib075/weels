@@ -1,16 +1,5 @@
 import React from "react";
-import {
-  StyleSheet,
-  View,
-  Text,
-  TouchableOpacity,
-  ScrollView,
-  Image,
-  Linking,
-  Platform
-} from "react-native";
-import { Ionicons } from '@expo/vector-icons';
-import { useTheme } from "../../hooks/useTheme";
+import { Linking, Platform, StyleSheet, Text, View } from "react-native";
 import CustomButton from "../components/custombutton";
 
 const theme = {
@@ -26,22 +15,24 @@ const theme = {
     lg: 12,
   },
   colors: {
-    primary: '#2C4EEE',
-    secondary: '#6c757d',
+    primary: "#2C4EEE",
+    secondary: "#6c757d",
   },
 };
 
 export default function HelpScreen() {
   const handleEmailPress = () => {
     // Open default email client
-    const email = 'support@weels.ai';
-    const subject = 'Support Request';
-    const body = 'Hello Weels Support Team,\n\nI need assistance with:';
-    const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-   
+    const email = "support@weels.ai";
+    const subject = "Support Request";
+    const body = "Hello Weels Support Team,\n\nI need assistance with:";
+    const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+
     // For web
-    if (typeof window !== 'undefined' && Platform.OS === 'web') {
-      window.open(mailtoUrl, '_blank');
+    if (typeof window !== "undefined" && Platform.OS === "web") {
+      window.open(mailtoUrl, "_blank");
     } else {
       // For React Native
       Linking.openURL(mailtoUrl);
@@ -53,21 +44,22 @@ export default function HelpScreen() {
       <View style={styles.header}>
         <Text style={styles.pageTitle}>SUPPORT</Text>
       </View>
-      
+
       <View style={styles.content}>
         <Text style={styles.title}>How may we help you?</Text>
         <Text style={styles.description}>
-          Our team is here to help you with any questions or issues you may have.
+          Our team is here to help you with any questions or issues you may
+          have.
         </Text>
         <View style={styles.buttonContainer}>
           <CustomButton
-            title="Live Chat"
+            title="Chat"
             onPress={() => {}}
             icon="chatbubble-ellipses"
             style={{ flex: 1 }}
           />
           <CustomButton
-            title="Email Us"
+            title="Email"
             onPress={handleEmailPress}
             icon="mail"
             style={{ flex: 1 }}
@@ -81,64 +73,63 @@ export default function HelpScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f9fa',
-    justifyContent: 'flex-start',
+    backgroundColor: "#f8f9fa",
+    justifyContent: "flex-start",
   },
 
   header: {
-    paddingTop: Platform.OS === 'ios' ? 100 : 90,
+    paddingTop: Platform.OS === "ios" ? 100 : 90,
     paddingBottom: 20,
-    alignItems: 'center',
+    alignItems: "center",
   },
 
   pageTitle: {
     fontSize: 28,
-    fontWeight: 'bold',
-    color: '#2C4EEE',
-    textAlign: 'center',
+    fontWeight: "bold",
+    color: "#2C4EEE",
+    textAlign: "center",
     marginBottom: 10,
   },
 
   content: {
     flex: 1,
-    justifyContent: 'space-evenly',
-    alignItems: 'center',
+    justifyContent: "space-evenly",
+    alignItems: "center",
     paddingHorizontal: 32,
     paddingVertical: 100,
     marginBottom: 70,
     marginTop: -100, // move entire content upward
   },
 
-
   title: {
     fontSize: 22,
-    fontWeight: '600',
-    color: '#1a1a1a',
-    textAlign: 'center',
+    fontWeight: "600",
+    color: "#1a1a1a",
+    textAlign: "center",
     lineHeight: 28,
   },
 
   description: {
     fontSize: 16,
-    color: '#4a4a4a',
-    textAlign: 'center',
+    color: "#4a4a4a",
+    textAlign: "center",
     lineHeight: 24,
     paddingHorizontal: 20,
   },
 
   buttonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "100%",
     maxWidth: 400,
     gap: 16,
   },
 
   supportButton: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: theme.spacing.sm,
     paddingHorizontal: theme.spacing.screenPadding,
     borderRadius: theme.borderRadius.md,
@@ -151,8 +142,8 @@ const styles = StyleSheet.create({
   },
 
   buttonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });

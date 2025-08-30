@@ -642,7 +642,9 @@ const useStyles = createThemedStyles(
         padding: theme.spacing.lg,
         borderRadius: theme.borderRadius.md,
         alignItems: "center",
+        justifyContent: "center",
         marginTop: theme.spacing.md,
+        minHeight: 48,
       },
       submitButtonText: {
         color: theme.colors.text.inverse,

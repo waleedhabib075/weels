@@ -3,7 +3,6 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { useTheme } from "../../hooks/useTheme";
 
-import theme from "@/constants/theme";
 import { getFontStyle } from "@/utils/fontHelper";
 import React from "react";
 import {
@@ -14,13 +13,11 @@ import {
   SafeAreaView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import CustomBottomNavigation from "../components/customBottomNavigation";
 import CustomButton from "../components/custombutton";
 import LogoWithText from "../components/LogoWithText";
-import DrawerContent from "../components/drawer";
 const screenWidth = Dimensions.get("window").width;
 const screenHeight = Dimensions.get("window").height;
 
@@ -31,8 +28,7 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       {/* Weelz Logo Header */}
-      
-      
+
       <LinearGradient
         colors={["#000000", "#000000", "#ffffff"]}
         locations={[0, 0.5, 1]}
@@ -40,10 +36,7 @@ export default function HomeScreen() {
       >
         <View style={styles.socialIconsContainer}>
           <SocialIconsMobile />
-
-        
         </View>
-         
 
         <View style={styles.heroContentCentered}>
           <Text style={styles.heroHeadingMobile}>
@@ -56,13 +49,12 @@ export default function HomeScreen() {
             style={styles.heroImageMobile}
             resizeMode="contain"
           />
-           
 
           <CustomButton
-            title="About weels"
+            title="About"
             onPress={() => router.push("/aboutWeels")}
             icon="information-circle"
-            style={{ width: "40%" ,alignSelf: "center", top: 30}}
+            style={{ width: "40%", alignSelf: "center", top: 30 }}
           />
         </View>
       </LinearGradient>
@@ -73,14 +65,13 @@ export default function HomeScreen() {
         keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 0}
       >
         {/* Additional content */}
-        
+
         {/* Logo and Text in bottom left corner */}
         <View style={styles.bottomLeftContainer}>
           <View style={styles.logoAndTextContainer}>
-            <LogoWithText/>
+            <LogoWithText />
           </View>
         </View>
-        
       </KeyboardAvoidingView>
 
       {/* Bottom navigation */}
@@ -91,18 +82,18 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   bottomLeftContainer: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 75,
     left: -190,
-    width: '100%',
+    width: "100%",
     zIndex: 10,
   },
   logoAndTextContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-start",
     paddingLeft: 20,
-    width: '100%',
+    width: "100%",
   },
   logo: {
     width: 40,
@@ -110,14 +101,15 @@ const styles = StyleSheet.create({
     marginRight: 0,
   },
   typewriterText: {
-    fontFamily: Platform.OS === 'web' ? '"Poppins", sans-serif' : 'Poppins-SemiBold',
+    fontFamily:
+      Platform.OS === "web" ? '"Poppins", sans-serif' : "Poppins-SemiBold",
     fontSize: 30,
-    fontWeight: Platform.OS === 'web' ? '400' : 'normal',
+    fontWeight: Platform.OS === "web" ? "400" : "normal",
     letterSpacing: 0.1,
     marginLeft: 2,
-    color: '#000000',
+    color: "#000000",
     includeFontPadding: false,
-    textAlignVertical: 'center',
+    textAlignVertical: "center",
   },
   container: {
     flex: 1,
@@ -134,7 +126,7 @@ const styles = StyleSheet.create({
   },
   heroTextMobile: {
     marginBottom: 20,
-    color: 'white',
+    color: "white",
   },
   heroImageContainerMobile: {
     alignItems: "center",
@@ -169,7 +161,7 @@ const styles = StyleSheet.create({
     top: screenHeight * 0.05, // Adjust top position
     left: screenWidth * 0.001, // Adjust left position
   },
- 
+
   mainContent: {
     flex: 1,
     justifyContent: "center",
@@ -232,7 +224,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#000", // Optional: to match the header bg
     alignItems: "flex-start",
   },
- 
+
   aboutButtonText: {
     color: "#fff", // White font
     ...getFontStyle("Montserrat", "600"),

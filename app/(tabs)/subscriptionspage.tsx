@@ -1,14 +1,8 @@
-import React from "react";
-import {
-  StyleSheet,
-  View,
-  Text,
-  Platform,
-  SafeAreaView,
-} from "react-native";
 import { useRouter } from "expo-router";
+import React from "react";
+import { Platform, SafeAreaView, StyleSheet, Text, View } from "react-native";
 import CustomBottomNavigation from "../components/customBottomNavigation";
-import CustomButton from "../components/custombutton";
+import SubButton from "../components/subbutton";
 
 export default function SubscriptionsPage() {
   const router = useRouter();
@@ -24,30 +18,31 @@ export default function SubscriptionsPage() {
       <View style={styles.content}>
         <Text style={styles.title}>Subscribe for premium services</Text>
         <Text style={styles.description}>
-        The basic features of this app are free to use. However, you may Subscribe for one or more of our premium services, and add your Account details and Payment method(s).        </Text>
+          The basic features of this app are free to use. However, you may
+          Subscribe for one or more of our premium services, and add your
+          Account details and Payment method(s).{" "}
+        </Text>
         {/* Buttons */}
         <View style={styles.buttonContainer}>
-  <CustomButton
-    title="Subscribe"
-    onPress={() => router.push("../subscriptions")}
-    icon="notifications"
-    style={{ width: "100%", minHeight: 45 }}
-  />
-  <CustomButton
-    title="Account"
-    onPress={() => router.push("/(tabs)/profile")}
-    icon="newspaper"
-    style={{ width: "100%", minHeight: 45 }}
-  />
-  <CustomButton
-    title="Payment"
-    onPress={() => router.push("/(tabs)/paymentMethods")}
-    icon="card"
-    style={{ width: "100%", minHeight: 45 ,}}
-  />
-</View>
-
-
+          <SubButton
+            title="Subscribe"
+            onPress={() => router.push("../subscriptions")}
+            icon="notifications"
+            style={{ width: "100%", minHeight: 45 }}
+          />
+          <SubButton
+            title="Account"
+            onPress={() => router.push("/(tabs)/profile")}
+            icon="newspaper"
+            style={{ width: "100%", minHeight: 45 }}
+          />
+          <SubButton
+            title="Payment"
+            onPress={() => router.push("/(tabs)/paymentMethods")}
+            icon="card"
+            style={{ width: "100%", minHeight: 45 }}
+          />
+        </View>
       </View>
 
       {/* Bottom Navigation */}
@@ -108,10 +103,9 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flexDirection: "column",
     justifyContent: "center",
-    alignItems: "center", 
+    alignItems: "center",
     width: "50%",
     maxWidth: 250,
     gap: 16,
-  }
-  
+  },
 });

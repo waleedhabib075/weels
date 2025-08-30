@@ -2,57 +2,72 @@ import React, { useState } from "react";
 
 const WebChatWidget = () => {
   const [showNamePrompt, setShowNamePrompt] = useState(false);
-  const [userName, setUserName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
 
   const handleChatClick = () => {
     setShowNamePrompt(true);
   };
 
   const openChatWithName = () => {
-    if (!userName.trim()) {
-      alert("Please enter your name to start the chat");
+    if (!firstName.trim() || !lastName.trim()) {
+      alert("Please enter both your first and last name to start the chat");
       return;
     }
 
-    // Get user information with the entered name
+    // Build user info
     const userInfo = {
-      name: userName.trim(),
-      email: `${userName.toLowerCase().replace(/\s+/g, "")}@customer.weels.ai`, // Generated email
-      userId: "weels-user-" + Date.now(),
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      fullName: `${firstName.trim()} ${lastName.trim()}`,
+      email: `${firstName.toLowerCase().replace(/\s+/g, "")}.${lastName
+        .toLowerCase()
+        .replace(/\s+/g, "")}@customer.weels.ai`,
+      userId: "weels-" + Date.now(), // keep unique id for tracking
       source: "weels-website",
     };
 
-    // Build chat URL with user parameters
+    // Build chat URL with "Customer [First Name] [Last Name]" format
     const baseUrl =
       "https://customerconnect.teams.usercontent.microsoft/customer-service-chatbot";
     const urlParams = new URLSearchParams({
       environmentId: "b91c786b-4896-eb96-9d67-d2725892a91b",
-      displayName: userInfo.name,
-      userPrincipalName: userInfo.email,
-      userId: userInfo.userId,
+      displayName: `Customer ${userInfo.firstName} ${userInfo.lastName}`, // 👈 shows as "Customer [First Name] [Last Name]" in Teams
+      userId: userInfo.userId, // 👈 tracking id (hidden in UI)
+      conversationTitle: `Customer ${userInfo.firstName} ${userInfo.lastName}`, // 👈 sets the group name in Teams
       context: JSON.stringify({
         source: userInfo.source,
         website: "weels.ai",
-        userName: userInfo.name,
+        firstName: userInfo.firstName,
+        lastName: userInfo.lastName,
+        fullName: userInfo.fullName,
+        userEmail: userInfo.email,
         timestamp: new Date().toISOString(),
+        authenticatedUser: {
+          id: userInfo.userId,
+          displayName: `Customer ${userInfo.firstName} ${userInfo.lastName}`, // 👈 forces Teams to use "Customer [First Name] [Last Name]" format
+        },
+        conversationTitle: `Customer ${userInfo.firstName} ${userInfo.lastName}`, // 👈 additional context for group name
       }),
     });
 
     const chatUrl = `${baseUrl}?${urlParams.toString()}`;
 
-    // Open chat in a new window with optimal size
+    // Open chat in popup
     const features =
       "width=500,height=700,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no";
     window.open(chatUrl, "_blank", features);
 
-    // Reset the form
+    // Reset
     setShowNamePrompt(false);
-    setUserName("");
+    setFirstName("");
+    setLastName("");
   };
 
   const cancelNamePrompt = () => {
     setShowNamePrompt(false);
-    setUserName("");
+    setFirstName("");
+    setLastName("");
   };
 
   return (
@@ -93,16 +108,29 @@ const WebChatWidget = () => {
 
             <input
               type="text"
-              value={userName}
-              onChange={(e) => setUserName(e.target.value)}
-              placeholder="Enter your name"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              placeholder="First Name"
               style={webStyles.nameInput}
-              onKeyPress={(e) => {
+              onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   openChatWithName();
                 }
               }}
               autoFocus
+            />
+
+            <input
+              type="text"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              placeholder="Last Name"
+              style={webStyles.nameInput}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  openChatWithName();
+                }
+              }}
             />
 
             <div style={webStyles.promptButtons}>

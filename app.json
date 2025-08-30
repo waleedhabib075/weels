@@ -7,20 +7,21 @@
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/images/adaptive-foreground.png",
     "splash": {
       "image": "./assets/images/splash2.png",
       "backgroundColor": "#ffffff",
-      "resizeMode": "cover"
+      "resizeMode": "contain"
     },
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff",
-        "resizeMode": "cover"
-      }
+        "foregroundImage": "./assets/images/adaptive-foreground.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.waleedg.weels"
     },
     "web": {
       "bundler": "metro",
@@ -39,14 +40,14 @@
       ]
     ],
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true 
     },
     "extra": {
       "router": {
         "origin": false
       },
       "eas": {
-        "projectId": "2a475dda-5fe0-47bb-937e-69848d3e4926"
+        "projectId": "da05ac1c-422b-4f3c-a116-29b5d7120be7"
       }
     }
   }

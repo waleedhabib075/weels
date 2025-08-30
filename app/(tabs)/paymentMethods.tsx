@@ -19,6 +19,8 @@ import {
 } from "react-native";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
 import CustomBottomNavigation from "../components/customBottomNavigation";
+import PaymentButton from "../components/paymentbutton";
+import SubButton from "../components/subbutton";
 
 type PaymentMethod = "paypal" | "stripe" | "card" | "Bank Transfer";
 type PaymentScreen = "methods" | "form";
@@ -46,7 +48,7 @@ export default function PaymentScreen() {
   const [accountNumber, setAccountNumber] = useState("");
   const [routingNumber, setRoutingNumber] = useState("");
   const [accountType, setAccountType] = useState("checking"); // Default to checking
-  
+
   // Billing Address states
   const [billingFirstName, setBillingFirstName] = useState("");
   const [billingLastName, setBillingLastName] = useState("");
@@ -102,8 +104,18 @@ export default function PaymentScreen() {
     }
 
     // Validate all required fields
-    if (!accountHolderName || !accountNumber || !routingNumber || !billingFirstName || 
-        !billingLastName || !billingAddress || !billingCity || !billingState || !billingZip || !billingCountry) {
+    if (
+      !accountHolderName ||
+      !accountNumber ||
+      !routingNumber ||
+      !billingFirstName ||
+      !billingLastName ||
+      !billingAddress ||
+      !billingCity ||
+      !billingState ||
+      !billingZip ||
+      !billingCountry
+    ) {
       Alert.alert("Error", "Please fill in all required fields");
       return;
     }
@@ -111,34 +123,42 @@ export default function PaymentScreen() {
     try {
       // Get the amount from the plan (currently hardcoded as $50.00 in the UI)
       // Remove any non-numeric characters except decimal point
-      const amount = "50.00".replace(/[^0-9.]/g, '');
-      
-      await processACHTransaction({
-        accountType,
-        routingNumber,
-        accountNumber,
-        nameOnAccount: accountHolderName,
-        firstName: billingFirstName,
-        lastName: billingLastName,
-        address: billingAddress,
-        city: billingCity,
-        state: billingState,
-        zip: billingZip,
-        country: billingCountry,
-      }, amount);
+      const amount = "50.00".replace(/[^0-9.]/g, "");
+
+      await processACHTransaction(
+        {
+          accountType,
+          routingNumber,
+          accountNumber,
+          nameOnAccount: accountHolderName,
+          firstName: billingFirstName,
+          lastName: billingLastName,
+          address: billingAddress,
+          city: billingCity,
+          state: billingState,
+          zip: billingZip,
+          country: billingCountry,
+        },
+        amount
+      );
       handleConfirmPayment();
     } catch (error) {
       console.error("Bank transfer error:", error);
-      Alert.alert("Error", "Failed to process bank transfer. Please try again.");
+      Alert.alert(
+        "Error",
+        "Failed to process bank transfer. Please try again."
+      );
     }
   };
-  const validateCardNumber = (cardNumber: string): { valid: boolean; type: string } => {
+  const validateCardNumber = (
+    cardNumber: string
+  ): { valid: boolean; type: string } => {
     // Remove any non-digit characters
-    const cleanNumber = cardNumber.replace(/\D/g, '');
-    
+    const cleanNumber = cardNumber.replace(/\D/g, "");
+
     // Check if it's a valid length
     if (cleanNumber.length < 13 || cleanNumber.length > 16) {
-      return { valid: false, type: 'invalid_length' };
+      return { valid: false, type: "invalid_length" };
     }
 
     // Luhn algorithm validation
@@ -147,12 +167,12 @@ export default function PaymentScreen() {
 
     for (let i = cleanNumber.length - 1; i >= 0; i--) {
       let digit = parseInt(cleanNumber[i]);
-      
+
       if (shouldDouble) {
         digit *= 2;
         if (digit > 9) digit -= 9;
       }
-      
+
       sum += digit;
       shouldDouble = !shouldDouble;
     }
@@ -161,62 +181,73 @@ export default function PaymentScreen() {
     const cardType = (() => {
       const firstDigit = cleanNumber[0];
       const firstTwoDigits = cleanNumber.substring(0, 2);
-      
-      if (firstDigit === '4') return 'Visa';
-      if (firstTwoDigits >= '51' && firstTwoDigits <= '55') return 'MasterCard';
-      if (firstTwoDigits === '34' || firstTwoDigits === '37') return 'American Express';
-      if (firstDigit === '6') return 'Discover';
-      return 'Unknown';
+
+      if (firstDigit === "4") return "Visa";
+      if (firstTwoDigits >= "51" && firstTwoDigits <= "55") return "MasterCard";
+      if (firstTwoDigits === "34" || firstTwoDigits === "37")
+        return "American Express";
+      if (firstDigit === "6") return "Discover";
+      return "Unknown";
     })();
 
     return { valid: sum % 10 === 0, type: cardType };
   };
 
-  const processCreditCardTransaction = async (cardDetails: {
-    cardNumber: string;
-    expiryDate: string;
-    cvv: string;
-    cardholderName: string;
-    firstName: string;
-    lastName: string;
-    address: string;
-    city: string;
-    state: string;
-    zip: string;
-    country: string;
-  }, amount: string) => {
+  const processCreditCardTransaction = async (
+    cardDetails: {
+      cardNumber: string;
+      expiryDate: string;
+      cvv: string;
+      cardholderName: string;
+      firstName: string;
+      lastName: string;
+      address: string;
+      city: string;
+      state: string;
+      zip: string;
+      country: string;
+    },
+    amount: string
+  ) => {
     // Validate card number using Luhn algorithm
     const cardValidation = validateCardNumber(cardDetails.cardNumber);
     if (!cardValidation.valid) {
-      throw new Error(`Invalid card number. ${cardValidation.type} card detected.`);
+      throw new Error(
+        `Invalid card number. ${cardValidation.type} card detected.`
+      );
     }
 
     // Validate expiry date format
     const expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
     if (!expiryRegex.test(cardDetails.expiryDate)) {
-      throw new Error('Invalid expiry date format. Must be MM/YY.');
+      throw new Error("Invalid expiry date format. Must be MM/YY.");
     }
 
     // Validate CVV format
     if (!/^\d{3,4}$/.test(cardDetails.cvv)) {
-      throw new Error('Invalid CVV format. Must be 3-4 digits.');
+      throw new Error("Invalid CVV format. Must be 3-4 digits.");
     }
 
     // Validate expiry date is in the future
-    const [month, year] = cardDetails.expiryDate.split('/');
+    const [month, year] = cardDetails.expiryDate.split("/");
     const expiryDateObj = new Date(2000 + parseInt(year), parseInt(month) - 1);
     if (expiryDateObj < new Date()) {
-      throw new Error('Card has expired.');
+      throw new Error("Card has expired.");
     }
 
     // Validate cardholder name
     if (!cardDetails.cardholderName.trim()) {
-      throw new Error('Cardholder name is required.');
+      throw new Error("Cardholder name is required.");
     }
 
     // Validate billing address
-    if (!cardDetails.address || !cardDetails.city || !cardDetails.state || !cardDetails.zip) {
-      throw new Error('Complete billing address is required.');
+    if (
+      !cardDetails.address ||
+      !cardDetails.city ||
+      !cardDetails.state ||
+      !cardDetails.zip
+    ) {
+      throw new Error("Complete billing address is required.");
     }
 
     const url = "https://api.authorize.net/xml/v1/request.api";
@@ -238,8 +269,8 @@ export default function PaymentScreen() {
               cardholderAuthentication: {
                 authenticationIndicator: "05", // E-commerce transaction
                 cardholderAuthenticationValue: "", // Optional for test mode
-              }
-            }
+              },
+            },
           },
           billTo: {
             firstName: cardDetails.firstName,
@@ -254,14 +285,14 @@ export default function PaymentScreen() {
             setting: [
               {
                 settingName: "duplicateWindow",
-                settingValue: "60"
+                settingValue: "60",
               },
               {
                 settingName: "testRequest",
-                settingValue: "true"
-              }
-            ]
-          }
+                settingValue: "true",
+              },
+            ],
+          },
         },
       },
     };
@@ -287,34 +318,42 @@ export default function PaymentScreen() {
     }
   };
 
-  const processACHTransaction = async (bankAccountDetails: {
-    accountType: string;
-    routingNumber: string;
-    accountNumber: string;
-    nameOnAccount: string;
-    firstName: string;
-    lastName: string;
-    address: string;
-    city: string;
-    state: string;
-    zip: string;
-    country: string;
-  }, amount: string) => {
+  const processACHTransaction = async (
+    bankAccountDetails: {
+      accountType: string;
+      routingNumber: string;
+      accountNumber: string;
+      nameOnAccount: string;
+      firstName: string;
+      lastName: string;
+      address: string;
+      city: string;
+      state: string;
+      zip: string;
+      country: string;
+    },
+    amount: string
+  ) => {
     // Validate routing number format
     const routingNumberRegex = /^\d{9}$/;
     if (!routingNumberRegex.test(bankAccountDetails.routingNumber)) {
-      throw new Error('Invalid routing number format. Must be 9 digits.');
+      throw new Error("Invalid routing number format. Must be 9 digits.");
     }
 
     // Validate account number format
-    if (bankAccountDetails.accountNumber.length < 4 || bankAccountDetails.accountNumber.length > 17) {
-      throw new Error('Account number must be between 4 and 17 digits.');
+    if (
+      bankAccountDetails.accountNumber.length < 4 ||
+      bankAccountDetails.accountNumber.length > 17
+    ) {
+      throw new Error("Account number must be between 4 and 17 digits.");
     }
 
     // Validate account type
-    const validAccountTypes = ['checking', 'savings', 'businessChecking'];
+    const validAccountTypes = ["checking", "savings", "businessChecking"];
     if (!validAccountTypes.includes(bankAccountDetails.accountType)) {
-      throw new Error('Invalid account type. Must be checking, savings, or businessChecking.');
+      throw new Error(
+        "Invalid account type. Must be checking, savings, or businessChecking."
+      );
     }
 
     const url = "https://api.authorize.net/xml/v1/request.api";
@@ -337,7 +376,7 @@ export default function PaymentScreen() {
               echeckType: "WEB", // Web-Initiated Entry for online transactions
               bankName: "Test Bank", // Optional but recommended
               checkNumber: "1001", // Required for WEB transactions
-              accountName: bankAccountDetails.nameOnAccount // Optional but recommended
+              accountName: bankAccountDetails.nameOnAccount, // Optional but recommended
             },
           },
           billTo: {
@@ -353,14 +392,14 @@ export default function PaymentScreen() {
             setting: [
               {
                 settingName: "duplicateWindow",
-                settingValue: "60" // 60 seconds duplicate window
+                settingValue: "60", // 60 seconds duplicate window
               },
               {
                 settingName: "testRequest",
-                settingValue: "true" // Enable test mode
-              }
-            ]
-          }
+                settingValue: "true", // Enable test mode
+              },
+            ],
+          },
         },
       },
     };
@@ -383,7 +422,7 @@ export default function PaymentScreen() {
       // Store transaction details in Authorize.net's system
       if (data.transactionResponse && data.transactionResponse.transId) {
         const transactionId = data.transactionResponse.transId;
-        
+
         // Store transaction details using Authorize.net's Transaction Details API
         const detailsUrl = "https://api.authorize.net/xml/v1/request.api";
         const detailsPayload = {
@@ -393,7 +432,7 @@ export default function PaymentScreen() {
               transactionKey: "3a8Hf3hG95n7hC88",
             },
             transId: transactionId,
-          }
+          },
         };
 
         try {
@@ -406,7 +445,9 @@ export default function PaymentScreen() {
           });
 
           if (!detailsResponse.ok) {
-            console.error(`Failed to store transaction details: ${detailsResponse.status}`);
+            console.error(
+              `Failed to store transaction details: ${detailsResponse.status}`
+            );
           }
         } catch (detailsError) {
           console.error("Error storing transaction details:", detailsError);
@@ -422,66 +463,38 @@ export default function PaymentScreen() {
 
   const renderPaymentMethodsScreen = () => {
     return (
-      <>
-        <View style={styles.detailsCard}>
-          <View style={styles.detailsContent}>
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Date</Text>
-              <Text style={styles.detailText}>
-                {new Date().toLocaleDateString()}
+      <View style={styles.container}>
+        <View style={styles.header}>
+          {/* <Text style={styles.pageTitle}>PAYMENT METHODS</Text> */}
+        </View>
+
+        <View style={styles.content}>
+          <View style={styles.buttonContainer}>
+            <View style={styles.content}>
+              <Text style={styles.title}>Alternatives</Text>
+              <Text style={styles.description}>
+                Enter the details for your preferred payment method.
               </Text>
-            </View>
-
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Plan</Text>
-              <Text style={styles.detailText}>Premium Monthly</Text>
-            </View>
-
-            <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Renewal</Text>
-              <Text style={styles.detailText}>Auto-renewal</Text>
-            </View>
-
-            <View style={styles.divider} />
-
-            <View style={styles.totalRow}>
-              <Text style={styles.totalLabel}>Total</Text>
-              <Text style={styles.totalAmount}>$50.00</Text>
+              <View style={styles.buttonContainer}>
+                <View style={styles.buttonRow}>
+                  <PaymentButton
+                    title="Bank"
+                    onPress={() => handleSelectPaymentMethod("Bank Transfer")}
+                    icon="business"
+                    style={styles.paymentButton}
+                  />
+                  <PaymentButton
+                    title="Card"
+                    onPress={() => handleSelectPaymentMethod("card")}
+                    icon="card"
+                    style={styles.paymentButton}
+                  />
+                </View>
+              </View>
             </View>
           </View>
         </View>
-
-        <Text style={styles.infoTitle}>Payment Methods</Text>
-
-        <View style={styles.paymentMethodsContainer}>
-          <TouchableOpacity
-            style={styles.paymentButton}
-            onPress={() => handleSelectPaymentMethod("paypal")}
-          >
-            <Text style={styles.logoText}>PayPal</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.paymentButton}
-            onPress={() => handleSelectPaymentMethod("stripe")}
-          >
-            <Text style={styles.logoText}>Stripe</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.paymentButton}
-            onPress={() => handleSelectPaymentMethod("card")}
-          >
-            <Text style={styles.logoText}>Credit Card</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.paymentButton}
-            onPress={() => handleSelectPaymentMethod("Bank Transfer")}
-          >
-            <Text style={styles.logoText}>Bank Account</Text>
-          </TouchableOpacity>
-        </View>
-      </>
+      </View>
     );
   };
 
@@ -759,8 +772,10 @@ export default function PaymentScreen() {
             onChangeText={setAccountNumber}
           />
 
-          <Text style={[styles.sectionTitle, {marginTop: 20}]}>Billing Address</Text>
-          
+          <Text style={[styles.sectionTitle, { marginTop: 20 }]}>
+            Billing Address
+          </Text>
+
           <View style={styles.rowInputs}>
             <View style={styles.halfInput}>
               <Text style={styles.formLabel}>First Name</Text>
@@ -791,7 +806,7 @@ export default function PaymentScreen() {
           />
 
           <View style={styles.rowInputs}>
-            <View style={[styles.halfInput, {marginRight: 10}]}>
+            <View style={[styles.halfInput, { marginRight: 10 }]}>
               <Text style={styles.formLabel}>City</Text>
               <TextInput
                 style={styles.textInput}
@@ -800,7 +815,7 @@ export default function PaymentScreen() {
                 onChangeText={setBillingCity}
               />
             </View>
-            <View style={[styles.halfInput, {marginLeft: 10}]}>
+            <View style={[styles.halfInput, { marginLeft: 10 }]}>
               <Text style={styles.formLabel}>State</Text>
               <TextInput
                 style={styles.textInput}
@@ -811,9 +826,8 @@ export default function PaymentScreen() {
             </View>
           </View>
 
-
           <View style={styles.rowInputs}>
-            <View style={[styles.halfInput, {marginRight: 10}]}>
+            <View style={[styles.halfInput, { marginRight: 10 }]}>
               <Text style={styles.formLabel}>ZIP Code</Text>
               <TextInput
                 style={styles.textInput}
@@ -823,7 +837,7 @@ export default function PaymentScreen() {
                 onChangeText={setBillingZip}
               />
             </View>
-            <View style={[styles.halfInput, {marginLeft: 10}]}>
+            <View style={[styles.halfInput, { marginLeft: 10 }]}>
               <Text style={styles.formLabel}>Country</Text>
               <View style={styles.dropdownWrapper}>
                 <Picker
@@ -880,26 +894,7 @@ export default function PaymentScreen() {
       <StatusBar barStyle="dark-content" />
 
       <View style={styles.header}>
-        <TouchableOpacity
-          onPress={
-            currentScreen === "methods"
-              ? () => router.back()
-              : handleBackToMethods
-          }
-          style={styles.headerButton}
-        >
-          <Ionicons name="arrow-back" size={24} color="black" />
-        </TouchableOpacity>
-
-        {currentScreen === "form" && (
-          <Text style={styles.headerTitle}>Payment</Text>
-        )}
-
-        <TouchableOpacity style={styles.headerButton}>
-          {currentScreen === "methods" && (
-            <Ionicons name="add" size={24} color="black" />
-          )}
-        </TouchableOpacity>
+        <Text style={styles.pageTitle}>PAYMENT METHODS</Text>
       </View>
 
       <ScrollView
@@ -921,12 +916,11 @@ export default function PaymentScreen() {
       {/* Only show confirmation button when keyboard is not visible on Android or on iOS */}
       {currentScreen === "form" &&
         !(Platform.OS === "android" && isKeyboardVisible) && (
-          <TouchableOpacity
-            style={styles.confirmButton}
+          <SubButton
+            title="Confirm Payment"
             onPress={handleConfirmPayment}
-          >
-            <Text style={styles.confirmButtonText}>Confirm Payment</Text>
-          </TouchableOpacity>
+            style={styles.confirmButton}
+          />
         )}
       <CustomBottomNavigation />
     </SafeAreaView>
@@ -937,107 +931,97 @@ const useStyles = createThemedStyles((theme) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: theme.colors.background,
+      backgroundColor: "#f8f9fa",
+      justifyContent: "flex-start",
     },
     scrollContent: {
-      paddingBottom: 90,
+      paddingBottom: 120,
     },
     keyboardOpenContent: {
       paddingBottom: 200, // Extra padding when keyboard is open on Android
     },
     header: {
+      paddingTop: Platform.OS === "ios" ? 100 : 90,
+      alignItems: "center",
+    },
+
+    pageTitle: {
+      fontSize: 28,
+      fontWeight: "bold",
+      color: "#2C4EEE",
+      textAlign: "center",
+      marginBottom: 60, // same for consistency
+    },
+
+    content: {
+      flex: 1,
+      alignItems: "center",
+      paddingHorizontal: 32,
+    },
+
+    title: {
+      fontSize: 22,
+      fontWeight: "600",
+      color: "#1a1a1a",
+      textAlign: "center",
+      lineHeight: 28,
+      marginBottom: 110, // match pageTitle
+    },
+
+    description: {
+      fontSize: 16,
+      color: "#4a4a4a",
+      textAlign: "center",
+      lineHeight: 24,
+      paddingHorizontal: 20,
+      marginBottom: 110, // match above
+    },
+
+    // ... existing code ...
+    // ... existing code ...
+    buttonContainer: {
+      width: "100%",
+      maxWidth: 400,
+    },
+    buttonRow: {
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
-      marginTop: Platform.OS === "android" ? 30 : 0,
-      paddingTop: theme.spacing?.md || 15,
-      paddingBottom: theme.spacing?.md || 15,
-      paddingHorizontal: theme.spacing?.lg || 20,
-      backgroundColor: theme.colors.background,
-      zIndex: 10,
-    },
-    headerButton: {
-      padding: theme.spacing?.xs || 10,
-    },
-    headerTitle: {
-      fontSize: theme.typography.fontSize.lg,
-      ...getFontStyle("Montserrat", "500"),
-    },
-    paymentMethodsContainer: {
-      flexDirection: "column",
-      justifyContent: "space-between",
-      marginHorizontal: 20,
-      marginBottom: 10,
-      gap: 10,
-    },
-    paymentButton: {
-      justifyContent: "center",
-      backgroundColor: theme.colors.primary,
+      marginBottom: 8,
+      textAlign: "center",
       width: "100%",
+    },
+    // ... existing code ...
+    // ... existing code ...
+    // ... existing code ...
+    paymentButton: {
+      backgroundColor: theme.colors.primary,
+      width: "48%",
+      textAlign: "center",
       borderRadius: theme.borderRadius.md,
-      paddingVertical: Platform.OS === "android" ? 10 : 15,
-      alignItems: "center",
+      minHeight: 50,
+      letterSpacing: 0.5,
+      flexDirection: "row",
+      alignItems: "center", // vertical centering
+      justifyContent: "center", // horizontal centering
+      paddingHorizontal: 8,
     },
-    logoText: {
-      color: theme.colors.text.inverse,
-      fontSize: theme.typography.fontSize.md,
-      ...getFontStyle("Montserrat", "600"),
-    },
+
+    // ... existing code ...
+    // ... existing code ...
+    // ... existing code ...
     sectionTitle: {
       fontSize: 18,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.colors.text,
       marginTop: 20,
       marginBottom: 15,
     },
-    detailsCard: {
-      marginHorizontal: 20,
-      backgroundColor: theme.colors.card,
-      borderRadius: theme.borderRadius.md,
-      overflow: "hidden",
-      marginBottom: 20,
-      ...theme.shadows.sm,
-    },
-    detailsContent: {
-      padding: 20,
-    },
-    detailRow: {
-      flexDirection: "row",
-      justifyContent: "space-between",
-      marginBottom: 15,
-    },
-    detailLabel: {
-      ...getFontStyle("Montserrat", "400"),
-      fontSize: theme.typography.fontSize.md,
-      color: theme.colors.text.secondary,
-    },
-    detailText: {
-      ...getFontStyle("Montserrat", "400"),
-      fontSize: theme.typography.fontSize.md,
-      color: theme.colors.text.secondary,
-    },
-    divider: {
-      height: 1,
-      backgroundColor: "#EEEEEE",
-      marginVertical: 15,
-    },
-    totalRow: {
-      flexDirection: "row",
-      justifyContent: "space-between",
-      alignItems: "center",
-    },
-    totalLabel: {
-      ...getFontStyle("Montserrat", "600"),
-      fontSize: theme.typography.fontSize.lg,
-    },
-    totalAmount: {
-      ...getFontStyle("Montserrat", "600"),
-      fontSize: theme.typography.fontSize.xl,
-    },
+
     infoTitle: {
       ...getFontStyle("Montserrat", "600"),
       fontSize: theme.typography.fontSize.lg,
-      marginBottom: 20,
+      marginBottom: 25,
       marginHorizontal: 20,
     },
     formWrapper: {
@@ -1101,19 +1085,13 @@ const useStyles = createThemedStyles((theme) =>
     },
     confirmButton: {
       position: "absolute",
-      bottom:100,
+      bottom: 100,
       left: 20,
       right: 20,
       backgroundColor: theme.colors.primary,
       borderRadius: theme.borderRadius.md,
-      paddingVertical: Platform.OS === "android" ? 10 : 15,
-      alignItems: "center",
+      minHeight: 45,
       zIndex: 999,
-    },
-    confirmButtonText: {
-      ...getFontStyle("Montserrat", "600"),
-      fontSize: theme.typography.fontSize.md,
-      color: theme.colors.text.inverse,
     },
     cardPreview: {
       height: 180,
@@ -1218,6 +1196,6 @@ const useStyles = createThemedStyles((theme) =>
       borderWidth: 0,
       color: theme.colors.text.primary,
       ...getFontStyle("Montserrat", "normal"),
-    }
+    },
   })
 );

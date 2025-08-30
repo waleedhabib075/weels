@@ -967,6 +967,8 @@ const useStyles = createThemedStyles((theme) =>
       paddingVertical: theme.spacing.md,
       borderRadius: theme.borderRadius.md,
       alignItems: "center",
+      justifyContent: "center",
+      minHeight: 48,
     },
     applyButtonText: {
       color: "white",
@@ -986,7 +988,9 @@ const useStyles = createThemedStyles((theme) =>
     filterBackButton: {
       flexDirection: "row",
       alignItems: "center",
+      justifyContent: "center",
       marginRight: theme.spacing.md,
+      minHeight: 44,
     },
     filterBackText: {
       marginLeft: theme.spacing.sm,
