@@ -1,49 +1,66 @@
-import React, { useState } from 'react';
-import { Alert, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import { createThemedStyles, useTheme } from '../hooks/useTheme';
-import { SubscriptionCard } from '../components/SubscriptionCard';
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import React, { useState } from "react";
+import {
+  Alert,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SubscriptionCard } from "../components/SubscriptionCard";
+import { createThemedStyles, useTheme } from "../hooks/useTheme";
+import BackButton from "./components/BackButton";
 
 export default function SubscriptionsScreen() {
   const router = useRouter();
   const { theme } = useTheme();
   const styles = useStyles();
-  
-  const [selectedPlan, setSelectedPlan] = useState<string | null>('comprehensive');
+
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(
+    "comprehensive"
+  );
 
   const subscriptionPlans = [
     {
-      id: 'search',
-      title: 'Car Search and Purchase',
-      price: '$20/month',
-      description: 'Access to search and purchase vehicles with detailed listings and price comparisons.'
+      id: "search",
+      title: "Car Search and Purchase",
+      price: "$20/month",
+      description:
+        "Access to search and purchase vehicles with detailed listings and price comparisons.",
     },
     {
-      id: 'sale',
-      title: 'Car Sale',
-      price: '$20/month',
-      description: 'Sell your car with premium listings and connect with potential buyers directly.'
+      id: "sale",
+      title: "Car Sale",
+      price: "$20/month",
+      description:
+        "Sell your car with premium listings and connect with potential buyers directly.",
     },
     {
-      id: 'repair',
-      title: 'Repair and Maintenance',
-      price: '$20/month',
-      description: 'Get access to trusted mechanics, maintenance schedules, and repair cost estimates.'
+      id: "repair",
+      title: "Repair and Maintenance",
+      price: "$20/month",
+      description:
+        "Get access to trusted mechanics, maintenance schedules, and repair cost estimates.",
     },
     {
-      id: 'comprehensive',
-      title: 'Comprehensive',
-      price: '$40/month',
-      description: 'All-in-one access to all features including search, sale, and repair services.',
-      isPopular: true
+      id: "comprehensive",
+      title: "Comprehensive",
+      price: "$40/month",
+      description:
+        "All-in-one access to all features including search, sale, and repair services.",
+      isPopular: true,
     },
   ];
 
   const handleSubscribe = () => {
     // Handle subscription logic here
     if (selectedPlan) {
-      Alert.alert('Subscription', `You have selected the ${selectedPlan} plan.`);
+      Alert.alert(
+        "Subscription",
+        `You have selected the ${selectedPlan} plan.`
+      );
       // In a real app, you would handle the payment processing here
     }
   };
@@ -51,16 +68,16 @@ export default function SubscriptionsScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-          <Ionicons name="arrow-back" size={24} color={theme.colors.text.primary} />
-        </TouchableOpacity>
+        <BackButton text="Back" />
         <Text style={styles.headerTitle}>Choose Your Plan</Text>
         <View style={styles.headerRight} />
       </View>
 
       <View style={styles.scrollContent}>
-        <Text style={styles.subtitle}>Select the plan that's right for you</Text>
-        
+        <Text style={styles.subtitle}>
+          Select the plan that's right for you
+        </Text>
+
         {subscriptionPlans.map((plan) => (
           <SubscriptionCard
             key={plan.id}
@@ -75,24 +92,38 @@ export default function SubscriptionsScreen() {
         ))}
 
         <View style={styles.infoBox}>
-          <Ionicons name="information-circle" size={20} color={theme.colors.primary} style={styles.infoIcon} />
+          <Ionicons
+            name="information-circle"
+            size={20}
+            color={theme.colors.primary}
+            style={styles.infoIcon}
+          />
           <Text style={styles.infoText}>
-            You can cancel your subscription anytime. All plans include a 14-day free trial.
+            You can cancel your subscription anytime. All plans include a 14-day
+            free trial.
           </Text>
         </View>
       </View>
 
       <View style={styles.footer}>
-        <TouchableOpacity 
-          style={[styles.subscribeButton, !selectedPlan && styles.disabledButton]}
+        <TouchableOpacity
+          style={[
+            styles.subscribeButton,
+            !selectedPlan && styles.disabledButton,
+          ]}
           disabled={!selectedPlan}
           onPress={handleSubscribe}
         >
           <Text style={styles.subscribeButtonText}>
-            {selectedPlan ? 'Continue with Selected Plan' : 'Select a Plan'}
+            {selectedPlan ? "Continue with Selected Plan" : "Select a Plan"}
           </Text>
           {selectedPlan && (
-            <Ionicons name="arrow-forward" size={20} color="white" style={styles.arrowIcon} />
+            <Ionicons
+              name="arrow-forward"
+              size={20}
+              color="white"
+              style={styles.arrowIcon}
+            />
           )}
         </TouchableOpacity>
       </View>
@@ -108,16 +139,16 @@ const useStyles = createThemedStyles((theme) =>
       paddingTop: 10,
     },
     header: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
       padding: 16,
       borderBottomWidth: 1,
       borderBottomColor: theme.colors.border,
     },
     headerTitle: {
       fontSize: 18,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.colors.text.primary,
     },
     headerRight: {
@@ -135,18 +166,18 @@ const useStyles = createThemedStyles((theme) =>
       fontSize: 16,
       color: theme.colors.text.secondary,
       marginBottom: 24,
-      textAlign: 'center',
+      textAlign: "center",
     },
     subscriptionCard: {
       marginBottom: 10,
     },
     infoBox: {
-      flexDirection: 'row',
+      flexDirection: "row",
       backgroundColor: theme.colors.card,
       borderRadius: 8,
       padding: 12,
       marginTop: 8,
-      alignItems: 'flex-start',
+      alignItems: "flex-start",
     },
     infoIcon: {
       marginRight: 8,
@@ -159,7 +190,7 @@ const useStyles = createThemedStyles((theme) =>
       lineHeight: 20,
     },
     footer: {
-      position: 'absolute',
+      position: "absolute",
       bottom: 0,
       left: 0,
       right: 0,
@@ -172,18 +203,18 @@ const useStyles = createThemedStyles((theme) =>
       backgroundColor: theme.colors.primary,
       borderRadius: 8,
       padding: 16,
-      flexDirection: 'row',
-      justifyContent: 'center',
-      alignItems: 'center',
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
     },
     disabledButton: {
       backgroundColor: theme.colors.disabled,
     },
     subscribeButtonText: {
-      color: 'white',
+      color: "white",
       fontSize: 16,
-      fontWeight: '600',
-      textAlign: 'center',
+      fontWeight: "600",
+      textAlign: "center",
     },
     arrowIcon: {
       marginLeft: 8,

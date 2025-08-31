@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import React from "react";
 import { Platform, SafeAreaView, StyleSheet, Text, View } from "react-native";
+import BackButton from "../components/BackButton";
 import CustomBottomNavigation from "../components/customBottomNavigation";
 import CustomButton from "../components/custombutton";
 
@@ -9,6 +10,9 @@ export default function CarSearch() {
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Back Button */}
+      <BackButton text="Back" />
+
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.pageTitle}>BLOG</Text>

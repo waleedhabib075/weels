@@ -5,7 +5,6 @@ import React from "react";
 import {
   Image,
   Platform,
-  Pressable,
   SafeAreaView,
   ScrollView,
   StatusBar,
@@ -15,6 +14,7 @@ import {
   View,
 } from "react-native";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
+import BackButton from "./components/BackButton";
 
 const CarDetailsScreen = () => {
   const { theme } = useTheme();
@@ -42,12 +42,7 @@ const CarDetailsScreen = () => {
 
       <View style={styles.container}>
         <View style={styles.topCont}>
-          <Pressable onPress={() => router.back()}>
-            <Image
-              source={require("../assets/images/whiteBack.png")}
-              style={styles.icon}
-            />
-          </Pressable>
+          <BackButton text="Back" />
           <Ionicons
             name="heart-outline"
             size={22}

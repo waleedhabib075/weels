@@ -114,9 +114,8 @@ export default function LoginScreen() {
             />
           </View>
 
-
           <View ref={loginRef} style={styles.bottomContent}>
-          {/* <TouchableOpacity
+            {/* <TouchableOpacity
             style={styles.scrollDownButton}
             onPress={scrollToLogin}
           >
@@ -179,7 +178,7 @@ export default function LoginScreen() {
                         <Text style={styles.guestText}>Scroll as Guest</Text>
                       </TouchableOpacity>
                       <TouchableOpacity
-                        onPress={() => router.push("/deals")}
+                        onPress={() => router.push("/forgotpass")}
                         style={styles.forgotPasswordButton}
                       >
                         <Text style={styles.forgotPasswordText}>
@@ -281,7 +280,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     bottomContent: {
       paddingHorizontal: screenWidth * 0.09,
-      paddingBottom: screenHeight * 0.10,
+      paddingBottom: screenHeight * 0.1,
       bottom: "10%",
     },
     inputsContainer: {

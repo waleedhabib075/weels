@@ -2,21 +2,20 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";
 import {
+  Dimensions,
   Image,
   Platform,
-  Pressable,
-  SafeAreaView,
   ScrollView,
   StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
-  Dimensions,
 } from "react-native";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
+import BackButton from "./components/BackButton";
 
-const { width } = Dimensions.get('window');
+const { width } = Dimensions.get("window");
 
 const NewCarDetailsScreen = () => {
   const { theme } = useTheme();
@@ -38,18 +37,17 @@ const NewCarDetailsScreen = () => {
       "Premium Package",
       "Sport Chrono Package",
     ],
-    description: "Immaculate condition with full service history. No accidents, single owner. Includes all original documentation and two sets of keys.",
+    description:
+      "Immaculate condition with full service history. No accidents, single owner. Includes all original documentation and two sets of keys.",
   };
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
-      
+
       {/* Header with back button and title */}
       <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.backButton}>
-          <Ionicons name="arrow-back" size={24} color={theme.colors.text.inverse} />
-        </Pressable>
+        <BackButton text="Back" />
         <Text style={styles.headerTitle}>Vehicle Details</Text>
         <View style={styles.headerRight} />
       </View>
@@ -67,10 +65,14 @@ const NewCarDetailsScreen = () => {
         {/* Basic Info */}
         <View style={styles.section}>
           <View style={styles.titleRow}>
-            <Text style={styles.carName}>{car.name} {car.model}</Text>
+            <Text style={styles.carName}>
+              {car.name} {car.model}
+            </Text>
             <Text style={styles.price}>{car.price}</Text>
           </View>
-          <Text style={styles.subtitle}>{car.year} • {car.mileage} • {car.location}</Text>
+          <Text style={styles.subtitle}>
+            {car.year} • {car.mileage} • {car.location}
+          </Text>
         </View>
 
         {/* Features */}
@@ -79,7 +81,11 @@ const NewCarDetailsScreen = () => {
           <View style={styles.featuresContainer}>
             {car.features.map((feature, index) => (
               <View key={index} style={styles.featureItem}>
-                <Ionicons name="checkmark-circle" size={18} color={theme.colors.primary} />
+                <Ionicons
+                  name="checkmark-circle"
+                  size={18}
+                  color={theme.colors.primary}
+                />
                 <Text style={styles.featureText}>{feature}</Text>
               </View>
             ))}
@@ -95,16 +101,26 @@ const NewCarDetailsScreen = () => {
         {/* Action Buttons */}
         <View style={styles.buttonContainer}>
           <TouchableOpacity style={styles.secondaryButton}>
-            <Ionicons name="heart-outline" size={20} color={theme.colors.primary} />
+            <Ionicons
+              name="heart-outline"
+              size={20}
+              color={theme.colors.primary}
+            />
             <Text style={[styles.buttonText, { color: theme.colors.primary }]}>
               Save
             </Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.primaryButton}>
-            <Text style={[styles.buttonText, { color: theme.colors.text.inverse }]}>
+            <Text
+              style={[styles.buttonText, { color: theme.colors.text.inverse }]}
+            >
               Contact Seller
             </Text>
-            <Ionicons name="arrow-forward" size={20} color={theme.colors.text.inverse} />
+            <Ionicons
+              name="arrow-forward"
+              size={20}
+              color={theme.colors.text.inverse}
+            />
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -119,12 +135,12 @@ const useStyles = createThemedStyles((theme) =>
       backgroundColor: theme.colors.background,
     },
     header: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       padding: 16,
       backgroundColor: theme.colors.primary,
-      paddingTop: Platform.OS === 'ios' ? 50 : 20,
+      paddingTop: Platform.OS === "ios" ? 50 : 20,
     },
     backButton: {
       padding: 8,
@@ -132,20 +148,20 @@ const useStyles = createThemedStyles((theme) =>
     headerTitle: {
       color: theme.colors.text.inverse,
       fontSize: 18,
-      fontWeight: '600',
+      fontWeight: "600",
     },
     headerRight: {
       width: 40,
     },
     imageContainer: {
       height: 200,
-      backgroundColor: '#f5f5f5',
-      justifyContent: 'center',
-      alignItems: 'center',
+      backgroundColor: "#f5f5f5",
+      justifyContent: "center",
+      alignItems: "center",
     },
     carImage: {
       width: width * 0.9,
-      height: '100%',
+      height: "100%",
     },
     scrollView: {
       flex: 1,
@@ -155,19 +171,19 @@ const useStyles = createThemedStyles((theme) =>
       marginBottom: 24,
     },
     titleRow: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
       marginBottom: 8,
     },
     carName: {
       fontSize: 24,
-      fontWeight: '700',
+      fontWeight: "700",
       color: theme.colors.text.primary,
     },
     price: {
       fontSize: 22,
-      fontWeight: '700',
+      fontWeight: "700",
       color: theme.colors.primary,
     },
     subtitle: {
@@ -177,19 +193,19 @@ const useStyles = createThemedStyles((theme) =>
     },
     sectionTitle: {
       fontSize: 18,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.colors.text.primary,
       marginBottom: 12,
     },
     featuresContainer: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
+      flexDirection: "row",
+      flexWrap: "wrap",
       marginHorizontal: -8,
     },
     featureItem: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      width: '50%',
+      flexDirection: "row",
+      alignItems: "center",
+      width: "50%",
       padding: 8,
     },
     featureText: {
@@ -202,34 +218,34 @@ const useStyles = createThemedStyles((theme) =>
       color: theme.colors.text.secondary,
     },
     buttonContainer: {
-      flexDirection: 'row',
+      flexDirection: "row",
       marginTop: 16,
       marginBottom: 24,
     },
     primaryButton: {
       flex: 2,
-      flexDirection: 'row',
+      flexDirection: "row",
       backgroundColor: theme.colors.primary,
       padding: 16,
       borderRadius: 8,
-      justifyContent: 'center',
-      alignItems: 'center',
+      justifyContent: "center",
+      alignItems: "center",
       marginLeft: 8,
     },
     secondaryButton: {
       flex: 1,
-      flexDirection: 'row',
+      flexDirection: "row",
       borderWidth: 1,
       borderColor: theme.colors.primary,
       padding: 16,
       borderRadius: 8,
-      justifyContent: 'center',
-      alignItems: 'center',
+      justifyContent: "center",
+      alignItems: "center",
       marginRight: 8,
     },
     buttonText: {
       fontSize: 16,
-      fontWeight: '600',
+      fontWeight: "600",
       marginHorizontal: 8,
     },
   })

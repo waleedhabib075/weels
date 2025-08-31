@@ -14,6 +14,7 @@ import {
 } from "react-native";
 import { Car, cars, toggleFavorite } from "../../constants/cars";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import BackButton from "../components/BackButton";
 import CustomBottomNavigation from "../components/customBottomNavigation";
 
 interface CarCardProps {
@@ -107,6 +108,7 @@ const DealsScreen: React.FC = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.topContainer}>
+        <BackButton text="Back" />
         <Text style={styles.headerText}>Hey John!</Text>
         <Ionicons name={"heart-outline"} size={20} />
       </View>

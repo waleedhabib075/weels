@@ -1,9 +1,10 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { createThemedStyles, useTheme } from '../hooks/useTheme';
+import { Ionicons } from "@expo/vector-icons";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import React from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { createThemedStyles, useTheme } from "../hooks/useTheme";
+import BackButton from "./components/BackButton";
 
 const RepairDetailsScreen = () => {
   const { theme } = useTheme();
@@ -15,28 +16,44 @@ const RepairDetailsScreen = () => {
   }>();
 
   const repairItems = [
-    { id: '1', title: 'Oil Change', due: 'Due in 1,500 miles', status: 'pending' },
-    { id: '2', title: 'Tire Rotation', due: 'Due in 2,000 miles', status: 'pending' },
-    { id: '3', title: 'Brake Inspection', due: 'Due in 3,000 miles', status: 'upcoming' },
-    { id: '4', title: 'Air Filter Replacement', due: 'Due in 5,000 miles', status: 'upcoming' },
+    {
+      id: "1",
+      title: "Oil Change",
+      due: "Due in 1,500 miles",
+      status: "pending",
+    },
+    {
+      id: "2",
+      title: "Tire Rotation",
+      due: "Due in 2,000 miles",
+      status: "pending",
+    },
+    {
+      id: "3",
+      title: "Brake Inspection",
+      due: "Due in 3,000 miles",
+      status: "upcoming",
+    },
+    {
+      id: "4",
+      title: "Air Filter Replacement",
+      due: "Due in 5,000 miles",
+      status: "upcoming",
+    },
   ];
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.header}>
-        <Ionicons
-          name="arrow-back"
-          size={24}
-          color={theme.colors.text.primary}
-          onPress={() => router.back()}
-          style={styles.backButton}
-        />
+        <BackButton text="Back" />
         <Text style={styles.title}>Repair & Maintenance</Text>
         <View style={styles.headerRight} />
       </View>
 
       <View style={styles.carInfo}>
-        <Text style={styles.carName}>{carName} {carModel}</Text>
+        <Text style={styles.carName}>
+          {carName} {carModel}
+        </Text>
         <Text style={styles.carSubtitle}>Maintenance Schedule</Text>
       </View>
 
@@ -94,9 +111,9 @@ const useStyles = createThemedStyles((theme) =>
       padding: 16,
     },
     header: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       padding: 16,
       borderBottomWidth: 1,
       borderBottomColor: theme.colors.border,
@@ -106,7 +123,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     title: {
       fontSize: 18,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.colors.text.primary,
     },
     headerRight: {
@@ -117,7 +134,7 @@ const useStyles = createThemedStyles((theme) =>
       backgroundColor: theme.colors.card,
       margin: 16,
       borderRadius: 12,
-      shadowColor: '#000',
+      shadowColor: "#000",
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 4,
@@ -125,7 +142,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     carName: {
       fontSize: 20,
-      fontWeight: 'bold',
+      fontWeight: "bold",
       color: theme.colors.text.primary,
       marginBottom: 4,
     },
@@ -134,8 +151,8 @@ const useStyles = createThemedStyles((theme) =>
       color: theme.colors.text.secondary,
     },
     repairItem: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       padding: 16,
       backgroundColor: theme.colors.card,
       borderRadius: 12,
@@ -146,8 +163,8 @@ const useStyles = createThemedStyles((theme) =>
       height: 40,
       borderRadius: 20,
       backgroundColor: `${theme.colors.primary}20`,
-      justifyContent: 'center',
-      alignItems: 'center',
+      justifyContent: "center",
+      alignItems: "center",
       marginRight: 16,
     },
     repairInfo: {
@@ -155,7 +172,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     repairTitle: {
       fontSize: 16,
-      fontWeight: '500',
+      fontWeight: "500",
       color: theme.colors.text.primary,
       marginBottom: 4,
     },
@@ -168,13 +185,13 @@ const useStyles = createThemedStyles((theme) =>
     },
     sectionTitle: {
       fontSize: 16,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.colors.text.primary,
       marginBottom: 16,
     },
     historyItem: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       padding: 12,
       backgroundColor: theme.colors.card,
       borderRadius: 12,

@@ -15,7 +15,6 @@ import {
   Alert,
   Image,
   Platform,
-  Pressable,
   SafeAreaView,
   ScrollView,
   StatusBar,
@@ -25,6 +24,7 @@ import {
 } from "react-native";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
 import { getCarById } from "../utils/carStorage";
+import BackButton from "./components/BackButton";
 
 interface CarImage {
   id: string;
@@ -352,13 +352,7 @@ const SavedCarDetailsScreen = () => {
       />
       {/* Header */}
       <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.backButton}>
-          <Ionicons
-            name="arrow-back"
-            size={24}
-            color={theme.colors.text.inverse}
-          />
-        </Pressable>
+        <BackButton text="Back" />
         <Text style={styles.headerTitle}>CAR DETAILS</Text>
         <TouchableOpacity
           onPress={() => router.push("/addServices")}

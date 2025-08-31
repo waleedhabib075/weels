@@ -6,7 +6,6 @@ import {
   Animated,
   Platform,
   SafeAreaView,
-  ScrollView,
   StatusBar,
   StyleSheet,
   Text,
@@ -17,6 +16,7 @@ import {
 
 import { getFontStyle } from "@/utils/fontHelper";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import BackButton from "../components/BackButton";
 import CustomButton from "../components/custombutton";
 
 export default function EditProfileScreen() {
@@ -56,7 +56,7 @@ export default function EditProfileScreen() {
   };
 
   const navigateToSubscriptions = () => {
-    router.push('/subscriptions');
+    router.push("/subscriptions");
   };
 
   return (
@@ -65,12 +65,7 @@ export default function EditProfileScreen() {
 
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => router.back()}
-        >
-          <Ionicons name="arrow-back" size={24} />
-        </TouchableOpacity>
+        <BackButton text="Back" />
         <Text style={styles.headerTitle}>Account</Text>
         <TouchableOpacity style={styles.shareButton}>
           <Ionicons name="share-social-outline" size={24} />
@@ -216,11 +211,13 @@ export default function EditProfileScreen() {
           />
         </View>
 
-
         <View style={styles.buttonContainer}>
-
-       <CustomButton title="Update" onPress={()=>{}} style={{backgroundColor: theme.colors.primary}} icon="person-outline"/>
-       
+          <CustomButton
+            title="Update"
+            onPress={() => {}}
+            style={{ backgroundColor: theme.colors.primary }}
+            icon="person-outline"
+          />
         </View>
       </Animated.ScrollView>
     </SafeAreaView>
@@ -346,14 +343,14 @@ const useStyles = createThemedStyles((theme) =>
     },
     sectionTitle: {
       fontSize: 18,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.colors.text.primary,
       marginBottom: 12,
     },
     subscriptionButton: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       backgroundColor: theme.colors.card,
       borderRadius: 12,
       padding: 16,
@@ -361,15 +358,15 @@ const useStyles = createThemedStyles((theme) =>
       borderColor: theme.colors.border,
     },
     subscriptionInfo: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
     },
     subscriptionTextContainer: {
       marginLeft: 12,
     },
     subscriptionTitle: {
       fontSize: 16,
-      fontWeight: '500',
+      fontWeight: "500",
       color: theme.colors.text.primary,
       marginBottom: 2,
     },

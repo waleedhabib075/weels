@@ -27,6 +27,8 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Back Button */}
+
       {/* Weelz Logo Header */}
 
       <LinearGradient

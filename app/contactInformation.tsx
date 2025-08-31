@@ -18,6 +18,7 @@ import { z } from "zod";
 
 import { getFontStyle } from "@/utils/fontHelper";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
+import BackButton from "./components/BackButton";
 
 const contactSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -79,18 +80,7 @@ export default function ContactInfoScreen() {
         style={styles.keyboardAvoid}
       >
         <View style={styles.header}>
-          <TouchableOpacity
-            onPress={() => {
-              if (router.canGoBack()) {
-                router.back();
-              } else {
-                router.push("/");
-              }
-            }}
-            style={styles.headerButton}
-          >
-            <Ionicons name="arrow-back" size={24} color="black" />
-          </TouchableOpacity>
+          <BackButton text="Back" />
 
           <TouchableOpacity style={styles.headerButton}>
             <Ionicons name="notifications-outline" size={24} color="black" />

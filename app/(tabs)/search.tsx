@@ -20,6 +20,7 @@ import {
 import { getFontStyle } from "@/utils/fontHelper";
 import { cars } from "../../constants/cars";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import BackButton from "../components/BackButton";
 
 type NavigationMode = "main" | "flow";
 
@@ -484,6 +485,9 @@ export default function Search() {
 
   return (
     <View style={styles.container}>
+      {/* Back Button */}
+      <BackButton text="Back" />
+
       {navigationMode === "main" ? renderMainSearch() : renderNavigationFlow()}
       {renderSearchModal()}
     </View>

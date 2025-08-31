@@ -18,6 +18,7 @@ import {
   View,
 } from "react-native";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import BackButton from "../components/BackButton";
 import CustomBottomNavigation from "../components/customBottomNavigation";
 import PaymentButton from "../components/paymentbutton";
 import SubButton from "../components/subbutton";
@@ -501,6 +502,9 @@ export default function PaymentScreen() {
   const renderCreditCardForm = () => {
     return (
       <View style={styles.formWrapper}>
+        <BackButton text="Back" position="top" />
+        {/* Back button */}
+
         <View style={styles.cardPreview}>
           <View style={styles.cardChip}></View>
           <Text style={styles.cardNumber}>
@@ -588,6 +592,9 @@ export default function PaymentScreen() {
   const renderPayPalForm = () => {
     return (
       <View style={styles.formWrapper}>
+        {/* Back button */}
+        <BackButton text="Back" position="top" />
+
         <View style={[styles.cardPreview, styles.paypalCard]}>
           <Text style={styles.paypalLogo}>PayPal</Text>
           <Text style={styles.paypalTagline}>The safer, easier way to pay</Text>
@@ -655,6 +662,9 @@ export default function PaymentScreen() {
   const renderStripeForm = () => {
     return (
       <View style={styles.formWrapper}>
+        {/* Back button */}
+        <BackButton text="Back" position="top" />
+
         <View style={[styles.cardPreview, styles.stripeCard]}>
           <Text style={styles.stripeLogo}>Stripe</Text>
           <Text style={styles.stripeTagline}>Simple & secure payment</Text>
@@ -731,7 +741,8 @@ export default function PaymentScreen() {
   const renderBankTransferForm = () => {
     return (
       <View style={styles.formWrapper}>
-        <Text style={styles.infoTitle}>Bank Account</Text>
+        {/* Back button */}
+        <BackButton text="Back" position="top" />
 
         <View style={styles.formContainer}>
           <Text style={styles.formLabel}>Name on Account</Text>
@@ -894,24 +905,51 @@ export default function PaymentScreen() {
       <StatusBar barStyle="dark-content" />
 
       <View style={styles.header}>
-        <Text style={styles.pageTitle}>PAYMENT METHODS</Text>
+        <Text style={styles.pageTitle}>
+          {currentScreen === "form"
+            ? selectedMethod === "card"
+              ? "CREDIT CARD"
+              : selectedMethod === "Bank Transfer"
+              ? "BANK ACCOUNT"
+              : selectedMethod === "paypal"
+              ? "PAYPAL"
+              : selectedMethod === "stripe"
+              ? "STRIPE"
+              : "PAYMENT METHODS"
+            : "PAYMENT METHODS"}
+        </Text>
       </View>
 
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[
-          styles.scrollContent,
-          // Add extra padding when keyboard is visible on Android
-          Platform.OS === "android" &&
-            isKeyboardVisible &&
-            styles.keyboardOpenContent,
-        ]}
-        keyboardShouldPersistTaps="handled"
-      >
-        {currentScreen === "methods"
-          ? renderPaymentMethodsScreen()
-          : renderPaymentForm()}
-      </ScrollView>
+      {/* Render form or methods screen */}
+      {currentScreen === "form" ? (
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[
+            styles.scrollContent,
+            // Add extra padding when keyboard is visible on Android
+            Platform.OS === "android" &&
+              isKeyboardVisible &&
+              styles.keyboardOpenContent,
+          ]}
+          keyboardShouldPersistTaps="handled"
+        >
+          {renderPaymentForm()}
+        </ScrollView>
+      ) : (
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={[
+            styles.scrollContent,
+            // Add extra padding when keyboard is visible on Android
+            Platform.OS === "android" &&
+              isKeyboardVisible &&
+              styles.keyboardOpenContent,
+          ]}
+          keyboardShouldPersistTaps="handled"
+        >
+          {renderPaymentMethodsScreen()}
+        </ScrollView>
+      )}
 
       {/* Only show confirmation button when keyboard is not visible on Android or on iOS */}
       {currentScreen === "form" &&

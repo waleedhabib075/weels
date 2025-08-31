@@ -1,22 +1,20 @@
-import { Ionicons } from "@expo/vector-icons";
-import { useRouter, useLocalSearchParams } from "expo-router";
+import { getFontStyle } from "@/utils/fontHelper";
 import { saveService } from "@/utils/serviceStorage";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
+  Alert,
+  Platform,
   SafeAreaView,
   ScrollView,
   StatusBar,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
-  Platform,
-  Pressable,
-  Alert,
 } from "react-native";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
-import { getFontStyle } from "@/utils/fontHelper";
+import BackButton from "./components/BackButton";
 
 const AddServicesScreen = () => {
   const router = useRouter();
@@ -36,8 +34,8 @@ const AddServicesScreen = () => {
     try {
       // Ensure we have a valid carId
       if (!carId) {
-        console.error('No car ID provided');
-        Alert.alert('Error', 'No car selected. Please go back and try again.');
+        console.error("No car ID provided");
+        Alert.alert("Error", "No car selected. Please go back and try again.");
         return;
       }
 
@@ -49,31 +47,35 @@ const AddServicesScreen = () => {
         cost: service.cost.trim(),
         notes: service.notes.trim(),
         carId: carId.toString(),
-        serviceType: 'custom' as const, // Default to 'custom' for now, can be changed based on UI
+        serviceType: "custom" as const, // Default to 'custom' for now, can be changed based on UI
       };
 
       // Validate required fields
-      if (!newService.name || !newService.date || !newService.mileage || !newService.cost) {
+      if (
+        !newService.name ||
+        !newService.date ||
+        !newService.mileage ||
+        !newService.cost
+      ) {
         // TODO: Show error to user
-        console.error('Please fill in all required fields');
+        console.error("Please fill in all required fields");
         return;
       }
 
       // Save the service
       const savedService = await saveService(newService);
-      console.log('Service saved:', savedService);
-      
+      console.log("Service saved:", savedService);
+
       // Navigate back to the car details page with refresh flag
       router.push({
-        pathname: '/savedCarDetails',
-        params: { 
+        pathname: "/savedCarDetails",
+        params: {
           carId: carId,
-          refresh: Date.now().toString()
-        }
+          refresh: Date.now().toString(),
+        },
       });
-      
     } catch (error) {
-      console.error('Error saving service:', error);
+      console.error("Error saving service:", error);
       // TODO: Show error message to the user
       // Example: Alert.alert('Error', 'Failed to save service. Please try again.');
     }
@@ -81,14 +83,16 @@ const AddServicesScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle={Platform.OS === "ios" ? "dark-content" : "light-content"} />
-      
+      <StatusBar
+        barStyle={Platform.OS === "ios" ? "dark-content" : "light-content"}
+      />
+
       {/* Header */}
       <View style={[styles.header, { backgroundColor: theme.colors.primary }]}>
-        <Pressable onPress={() => router.back()} style={styles.backButton}>
-          <Ionicons name="arrow-back" size={24} color={theme.colors.text.inverse} />
-        </Pressable>
-        <Text style={[styles.headerTitle, { color: theme.colors.text.inverse }]}>
+        <BackButton text="Back" />
+        <Text
+          style={[styles.headerTitle, { color: theme.colors.text.inverse }]}
+        >
           Add Service
         </Text>
         <View style={{ width: 24 }} />
@@ -98,12 +102,17 @@ const AddServicesScreen = () => {
         <View style={styles.formContainer}>
           {/* Service Name */}
           <View style={styles.inputContainer}>
-            <Text style={[styles.label, { color: theme.colors.text.primary }]}>Service Name</Text>
+            <Text style={[styles.label, { color: theme.colors.text.primary }]}>
+              Service Name
+            </Text>
             <TextInput
-              style={[styles.input, { 
-                color: theme.colors.text.primary, 
-                borderColor: theme.colors.border 
-              }]}
+              style={[
+                styles.input,
+                {
+                  color: theme.colors.text.primary,
+                  borderColor: theme.colors.border,
+                },
+              ]}
               placeholder="e.g., Oil Change, Tire Rotation"
               placeholderTextColor={theme.colors.text.secondary}
               value={service.name}
@@ -113,12 +122,17 @@ const AddServicesScreen = () => {
 
           {/* Service Date */}
           <View style={styles.inputContainer}>
-            <Text style={[styles.label, { color: theme.colors.text.primary }]}>Date</Text>
+            <Text style={[styles.label, { color: theme.colors.text.primary }]}>
+              Date
+            </Text>
             <TextInput
-              style={[styles.input, { 
-                color: theme.colors.text.primary, 
-                borderColor: theme.colors.border 
-              }]}
+              style={[
+                styles.input,
+                {
+                  color: theme.colors.text.primary,
+                  borderColor: theme.colors.border,
+                },
+              ]}
               placeholder="MM/DD/YYYY"
               placeholderTextColor={theme.colors.text.secondary}
               value={service.date}
@@ -129,12 +143,17 @@ const AddServicesScreen = () => {
 
           {/* Mileage */}
           <View style={styles.inputContainer}>
-            <Text style={[styles.label, { color: theme.colors.text.primary }]}>Mileage</Text>
+            <Text style={[styles.label, { color: theme.colors.text.primary }]}>
+              Mileage
+            </Text>
             <TextInput
-              style={[styles.input, { 
-                color: theme.colors.text.primary, 
-                borderColor: theme.colors.border 
-              }]}
+              style={[
+                styles.input,
+                {
+                  color: theme.colors.text.primary,
+                  borderColor: theme.colors.border,
+                },
+              ]}
               placeholder="Current mileage"
               placeholderTextColor={theme.colors.text.secondary}
               value={service.mileage}
@@ -145,12 +164,17 @@ const AddServicesScreen = () => {
 
           {/* Cost */}
           <View style={styles.inputContainer}>
-            <Text style={[styles.label, { color: theme.colors.text.primary }]}>Cost</Text>
+            <Text style={[styles.label, { color: theme.colors.text.primary }]}>
+              Cost
+            </Text>
             <TextInput
-              style={[styles.input, { 
-                color: theme.colors.text.primary, 
-                borderColor: theme.colors.border 
-              }]}
+              style={[
+                styles.input,
+                {
+                  color: theme.colors.text.primary,
+                  borderColor: theme.colors.border,
+                },
+              ]}
               placeholder="0.00"
               placeholderTextColor={theme.colors.text.secondary}
               value={service.cost}
@@ -161,18 +185,20 @@ const AddServicesScreen = () => {
 
           {/* Notes */}
           <View style={styles.inputContainer}>
-            <Text style={[styles.label, { color: theme.colors.text.primary }]}>Notes</Text>
+            <Text style={[styles.label, { color: theme.colors.text.primary }]}>
+              Notes
+            </Text>
             <TextInput
               style={[
                 styles.input,
                 styles.notesInput,
-                { 
-                  color: theme.colors.text.primary, 
+                {
+                  color: theme.colors.text.primary,
                   borderColor: theme.colors.border,
-                  textAlignVertical: 'top',
+                  textAlignVertical: "top",
                   minHeight: 100,
                   paddingTop: 12,
-                }
+                },
               ]}
               placeholder="Any additional notes about the service..."
               placeholderTextColor={theme.colors.text.secondary}
@@ -187,7 +213,7 @@ const AddServicesScreen = () => {
 
       {/* Save Button */}
       <View style={[styles.footer, { borderTopColor: theme.colors.border }]}>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={[styles.saveButton, { backgroundColor: theme.colors.primary }]}
           onPress={handleSave}
         >
@@ -204,9 +230,9 @@ const useStyles = createThemedStyles((theme) => ({
     backgroundColor: theme.colors.background,
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: 1,
@@ -216,8 +242,8 @@ const useStyles = createThemedStyles((theme) => ({
     padding: 8,
   },
   headerTitle: {
-    ...getFontStyle('h3'),
-    fontWeight: '600',
+    ...getFontStyle("h3"),
+    fontWeight: "600",
   },
   scrollView: {
     flex: 1,
@@ -229,18 +255,18 @@ const useStyles = createThemedStyles((theme) => ({
     marginBottom: 20,
   },
   label: {
-    ...getFontStyle('body1', 'medium'),
+    ...getFontStyle("body1", "medium"),
     marginBottom: 8,
   },
   input: {
     borderWidth: 1,
     borderRadius: 8,
     padding: 12,
-    ...getFontStyle('body1'),
+    ...getFontStyle("body1"),
   },
   notesInput: {
     minHeight: 100,
-    textAlignVertical: 'top',
+    textAlignVertical: "top",
   },
   footer: {
     padding: 16,
@@ -250,10 +276,10 @@ const useStyles = createThemedStyles((theme) => ({
   saveButton: {
     borderRadius: 8,
     padding: 16,
-    alignItems: 'center',
+    alignItems: "center",
   },
   saveButtonText: {
-    ...getFontStyle('button'),
+    ...getFontStyle("button"),
     color: theme.colors.text.inverse,
   },
 }));

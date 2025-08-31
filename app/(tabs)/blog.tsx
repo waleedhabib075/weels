@@ -1,21 +1,13 @@
 "use client";
 
 import { getFontStyle } from "@/utils/fontHelper";
-import { Ionicons } from "@expo/vector-icons";
-import React, { useState, useCallback } from "react";
-import {
-  Platform,
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
-import WebView from "react-native-webview";
-import { createThemedStyles, useTheme } from "../../hooks/useTheme";
 import { useFocusEffect } from "@react-navigation/native";
 import { useRouter } from "expo-router";
+import React, { useCallback, useState } from "react";
+import { Platform, StyleSheet, View } from "react-native";
+import WebView from "react-native-webview";
+import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import BackButton from "../components/BackButton";
 
 const BlogScreen: React.FC = () => {
   const router = useRouter();
@@ -35,6 +27,9 @@ const BlogScreen: React.FC = () => {
 
   return (
     <View style={styles.container}>
+      {/* Back Button */}
+      <BackButton text="Back" />
+
       {/* Header */}
       {/* <View style={styles.header}>
         <Text style={styles.headerTitle}>BLOG</Text>
@@ -45,15 +40,13 @@ const BlogScreen: React.FC = () => {
       {/* </View> */}
 
       {/* Blog Content */}
-      
-      
-            <WebView
-              source={{ uri: `https://micarbuddy.com/?nocache=${nocache}` }}
-              style={styles.webview}
-              nestedScrollEnabled 
-              scrollEnabled
-            />
-     
+
+      <WebView
+        source={{ uri: `https://micarbuddy.com/?nocache=${nocache}` }}
+        style={styles.webview}
+        nestedScrollEnabled
+        scrollEnabled
+      />
     </View>
   );
 };
@@ -65,7 +58,7 @@ const useStyles = createThemedStyles((theme) =>
       backgroundColor: "white",
       paddingTop: Platform.OS === "ios" ? 100 : 90,
     },
-    header: { 
+    header: {
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",

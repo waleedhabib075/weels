@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
+import BackButton from "./components/BackButton";
 import CustomBottomNavigation from "./components/customBottomNavigation";
 
 export default function RecommendedShops() {
@@ -19,6 +20,7 @@ export default function RecommendedShops() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
+      <BackButton text="Back" />
       <Text style={styles.header}>Recommended Repair Shops</Text>
       <View style={styles.box}>
         {shops.map((shop, index) => (
@@ -28,8 +30,7 @@ export default function RecommendedShops() {
           </View>
         ))}
       </View>
-            <CustomBottomNavigation />
-      
+      <CustomBottomNavigation />
     </ScrollView>
   );
 }

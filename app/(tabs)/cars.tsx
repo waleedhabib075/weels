@@ -14,6 +14,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import BackButton from "../components/BackButton";
 import CustomBottomNavigation from "../components/customBottomNavigation";
 import CustomButton from "../components/custombutton";
 
@@ -141,6 +142,7 @@ export default function MyCars() {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
+        <BackButton text="Back" />
         <Text style={styles.pageTitle}>MY CARS</Text>
       </View>
 

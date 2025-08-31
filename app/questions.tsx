@@ -15,6 +15,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { useCarSearch } from "../context/preferencesContext";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
+import BackButton from "./components/BackButton";
 import CurrencyInputWithSlider from "./components/priceInput";
 
 export default function QuestionnaireScreen() {
@@ -407,10 +408,7 @@ export default function QuestionnaireScreen() {
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.container}>
           <View style={styles.topBar}>
-            <Image
-              source={require("../assets/images/back.png")}
-              style={styles.icon}
-            />
+            <BackButton text="Back" />
             <Text style={styles.headerText}>Questionnaire</Text>
             <TouchableOpacity onPress={resetFilters}>
               <Text style={styles.skipText}>Reset</Text>

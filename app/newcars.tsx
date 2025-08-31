@@ -15,6 +15,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import BackButton from "./components/BackButton";
 import CustomBottomNavigation from "./components/customBottomNavigation";
 
 interface NewCarsScreenProps {
@@ -82,6 +83,7 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <BackButton text="Back" />
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <Text style={styles.title}>Car {carNumber} Details</Text>
 

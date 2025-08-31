@@ -24,6 +24,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import CardStackSwiper from "./carsSwipers";
+import BackButton from "./components/BackButton";
 import CurrencyInputWithSlider from "./components/priceInput";
 
 interface Car {
@@ -323,10 +324,7 @@ export default function QuestionnaireScreen() {
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.container}>
           <View style={styles.topBar}>
-            <Image
-              source={require("../assets/images/back.png")}
-              style={styles.icon}
-            />
+            <BackButton text="Back" />
             <Text>Questionaire</Text>
             <Image
               source={require("../assets/images/exit.png")}

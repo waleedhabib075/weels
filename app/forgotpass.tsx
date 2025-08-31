@@ -1,199 +1,152 @@
-import { View, Text, Image, TextInput, TouchableOpacity, Platform, Animated } from 'react-native'
-import React, { useRef, useEffect } from 'react'
-import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
-import { createThemedStyles } from '../hooks/useTheme';
-import { StyleSheet } from 'react-native';
-import { getFontStyle } from '@/utils/fontHelper';
+import { getFontStyle } from "@/utils/fontHelper";
+import { useRouter } from "expo-router";
+import React, { useState } from "react";
+import {
+  Platform,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+import { createThemedStyles, useTheme } from "../hooks/useTheme";
+import BackButton from "./components/BackButton";
+import CustomButton from "./components/custombutton";
 
-const forgotpass = () => {
-  const styles = useStyles();
+export default function ForgotPasswordScreen() {
   const router = useRouter();
-  const cardAnim = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    Animated.spring(cardAnim, {
-      toValue: 1,
-      useNativeDriver: true,
-      friction: 6,
-    }).start();
-  }, []);
+  const { theme } = useTheme();
+  const styles = useStyles();
+  const [email, setEmail] = useState("");
+
+  const handleSendResetLink = () => {
+    // Handle password reset logic here
+    console.log("Sending reset link to:", email);
+    // You can add your password reset logic here
+  };
+
   return (
-    <LinearGradient
-      colors={["#f3f7fa", "#e0e7ef", "#f3f7fa"]}
-      style={styles.bg}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-    >
-      <TouchableOpacity style={styles.backButton} activeOpacity={0.7} onPress={() => router.back()}>
-        <Text style={styles.backButtonIcon}>{'←'}</Text>
-        <Text style={styles.backButtonText}>Back</Text>
-      </TouchableOpacity>
-      <View style={styles.logoWrap}>
-        <Image source={require('../assets/images/weelzLogo.png')} style={styles.logo} resizeMode="contain" />
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.pageTitle}>FORGOT PASSWORD</Text>
       </View>
-      <Animated.View
-        style={[
-          styles.content,
-          {
-            opacity: cardAnim,
-            transform: [
-              {
-                translateY: cardAnim.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [60, 0],
-                }),
-              },
-            ],
-          },
-        ]}
-      >
-        <Text style={styles.title}>Forgot Password</Text>
-        <Text style={styles.description}>Enter your email address and we'll send you a link to reset your password.</Text>
-        <View style={styles.inputContainer}>
-          <TextInput style={styles.input} placeholder="Email" placeholderTextColor="#aaa" />
+
+      <View style={styles.content}>
+        <View style={styles.titleContainer}>
+          <Text style={styles.title}>Reset Your Password</Text>
         </View>
-        <TouchableOpacity style={styles.button} activeOpacity={0.85}>
-          <Text style={styles.buttonText}>Send Reset Link</Text>
-        </TouchableOpacity>
-      </Animated.View>
-    </LinearGradient>
+        <Text style={styles.description}>
+          Enter your email address and we'll send you a link to reset your
+          password.
+        </Text>
+
+        <View style={styles.formContainer}>
+          <Text style={styles.formLabel}>Email Address</Text>
+          <View style={styles.inputWrapper}>
+            <TextInput
+              style={styles.textInput}
+              placeholder="Enter your email"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              value={email}
+              onChangeText={setEmail}
+              placeholderTextColor="#999"
+            />
+          </View>
+
+          <CustomButton
+            title="Send"
+            onPress={handleSendResetLink}
+            icon="mail"
+            style={styles.resetButton}
+          />
+        </View>
+      </View>
+
+      <BackButton text="Back" />
+    </SafeAreaView>
   );
 }
 
-
-const useStyles = createThemedStyles((theme) => StyleSheet.create({
-  bg: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  header: {
-    marginTop: Platform.OS === 'android' ? 50 : 10,
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    maxHeight: 40,
-    paddingHorizontal: theme.spacing.xl,
-    paddingTop: theme.spacing.lg,
-    gap: 5
-  },
-
-  logoWrap: {
-    alignItems: 'center',
-    marginBottom: 24,
-  },
-  logo: {
-    width: 80,
-    height: 80,
-    marginBottom: 10,
-    borderRadius: 20,
-    backgroundColor: '#fff',
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 6,
-    elevation: 3,
-  },
-
-  text: {
-    fontSize: theme.typography.fontSize.md,
-    ...getFontStyle('Montserrat', '600'),
-  },
-  inputContainer: {
-    marginTop: theme.spacing.md,
-    width: '100%',
-    alignItems: 'center',
-  },
-  input: {
-    borderColor: theme.colors.border,
-    borderWidth: 1,
-    borderRadius: theme.borderRadius.md,
-    paddingHorizontal: theme.spacing.md,
-    fontSize: theme.typography.fontSize.md,
-    ...getFontStyle('Montserrat', '400'),
-    height: 55,
-    width: '100%',
-    backgroundColor: '#f9f9f9',
-  },
-  button: {
-    marginTop: theme.spacing.md,
-    backgroundColor: theme.colors.primary,
-    paddingVertical: 16,
-    width: '100%',
-    borderRadius: 100,
-    alignItems: 'center',
-    shadowColor: theme.colors.primary,
-    shadowOpacity: 0.15,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: theme.typography.fontSize.lg,
-    ...getFontStyle('Montserrat', '700'),
-    letterSpacing: 1.2,
-  },
-
-  content: {
-    width: '90%',
-    maxWidth: 400,
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 28,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.10,
-    shadowOffset: { width: 0, height: 6 },
-    shadowRadius: 24,
-    elevation: 8,
-  },
-  title: {
-    fontSize: theme.typography.fontSize.xxxl,
-    ...getFontStyle('Montserrat', '700'),
-    lineHeight: 38,
-    marginBottom: 8,
-    color: theme.colors.primary,
-    letterSpacing: 0.5,
-  },
-  description: {
-    fontSize: theme.typography.fontSize.md,
-    ...getFontStyle('Montserrat', '400'),
-    color: theme.colors.text.secondary,
-    marginBottom: theme.spacing.md + 6,
-    textAlign: 'center',
-  },
-  backButton: {
-    position: 'absolute',
-    top: Platform.OS === 'android' ? 48 : 60,
-    left: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.85)',
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    borderRadius: 24,
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 6,
-    elevation: 2,
-    zIndex: 10,
-  },
-  backButtonIcon: {
-    fontSize: 20,
-    marginRight: 4,
-    color: '#222',
-  },
-  backButtonText: {
-    fontSize: 16,
-    color: '#222',
-    ...getFontStyle('Montserrat', '600'),
-  },
-}))
-
-export default forgotpass
+const useStyles = createThemedStyles((theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: "#f8f9fa",
+      justifyContent: "flex-start",
+    },
+    header: {
+      paddingTop: Platform.OS === "ios" ? 140 : 130,
+      alignItems: "center",
+    },
+    pageTitle: {
+      fontSize: 28,
+      fontWeight: "bold",
+      color: "#2C4EEE",
+      textAlign: "center",
+      marginBottom: 60,
+    },
+    content: {
+      flex: 1,
+      alignItems: "flex-start",
+      paddingHorizontal: 32,
+      paddingTop: 60,
+    },
+    titleContainer: {
+      alignItems: "center",
+      width: "100%",
+      marginBottom: 60,
+    },
+    title: {
+      fontSize: 22,
+      fontWeight: "600",
+      color: "#1a1a1a",
+      textAlign: "center",
+      lineHeight: 28,
+      marginBottom: 0,
+    },
+    description: {
+      fontSize: 16,
+      color: "#4a4a4a",
+      textAlign: "left",
+      lineHeight: 24,
+      paddingHorizontal: 0,
+      marginBottom: 60,
+    },
+    formContainer: {
+      width: "100%",
+      maxWidth: 400,
+      alignItems: "flex-start",
+      marginBottom: 60,
+    },
+    formLabel: {
+      ...getFontStyle("Montserrat", "400"),
+      fontSize: theme.typography.fontSize.md,
+      color: theme.colors.text.secondary,
+      marginBottom: 20,
+      alignSelf: "flex-start",
+    },
+    inputWrapper: {
+      width: "100%",
+      marginBottom: 60,
+    },
+    textInput: {
+      width: "100%",
+      height: 50,
+      borderRadius: theme.borderRadius.md,
+      paddingHorizontal: theme.spacing.lg,
+      backgroundColor: "white",
+      fontSize: theme.typography.fontSize.md,
+      color: theme.colors.text.primary,
+      borderWidth: 1,
+      borderColor: "#e0e0e0",
+      ...getFontStyle("Montserrat", "normal"),
+    },
+    resetButton: {
+      width: "auto",
+      minWidth: 120,
+      alignSelf: "center",
+      marginTop: 0,
+    },
+  })
+);
