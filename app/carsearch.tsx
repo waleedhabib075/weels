@@ -1,14 +1,8 @@
-import React from "react";
-import {
-  StyleSheet,
-  View,
-  Text,
-  Platform,
-  SafeAreaView,
-} from "react-native";
 import { useRouter } from "expo-router";
-import CustomBottomNavigation from "../components/customBottomNavigation";
-import CustomButton from "../components/custombutton";
+import React from "react";
+import { Platform, SafeAreaView, StyleSheet, Text, View } from "react-native";
+import CustomBottomNavigation from "./components/customBottomNavigation";
+import CustomButton from "./components/custombutton";
 
 export default function CarSearch() {
   const router = useRouter();
@@ -24,19 +18,22 @@ export default function CarSearch() {
       <View style={styles.content}>
         <Text style={styles.title}>Find Your Perfect Car</Text>
         <Text style={styles.description}>
-        Search our available cars or select from the Deals that meet your requirements or are featured by weels
+          Search (<Text style={{ fontWeight: "bold" }}>Filter</Text> button) the
+          available cars or select (
+          <Text style={{ fontWeight: "bold" }}>Deals</Text> button) the cars
+          that meet your requirements or are featured by weels
         </Text>
         {/* Buttons */}
         <View style={styles.buttonContainer}>
           <CustomButton
-            title="Search"
-            onPress={() => router.push("/search")}
-            icon="search"
+            title="Filter"
+            onPress={() => router.push("/(tabs)/search")}
+            icon="funnel"
             style={{ flex: 1 }}
           />
           <CustomButton
             title="Deals"
-            onPress={() => router.push("/deals")}
+            onPress={() => router.push("/(tabs)/deals")}
             icon="car"
             style={{ flex: 1 }}
           />

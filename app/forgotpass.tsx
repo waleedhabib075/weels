@@ -63,7 +63,14 @@ export default function ForgotPasswordScreen() {
         </View>
       </View>
 
-      <BackButton text="Back" />
+      <BackButton
+        text="Back"
+        position="top-right"
+        onPress={() => {
+          console.log("ForgotPass: Navigating to login");
+          router.replace("/");
+        }}
+      />
     </SafeAreaView>
   );
 }

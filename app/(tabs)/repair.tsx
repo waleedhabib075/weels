@@ -2,6 +2,7 @@ import { useRouter } from "expo-router";
 import React from "react";
 import { Dimensions, Platform, StyleSheet, Text, View } from "react-native";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import BackButton from "../components/BackButton";
 import CustomButton from "../components/custombutton";
 
 const screenWidth = Dimensions.get("window").width;
@@ -13,6 +14,7 @@ export default function RepairScreen() {
 
   return (
     <View style={styles.container}>
+      <BackButton text="Back" onPress={() => router.push("/(tabs)/cars")} />
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.pageTitle}>REPAIR</Text>

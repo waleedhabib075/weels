@@ -68,7 +68,14 @@ export default function SubscriptionsScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <BackButton text="Back" />
+        <BackButton
+          text="Back"
+          position="top-right"
+          onPress={() => {
+            console.log("Subscriptions: Navigating to subscriptionspage");
+            router.replace("/(tabs)/subscriptionspage");
+          }}
+        />
         <Text style={styles.headerTitle}>Choose Your Plan</Text>
         <View style={styles.headerRight} />
       </View>

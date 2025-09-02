@@ -3,6 +3,7 @@ import { saveCar } from "@/utils/carStorage";
 import { Ionicons } from "@expo/vector-icons";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import * as ImagePicker from "expo-image-picker";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
   Alert,
@@ -83,7 +84,11 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <BackButton text="Back" />
+      <BackButton
+        text="Back"
+        position="top-right"
+        onPress={() => router.push("/(tabs)/mycar")}
+      />
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <Text style={styles.title}>Car {carNumber} Details</Text>
 

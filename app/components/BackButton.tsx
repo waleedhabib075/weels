@@ -8,7 +8,7 @@ interface BackButtonProps {
   text?: string;
   style?: any;
   textStyle?: any;
-  position?: "top" | "corner";
+  position?: "top" | "corner" | "top-right";
 }
 
 export default function BackButton({
@@ -22,15 +22,21 @@ export default function BackButton({
 
   const handlePress = () => {
     if (onPress) {
+      console.log("BackButton: Using custom onPress handler");
       onPress();
     } else {
-      // Default behavior: go back to previous screen
+      console.log("BackButton: Using default router.back()");
+      // Always try to go back first, let the router handle navigation
       router.back();
     }
   };
 
   const buttonStyle =
-    position === "top" ? defaultStyles.topButton : defaultStyles.cornerButton;
+    position === "top"
+      ? defaultStyles.topButton
+      : position === "top-right"
+      ? defaultStyles.topRightButton
+      : defaultStyles.cornerButton;
 
   return (
     <TouchableOpacity style={[buttonStyle, style]} onPress={handlePress}>
@@ -45,6 +51,23 @@ const defaultStyles = {
     position: "absolute" as const,
     top: 60,
     left: 20,
+    flexDirection: "row" as const,
+    alignItems: "center" as const,
+    paddingVertical: 12,
+    paddingHorizontal: 8,
+    zIndex: 1000,
+    backgroundColor: "rgba(255, 255, 255, 0.9)",
+    borderRadius: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  topRightButton: {
+    position: "absolute" as const,
+    top: 60,
+    right: 20,
     flexDirection: "row" as const,
     alignItems: "center" as const,
     paddingVertical: 12,

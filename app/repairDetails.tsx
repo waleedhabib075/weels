@@ -45,7 +45,11 @@ const RepairDetailsScreen = () => {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.header}>
-        <BackButton text="Back" />
+        <BackButton
+          text="Back"
+          position="top-right"
+          onPress={() => router.push("/repair")}
+        />
         <Text style={styles.title}>Repair & Maintenance</Text>
         <View style={styles.headerRight} />
       </View>

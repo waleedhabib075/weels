@@ -1,7 +1,6 @@
 import { useRouter } from "expo-router";
 import React from "react";
 import { Linking, Platform, StyleSheet, Text, View } from "react-native";
-import BackButton from "../components/BackButton";
 import CustomButton from "../components/custombutton";
 
 const theme = {
@@ -44,7 +43,6 @@ export default function HelpScreen() {
 
   return (
     <View style={styles.container}>
-      <BackButton text="Back" />
       <View style={styles.header}>
         <Text style={styles.pageTitle}>MY CARS</Text>
       </View>

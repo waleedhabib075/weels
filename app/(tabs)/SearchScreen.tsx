@@ -1,4 +1,5 @@
 import { useNavigation } from "@react-navigation/native";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { SafeAreaView, StyleSheet, View } from "react-native";
 import WebView from "react-native-webview";
@@ -7,11 +8,19 @@ import BackButton from "../components/BackButton";
 const SearchScreen = () => {
   const [nocache] = useState(Date.now());
   const navigation = useNavigation();
+  const router = useRouter();
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <BackButton text="Back" />
+        <BackButton
+          text="Back"
+          position="top-right"
+          onPress={() => {
+            console.log("SearchScreen: Navigating to carsearch");
+            router.replace("/carsearch");
+          }}
+        />
       </View>
       <View style={styles.webviewWrapper}>
         <WebView

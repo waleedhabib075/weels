@@ -466,6 +466,10 @@ export default function PaymentScreen() {
     return (
       <View style={styles.container}>
         <View style={styles.header}>
+          <BackButton
+            text="Back"
+            onPress={() => router.push("/(tabs)/subscriptionspage")}
+          />
           {/* <Text style={styles.pageTitle}>PAYMENT METHODS</Text> */}
         </View>
 
@@ -502,7 +506,14 @@ export default function PaymentScreen() {
   const renderCreditCardForm = () => {
     return (
       <View style={styles.formWrapper}>
-        <BackButton text="Back" position="top" />
+        <BackButton
+          text="Back"
+          position="top-right"
+          onPress={() => {
+            console.log("Credit Card: Going back to payment methods");
+            setCurrentScreen("methods");
+          }}
+        />
         {/* Back button */}
 
         <View style={styles.cardPreview}>
@@ -593,7 +604,14 @@ export default function PaymentScreen() {
     return (
       <View style={styles.formWrapper}>
         {/* Back button */}
-        <BackButton text="Back" position="top" />
+        <BackButton
+          text="Back"
+          position="top-right"
+          onPress={() => {
+            console.log("PayPal: Going back to payment methods");
+            setCurrentScreen("methods");
+          }}
+        />
 
         <View style={[styles.cardPreview, styles.paypalCard]}>
           <Text style={styles.paypalLogo}>PayPal</Text>
@@ -662,8 +680,15 @@ export default function PaymentScreen() {
   const renderStripeForm = () => {
     return (
       <View style={styles.formWrapper}>
+        <BackButton
+          text="Back"
+          position="top-right"
+          onPress={() => {
+            console.log("Stripe: Going back to payment methods");
+            setCurrentScreen("methods");
+          }}
+        />
         {/* Back button */}
-        <BackButton text="Back" position="top" />
 
         <View style={[styles.cardPreview, styles.stripeCard]}>
           <Text style={styles.stripeLogo}>Stripe</Text>
@@ -741,8 +766,15 @@ export default function PaymentScreen() {
   const renderBankTransferForm = () => {
     return (
       <View style={styles.formWrapper}>
+        <BackButton
+          text="Back"
+          position="top-right"
+          onPress={() => {
+            console.log("Bank Transfer: Going back to payment methods");
+            setCurrentScreen("methods");
+          }}
+        />
         {/* Back button */}
-        <BackButton text="Back" position="top" />
 
         <View style={styles.formContainer}>
           <Text style={styles.formLabel}>Name on Account</Text>

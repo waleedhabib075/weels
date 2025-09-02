@@ -1,8 +1,11 @@
+import { useRouter } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import BackButton from "./components/BackButton";
 import CustomBottomNavigation from "./components/customBottomNavigation";
 
 export default function RecommendedShops() {
+  const router = useRouter();
+
   const shops = [
     {
       name: "Speedy Auto Repair",
@@ -20,7 +23,7 @@ export default function RecommendedShops() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <BackButton text="Back" />
+      <BackButton text="Back" onPress={() => router.push("/(tabs)/repair")} />
       <Text style={styles.header}>Recommended Repair Shops</Text>
       <View style={styles.box}>
         {shops.map((shop, index) => (

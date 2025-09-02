@@ -231,6 +231,12 @@ export default function RootLayout() {
           <Stack.Screen name="carDetails" options={{ headerShown: false }} />
           <Stack.Screen name="forgotpass" options={{ headerShown: false }} />
           <Stack.Screen name="newCarDetails" options={{ headerShown: false }} />
+          <Stack.Screen name="carsearch" options={{ headerShown: false }} />
+          <Stack.Screen name="blogpage" options={{ headerShown: false }} />
+          <Stack.Screen name="subscriptions" options={{ headerShown: false }} />
+          <Stack.Screen name="repair" options={{ headerShown: false }} />
+          <Stack.Screen name="help" options={{ headerShown: false }} />
+          <Stack.Screen name="support" options={{ headerShown: false }} />
           <Stack.Screen
             name="accountTypeTest"
             options={{ headerShown: false }}

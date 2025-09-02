@@ -352,7 +352,11 @@ const SavedCarDetailsScreen = () => {
       />
       {/* Header */}
       <View style={styles.header}>
-        <BackButton text="Back" />
+        <BackButton
+          text="Back"
+          position="top-right"
+          onPress={() => router.push("/(tabs)/cars")}
+        />
         <Text style={styles.headerTitle}>CAR DETAILS</Text>
         <TouchableOpacity
           onPress={() => router.push("/addServices")}

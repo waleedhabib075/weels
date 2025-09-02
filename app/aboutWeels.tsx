@@ -1,12 +1,15 @@
+import { useRouter } from "expo-router";
 import React from "react";
 import { Image, SafeAreaView, StyleSheet, Text, View } from "react-native";
 import BackButton from "./components/BackButton";
 import CustomBottomNavigation from "./components/customBottomNavigation";
 
 export default function AboutWeels() {
+  const router = useRouter();
+
   return (
     <SafeAreaView style={styles.container}>
-      <BackButton text="Back" />
+      <BackButton text="Back" onPress={() => router.push("/(tabs)/home")} />
       <View style={styles.card}>
         <Text style={styles.heading}>About weels</Text>
         <View style={styles.imageContainer}>

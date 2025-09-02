@@ -108,7 +108,14 @@ const DealsScreen: React.FC = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.topContainer}>
-        <BackButton text="Back" />
+        <BackButton
+          text="Back"
+          position="top-right"
+          onPress={() => {
+            console.log("Deals: Navigating to carsearch");
+            router.replace("/carsearch");
+          }}
+        />
         <Text style={styles.headerText}>Hey John!</Text>
         <Ionicons name={"heart-outline"} size={20} />
       </View>

@@ -486,7 +486,14 @@ export default function Search() {
   return (
     <View style={styles.container}>
       {/* Back Button */}
-      <BackButton text="Back" />
+      <BackButton
+        text="Back"
+        position="top-right"
+        onPress={() => {
+          console.log("Search: Navigating to carsearch");
+          router.replace("/carsearch");
+        }}
+      />
 
       {navigationMode === "main" ? renderMainSearch() : renderNavigationFlow()}
       {renderSearchModal()}

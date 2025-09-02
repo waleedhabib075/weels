@@ -65,7 +65,10 @@ export default function EditProfileScreen() {
 
       {/* Header */}
       <View style={styles.header}>
-        <BackButton text="Back" />
+        <BackButton
+          text="Back"
+          onPress={() => router.push("/(tabs)/subscriptionspage")}
+        />
         <Text style={styles.headerTitle}>Account</Text>
         <TouchableOpacity style={styles.shareButton}>
           <Ionicons name="share-social-outline" size={24} />

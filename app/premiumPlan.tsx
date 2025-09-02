@@ -60,7 +60,11 @@ export default function SubscriptionPlanScreen() {
       <StatusBar barStyle="dark-content" />
 
       <View style={styles.header}>
-        <BackButton text="Back" />
+        <BackButton
+          text="Back"
+          position="top-right"
+          onPress={() => router.push("/contactInformation")}
+        />
 
         <TouchableOpacity style={styles.headerButton}>
           <Ionicons name="notifications-outline" size={24} color="black" />

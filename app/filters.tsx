@@ -481,7 +481,10 @@ export default function FiltersScreen() {
     <View style={styles.container}>
       <View style={styles.filterBackHeader}>
         <TouchableOpacity
-          onPress={() => setCurrentLevel("newSearchFilter")}
+          onPress={() => {
+            console.log("Filters: Navigating to search");
+            router.replace("/(tabs)/search");
+          }}
           style={styles.filterBackButton}
         >
           <Ionicons name="arrow-back" size={24} color="#2C4EEE" />
@@ -630,7 +633,10 @@ export default function FiltersScreen() {
     <View style={styles.container}>
       <View style={styles.filterBackHeader}>
         <TouchableOpacity
-          onPress={() => setCurrentLevel("savedSearchFilter")}
+          onPress={() => {
+            console.log("Filters: Navigating to search");
+            router.replace("/(tabs)/search");
+          }}
           style={styles.filterBackButton}
         >
           <Ionicons name="arrow-back" size={24} color="#2C4EEE" />
