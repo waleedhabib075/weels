@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import {
   Alert,
   SafeAreaView,
+  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -26,28 +27,28 @@ export default function SubscriptionsScreen() {
     {
       id: "search",
       title: "Car Search and Purchase",
-      price: "$20/month",
+      price: "$20 per month",
       description:
         "Access to search and purchase vehicles with detailed listings and price comparisons.",
     },
     {
       id: "sale",
       title: "Car Sale",
-      price: "$20/month",
+      price: "$20 per month",
       description:
         "Sell your car with premium listings and connect with potential buyers directly.",
     },
     {
       id: "repair",
       title: "Repair and Maintenance",
-      price: "$20/month",
+      price: "$20 per month",
       description:
         "Get access to trusted mechanics, maintenance schedules, and repair cost estimates.",
     },
     {
       id: "comprehensive",
       title: "Comprehensive",
-      price: "$40/month",
+      price: "$40 per month to receive all subscriptions",
       description:
         "All-in-one access to all features including search, sale, and repair services.",
       isPopular: true,
@@ -67,23 +68,26 @@ export default function SubscriptionsScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Header */}
       <View style={styles.header}>
-        <BackButton
-          text="Back"
-          position="top-right"
-          onPress={() => {
-            console.log("Subscriptions: Navigating to subscriptionspage");
-            router.replace("/(tabs)/subscriptionspage");
-          }}
-        />
-        <Text style={styles.headerTitle}>Choose Your Plan</Text>
-        <View style={styles.headerRight} />
+        <View style={styles.backButtonContainer}>
+          <BackButton
+            text="Back"
+            position="top"
+            onPress={() => {
+              router.replace("/(tabs)/subscriptionspage");
+            }}
+          />
+        </View>
+        <Text style={styles.pageTitle}>SUBSCRIPTIONS</Text>
       </View>
 
-      <View style={styles.scrollContent}>
-        <Text style={styles.subtitle}>
-          Select the plan that's right for you
-        </Text>
+      {/* Content */}
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+      >
+        <Text style={styles.title}>Select the Plan that's Right for You</Text>
 
         {subscriptionPlans.map((plan) => (
           <SubscriptionCard
@@ -98,31 +102,26 @@ export default function SubscriptionsScreen() {
           />
         ))}
 
-        <View style={styles.infoBox}>
-          <Ionicons
-            name="information-circle"
-            size={20}
-            color={theme.colors.primary}
-            style={styles.infoIcon}
-          />
-          <Text style={styles.infoText}>
-            You can cancel your subscription anytime. All plans include a 14-day
-            free trial.
-          </Text>
-        </View>
-      </View>
+        {/* Additional Information */}
+        <Text style={styles.additionalInfoTitle}>Additional Information</Text>
+        <Text style={styles.additionalInfo}>
+          This will require a month-to-month subscription and payment that can
+          be cancelled at any time. If cancelled, this will take effect at the
+          end of the current month. The month will be specific to each user and
+          start at the time of the initial subscription.
+        </Text>
 
-      <View style={styles.footer}>
+        {/* Continue Button */}
         <TouchableOpacity
           style={[
-            styles.subscribeButton,
+            styles.continueButton,
             !selectedPlan && styles.disabledButton,
           ]}
           disabled={!selectedPlan}
           onPress={handleSubscribe}
         >
-          <Text style={styles.subscribeButtonText}>
-            {selectedPlan ? "Continue with Selected Plan" : "Select a Plan"}
+          <Text style={styles.continueButtonText}>
+            {selectedPlan ? "Continue" : "Select a Plan"}
           </Text>
           {selectedPlan && (
             <Ionicons
@@ -133,7 +132,7 @@ export default function SubscriptionsScreen() {
             />
           )}
         </TouchableOpacity>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -142,82 +141,75 @@ const useStyles = createThemedStyles((theme) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: theme.colors.background,
-      paddingTop: 10,
+      backgroundColor: "#f8f9fa",
+      justifyContent: "flex-start",
     },
     header: {
-      flexDirection: "row",
-      justifyContent: "space-between",
+      paddingTop: 100,
+      paddingBottom: 20,
       alignItems: "center",
-      padding: 16,
-      borderBottomWidth: 1,
-      borderBottomColor: theme.colors.border,
+      position: "relative",
     },
-    headerTitle: {
-      fontSize: 18,
+    additionalInfoTitle: {
+      fontSize: 22,
       fontWeight: "600",
-      color: theme.colors.text.primary,
-    },
-    headerRight: {
-      width: 24, // Same as back button for balance
-    },
-    backButton: {
-      padding: 4,
-    },
-    scrollContent: {
-      padding: 10,
-      paddingTop: 0,
-      paddingBottom: 100, // Extra space for the fixed button
-    },
-    subtitle: {
-      fontSize: 16,
-      color: theme.colors.text.secondary,
-      marginBottom: 24,
-      textAlign: "center",
-    },
-    subscriptionCard: {
+      color: "#1a1a1a",
+      textAlign: "left",
       marginBottom: 10,
     },
-    infoBox: {
-      flexDirection: "row",
-      backgroundColor: theme.colors.card,
-      borderRadius: 8,
-      padding: 12,
-      marginTop: 8,
-      alignItems: "flex-start",
+    pageTitle: {
+      fontSize: 28,
+      fontWeight: "bold",
+      color: "#2C4EEE",
+      textAlign: "center",
+      marginBottom: 10,
     },
-    infoIcon: {
-      marginRight: 8,
-      marginTop: 2,
-    },
-    infoText: {
-      flex: 1,
-      fontSize: 14,
-      color: theme.colors.text.secondary,
-      lineHeight: 20,
-    },
-    footer: {
+    backButtonContainer: {
       position: "absolute",
-      bottom: 0,
-      left: 0,
-      right: 0,
-      padding: 16,
-      backgroundColor: theme.colors.background,
-      borderTopWidth: 1,
-      borderTopColor: theme.colors.border,
+      left: 20,
+      top: 50,
+      zIndex: 1,
     },
-    subscribeButton: {
-      backgroundColor: theme.colors.primary,
+    scrollView: {
+      flex: 1,
+    },
+    scrollContent: {
+      paddingHorizontal: 20,
+      paddingBottom: 20,
+    },
+    title: {
+      fontSize: 22,
+      fontWeight: "600",
+      color: "#1a1a1a",
+      textAlign: "center",
+      lineHeight: 28,
+      marginBottom: 24,
+    },
+    subscriptionCard: {
+      marginBottom: 12,
+    },
+    additionalInfo: {
+      fontSize: 14,
+      color: "#4a4a4a",
+      lineHeight: 20,
+      textAlign: "left",
+      marginTop: 20,
+      marginBottom: 20,
+      paddingHorizontal: 10,
+    },
+    continueButton: {
+      backgroundColor: "#2C4EEE",
       borderRadius: 8,
       padding: 16,
       flexDirection: "row",
       justifyContent: "center",
       alignItems: "center",
+      marginBottom: 20,
     },
     disabledButton: {
-      backgroundColor: theme.colors.disabled,
+      backgroundColor: "#ccc",
     },
-    subscribeButtonText: {
+    continueButtonText: {
       color: "white",
       fontSize: 16,
       fontWeight: "600",
@@ -225,6 +217,28 @@ const useStyles = createThemedStyles((theme) =>
     },
     arrowIcon: {
       marginLeft: 8,
+    },
+    popularBadge: {
+      position: "absolute",
+      top: -10,
+      left: -10,
+      backgroundColor: "#2C4EEE", // bright blue to match theme
+      paddingHorizontal: 10,
+      paddingVertical: 4,
+      borderTopLeftRadius: 8,
+      borderBottomRightRadius: 8,
+      zIndex: 1,
+      elevation: 3, // for Android shadow
+      shadowColor: "#000", // iOS shadow
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.2,
+      shadowRadius: 3,
+    },
+    popularText: {
+      color: "white",
+      fontSize: 12,
+      fontWeight: "700",
+      letterSpacing: 1,
     },
   })
 );

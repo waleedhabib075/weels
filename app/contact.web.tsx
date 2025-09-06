@@ -14,8 +14,7 @@ import {
 } from "react-native";
 import Footer from "../components/footer";
 
-// Import the MicrosoftChatbot component for web
-import WebChatWidget from "@/components/web/MicrosoftChatbot";
+// Removed WebChatWidget import since we're opening chat directly
 
 export const options = {
   headerShown: false,
@@ -35,7 +34,6 @@ const scalePadding = (size: number) => {
 };
 
 export default function contact() {
-  const [isChatVisible, setIsChatVisible] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -65,6 +63,33 @@ export default function contact() {
       // For React Native
       Linking.openURL(mailtoUrl);
     }
+  };
+
+  const handleChatPress = () => {
+    // Open chat directly without showing the widget
+    const baseUrl =
+      "https://customerconnect.teams.usercontent.microsoft/customer-service-chatbot";
+    const userId = `weels-${Date.now()}`;
+    const displayName = "Customer Web User";
+
+    const params = new URLSearchParams({
+      environmentId: "b91c786b-4896-eb96-9d67-d2725892a91b",
+      displayName,
+      userId,
+      conversationTitle: displayName,
+      context: JSON.stringify({
+        source: "weels-web",
+        platform: "web",
+        timestamp: new Date().toISOString(),
+      }),
+    });
+
+    const chatUrl = `${baseUrl}?${params.toString()}`;
+
+    // Open chat in popup window
+    const features =
+      "width=500,height=700,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no";
+    window.open(chatUrl, "_blank", features);
   };
 
   const handleContactSubmit = () => {
@@ -135,7 +160,7 @@ ${formData.name}
               <View style={styles.buttonContainer}>
                 <TouchableOpacity
                   style={styles.supportButton}
-                  onPress={() => setIsChatVisible(true)}
+                  onPress={handleChatPress}
                 >
                   <Text style={styles.buttonText}>Chat</Text>
                 </TouchableOpacity>
@@ -150,12 +175,7 @@ ${formData.name}
           </View>
         </Layout>
 
-        {/* Microsoft Chat Widget - Fixed in right bottom corner */}
-        {isChatVisible && (
-          <div style={styles.chatWidgetContainer}>
-            <WebChatWidget />
-          </div>
-        )}
+        {/* Chat opens directly in popup window */}
       </View>
     );
   }
@@ -179,7 +199,7 @@ ${formData.name}
             <View style={styles.buttonContainer}>
               <TouchableOpacity
                 style={styles.supportButton}
-                onPress={() => setIsChatVisible(true)}
+                onPress={handleChatPress}
               >
                 <Text style={styles.buttonText}>Chat</Text>
               </TouchableOpacity>
@@ -273,11 +293,5 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: 16,
     paddingTop: 20,
-  },
-  chatWidgetContainer: {
-    position: "fixed",
-    bottom: 20,
-    right: 20,
-    zIndex: 1000,
   },
 });

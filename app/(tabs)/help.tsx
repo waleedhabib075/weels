@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import React from "react";
 import { Linking, Platform, StyleSheet, Text, View } from "react-native";
 import BackButton from "../components/BackButton";
@@ -22,6 +23,29 @@ const theme = {
 };
 
 export default function HelpScreen() {
+  const router = useRouter();
+
+  const handleChatPress = () => {
+    if (typeof window !== "undefined" && Platform.OS === "web") {
+      const baseUrl =
+        "https://customerconnect.teams.usercontent.microsoft/customer-service-chatbot";
+      const userId = `weels-${Date.now()}`;
+      const displayName = "Customer Web User";
+      const params = new URLSearchParams({
+        environmentId: "b91c786b-4896-eb96-9d67-d2725892a91b",
+        displayName,
+        userId,
+        conversationTitle: displayName,
+        context: JSON.stringify({ source: "weels-web" }),
+      });
+      const chatUrl = `${baseUrl}?${params.toString()}`;
+      window.open(chatUrl, "_blank");
+    } else {
+      // Navigate to mschat screen on mobile
+      router.push("/mschat");
+    }
+  };
+
   const handleEmailPress = () => {
     // Open default email client
     const email = "support@weels.ai";
@@ -56,7 +80,7 @@ export default function HelpScreen() {
         <View style={styles.buttonContainer}>
           <CustomButton
             title="Chat"
-            onPress={() => {}}
+            onPress={handleChatPress}
             icon="chatbubble-ellipses"
             style={{ flex: 1 }}
           />
