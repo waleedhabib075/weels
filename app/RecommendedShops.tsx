@@ -23,7 +23,11 @@ export default function RecommendedShops() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <BackButton text="Back" onPress={() => router.push("/(tabs)/repair")} />
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/(tabs)/repair")}
+      />
       <Text style={styles.header}>Recommended Repair Shops</Text>
       <View style={styles.box}>
         {shops.map((shop, index) => (

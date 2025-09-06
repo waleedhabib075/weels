@@ -324,7 +324,7 @@ export default function QuestionnaireScreen() {
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.container}>
           <View style={styles.topBar}>
-            <BackButton text="Back" />
+            <BackButton text="Back" position="bottom-left" />
             <Text>Questionaire</Text>
             <Image
               source={require("../assets/images/exit.png")}

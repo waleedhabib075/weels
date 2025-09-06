@@ -1,4 +1,3 @@
-import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -7,12 +6,12 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { SubscriptionCard } from "../components/SubscriptionCard";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
 import BackButton from "./components/BackButton";
+import CustomButton from "./components/custombutton";
 
 export default function SubscriptionsScreen() {
   const router = useRouter();
@@ -22,6 +21,14 @@ export default function SubscriptionsScreen() {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(
     "comprehensive"
   );
+  const [showBackButton, setShowBackButton] = useState(false);
+
+  const handleScroll = (event: any) => {
+    const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+    const isAtBottom =
+      contentOffset.y + layoutMeasurement.height >= contentSize.height - 50;
+    setShowBackButton(isAtBottom);
+  };
 
   const subscriptionPlans = [
     {
@@ -70,25 +77,18 @@ export default function SubscriptionsScreen() {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <View style={styles.backButtonContainer}>
-          <BackButton
-            text="Back"
-            position="top"
-            onPress={() => {
-              router.replace("/(tabs)/subscriptionspage");
-            }}
-          />
-        </View>
         <Text style={styles.pageTitle}>SUBSCRIPTIONS</Text>
+        <Text style={styles.title}>Select the Plan that's Right for You</Text>
       </View>
 
       {/* Content */}
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
       >
-        <Text style={styles.title}>Select the Plan that's Right for You</Text>
-
         {subscriptionPlans.map((plan) => (
           <SubscriptionCard
             key={plan.id}
@@ -111,28 +111,30 @@ export default function SubscriptionsScreen() {
           start at the time of the initial subscription.
         </Text>
 
-        {/* Continue Button */}
-        <TouchableOpacity
-          style={[
-            styles.continueButton,
-            !selectedPlan && styles.disabledButton,
-          ]}
-          disabled={!selectedPlan}
-          onPress={handleSubscribe}
-        >
-          <Text style={styles.continueButtonText}>
-            {selectedPlan ? "Continue" : "Select a Plan"}
-          </Text>
-          {selectedPlan && (
-            <Ionicons
-              name="arrow-forward"
-              size={20}
-              color="white"
-              style={styles.arrowIcon}
-            />
-          )}
-        </TouchableOpacity>
+        {/* Continue Button - centered like profile.tsx */}
+        <View style={styles.buttonContainer}>
+          <CustomButton
+            title={selectedPlan ? "Continue" : "Select a Plan"}
+            icon={selectedPlan ? "arrow-forward" : undefined}
+            onPress={selectedPlan ? handleSubscribe : () => {}}
+            style={{
+              ...styles.continueButton,
+              ...(!selectedPlan && styles.disabledButton),
+            }}
+          />
+        </View>
       </ScrollView>
+
+      {/* Back Button - conditional like profile.tsx */}
+      {showBackButton && (
+        <BackButton
+          text="Back"
+          position="bottom-left"
+          onPress={() => {
+            router.replace("/(tabs)/subscriptionspage");
+          }}
+        />
+      )}
     </SafeAreaView>
   );
 }
@@ -164,12 +166,6 @@ const useStyles = createThemedStyles((theme) =>
       textAlign: "center",
       marginBottom: 10,
     },
-    backButtonContainer: {
-      position: "absolute",
-      left: 20,
-      top: 50,
-      zIndex: 1,
-    },
     scrollView: {
       flex: 1,
     },
@@ -181,7 +177,7 @@ const useStyles = createThemedStyles((theme) =>
       fontSize: 22,
       fontWeight: "600",
       color: "#1a1a1a",
-      textAlign: "center",
+      textAlign: "left",
       lineHeight: 28,
       marginBottom: 24,
     },
@@ -197,23 +193,19 @@ const useStyles = createThemedStyles((theme) =>
       marginBottom: 20,
       paddingHorizontal: 10,
     },
-    continueButton: {
-      backgroundColor: "#2C4EEE",
-      borderRadius: 8,
-      padding: 16,
-      flexDirection: "row",
-      justifyContent: "center",
+    buttonContainer: {
+      width: "100%",
+      maxWidth: 200,
+      marginTop: 20,
+      alignSelf: "center",
       alignItems: "center",
-      marginBottom: 20,
+      justifyContent: "center",
+    },
+    continueButton: {
+      width: "60%",
     },
     disabledButton: {
       backgroundColor: "#ccc",
-    },
-    continueButtonText: {
-      color: "white",
-      fontSize: 16,
-      fontWeight: "600",
-      textAlign: "center",
     },
     arrowIcon: {
       marginLeft: 8,

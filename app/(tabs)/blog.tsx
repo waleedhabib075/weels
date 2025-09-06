@@ -28,7 +28,11 @@ const BlogScreen: React.FC = () => {
   return (
     <View style={styles.container}>
       {/* Back Button */}
-      <BackButton text="Back" onPress={() => router.push("/(tabs)/blogpage")} />
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/(tabs)/blogpage")}
+      />
 
       {/* Header */}
       {/* <View style={styles.header}>

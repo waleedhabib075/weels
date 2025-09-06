@@ -12,16 +12,6 @@ const SearchScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <BackButton
-          text="Back"
-          position="top-right"
-          onPress={() => {
-            console.log("SearchScreen: Navigating to carsearch");
-            router.replace("/carsearch");
-          }}
-        />
-      </View>
       <View style={styles.webviewWrapper}>
         <WebView
           source={{ uri: `https://micarbuddy.com/search/?nocache=${nocache}` }}
@@ -32,6 +22,15 @@ const SearchScreen = () => {
           alignItems="center"
         />
       </View>
+
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => {
+          console.log("SearchScreen: Navigating to carsearch");
+          router.replace("/blogpage");
+        }}
+      />
     </SafeAreaView>
   );
 };

@@ -47,7 +47,7 @@ const RepairDetailsScreen = () => {
       <View style={styles.header}>
         <BackButton
           text="Back"
-          position="top-right"
+          position="bottom-left"
           onPress={() => router.push("/repair")}
         />
         <Text style={styles.title}>Repair & Maintenance</Text>

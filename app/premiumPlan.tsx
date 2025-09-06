@@ -62,7 +62,7 @@ export default function SubscriptionPlanScreen() {
       <View style={styles.header}>
         <BackButton
           text="Back"
-          position="top-right"
+          position="bottom-left"
           onPress={() => router.push("/contactInformation")}
         />
 

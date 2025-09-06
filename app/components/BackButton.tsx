@@ -8,7 +8,7 @@ interface BackButtonProps {
   text?: string;
   style?: any;
   textStyle?: any;
-  position?: "top" | "corner" | "top-right";
+  position?: "top" | "corner" | "top-right" | "bottom-left";
 }
 
 export default function BackButton({
@@ -36,6 +36,8 @@ export default function BackButton({
       ? defaultStyles.topButton
       : position === "top-right"
       ? defaultStyles.topRightButton
+      : position === "bottom-left"
+      ? defaultStyles.bottomLeftButton
       : defaultStyles.cornerButton;
 
   return (
@@ -87,6 +89,23 @@ const defaultStyles = {
     paddingVertical: 15,
     paddingHorizontal: 0,
     marginBottom: 20,
+  },
+  bottomLeftButton: {
+    position: "absolute" as const,
+    bottom: 80,
+    left: 20,
+    flexDirection: "row" as const,
+    alignItems: "center" as const,
+    paddingVertical: 12,
+    paddingHorizontal: 8,
+    zIndex: 9999,
+    backgroundColor: "rgba(255, 255, 255, 0.95)",
+    borderRadius: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    elevation: 8,
   },
   backButtonText: {
     marginLeft: 8,

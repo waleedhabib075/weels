@@ -25,6 +25,7 @@ export default function EditProfileScreen() {
   const [country, setCountry] = useState("");
   const [zipCode, setZipCode] = useState("");
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
+  const [showBackButton, setShowBackButton] = useState(false);
 
   const router = useRouter();
 
@@ -118,10 +119,16 @@ export default function EditProfileScreen() {
     }
   };
 
+  const handleScroll = (event: any) => {
+    const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+    const isAtBottom =
+      contentOffset.y + layoutMeasurement.height >= contentSize.height - 50;
+    setShowBackButton(isAtBottom);
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.stickyHeader}>
-        <BackButton text="Back" />
         <View style={styles.header}>
           <Text style={styles.pageTitle}>ACCOUNT</Text>
         </View>
@@ -137,6 +144,8 @@ export default function EditProfileScreen() {
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
       >
         <View style={styles.content}>
           <View style={styles.formContainer}>
@@ -282,6 +291,16 @@ export default function EditProfileScreen() {
           </View>
         </View>
       </ScrollView>
+
+      {showBackButton && (
+        <BackButton
+          text="Back"
+          position="bottom-left"
+          onPress={() => {
+            router.replace("/(tabs)/subscriptionspage");
+          }}
+        />
+      )}
     </View>
   );
 }
@@ -300,12 +319,12 @@ const styles = StyleSheet.create({
     right: 0,
     zIndex: 1000,
     backgroundColor: "#f8f9fa",
-    paddingTop: Platform.OS === "ios" ? 70 : 60,
-    paddingBottom: 20,
+    paddingTop: Platform.OS === "ios" ? 40 : 30,
+    paddingBottom: 0,
   },
 
   header: {
-    paddingTop: Platform.OS === "ios" ? 20 : 10,
+    paddingTop: Platform.OS === "ios" ? 0 : 0,
     paddingBottom: 0,
     alignItems: "center",
   },
@@ -321,13 +340,13 @@ const styles = StyleSheet.create({
   stickyContent: {
     paddingHorizontal: 32,
     paddingTop: 5,
-    paddingVertical: 5,
+    // paddingVertical: 5,
     alignItems: "center",
   },
 
   scrollView: {
     flex: 1,
-    marginTop: Platform.OS === "ios" ? 240 : 220,
+    marginTop: Platform.OS === "ios" ? 160 : 140,
   },
   scrollContent: {
     paddingTop: 20,
@@ -338,7 +357,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 32,
     paddingVertical: 5,
-    marginTop: 0,
+    marginTop: 34,
   },
 
   title: {

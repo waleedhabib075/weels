@@ -65,7 +65,7 @@ export default function ForgotPasswordScreen() {
 
       <BackButton
         text="Back"
-        position="top-right"
+        position="bottom-left"
         onPress={() => {
           console.log("ForgotPass: Navigating to login");
           router.replace("/");

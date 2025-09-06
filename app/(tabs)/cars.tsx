@@ -142,7 +142,6 @@ export default function MyCars() {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <BackButton text="Back" onPress={() => router.push("/(tabs)/mycar")} />
         <Text style={styles.pageTitle}>MY CARS</Text>
       </View>
 
@@ -210,6 +209,12 @@ export default function MyCars() {
 
       {/* Bottom Navigation */}
       <CustomBottomNavigation />
+
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/(tabs)/mycar")}
+      />
     </SafeAreaView>
   );
 }

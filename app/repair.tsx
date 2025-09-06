@@ -45,7 +45,7 @@ export default function RepairScreen() {
       <View style={styles.header}>
         <BackButton
           text="Back"
-          position="top-right"
+          position="bottom-left"
           onPress={() => router.push("/(tabs)/cars")}
         />
         <Text style={styles.headerTitle}>Repair & Services</Text>

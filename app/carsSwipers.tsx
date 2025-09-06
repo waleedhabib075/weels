@@ -44,7 +44,11 @@ export default function CardStackSwiper() {
     return (
       <View style={styles.container}>
         <View style={styles.topBar}>
-          <BackButton text="Back" onPress={() => router.push("/filters")} />
+          <BackButton
+            text="Back"
+            position="bottom-left"
+            onPress={() => router.push("/filters")}
+          />
           <Text style={styles.headerText}>Cars</Text>
           <View style={{ width: 24 }} />
         </View>
@@ -66,7 +70,11 @@ export default function CardStackSwiper() {
   return (
     <View style={styles.container}>
       <View style={styles.topBar}>
-        <BackButton text="Back" onPress={() => router.push("/filters")} />
+        <BackButton
+          text="Back"
+          position="bottom-left"
+          onPress={() => router.push("/filters")}
+        />
         <Text style={styles.headerText}>Cars</Text>
         <View style={{ width: 24 }} />
       </View>

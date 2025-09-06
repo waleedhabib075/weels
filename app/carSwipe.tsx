@@ -236,7 +236,11 @@ export default function CarSwipeScreen() {
       <GestureHandlerRootView style={{ flex: 1 }}>
         <SafeAreaView style={styles.container}>
           <View style={styles.header}>
-            <BackButton text="Back" onPress={() => router.back()} />
+            <BackButton
+              text="Back"
+              position="bottom-left"
+              onPress={() => router.back()}
+            />
             <Text style={styles.pageTitle}>CAR SWIPE</Text>
           </View>
           <View style={styles.completedContainer}>
@@ -267,7 +271,11 @@ export default function CarSwipeScreen() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaView style={styles.container}>
         <View style={styles.header}>
-          <BackButton text="Back" onPress={() => router.back()} />
+          <BackButton
+            text="Back"
+            position="bottom-left"
+            onPress={() => router.back()}
+          />
           <Text style={styles.pageTitle}>CAR SWIPE</Text>
         </View>
 

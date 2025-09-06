@@ -408,7 +408,7 @@ export default function QuestionnaireScreen() {
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.container}>
           <View style={styles.topBar}>
-            <BackButton text="Back" />
+            <BackButton text="Back" position="bottom-left" />
             <Text style={styles.headerText}>Questionnaire</Text>
             <TouchableOpacity onPress={resetFilters}>
               <Text style={styles.skipText}>Reset</Text>

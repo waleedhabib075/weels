@@ -86,7 +86,7 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
     <SafeAreaView style={styles.container}>
       <BackButton
         text="Back"
-        position="top-right"
+        position="bottom-left"
         onPress={() => router.push("/(tabs)/mycar")}
       />
       <ScrollView contentContainerStyle={styles.scrollContainer}>

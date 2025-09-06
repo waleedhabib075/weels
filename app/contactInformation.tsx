@@ -82,7 +82,7 @@ export default function ContactInfoScreen() {
         <View style={styles.header}>
           <BackButton
             text="Back"
-            position="top-right"
+            position="bottom-left"
             onPress={() => router.push("/")}
           />
 

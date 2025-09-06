@@ -468,6 +468,7 @@ export default function PaymentScreen() {
         <View style={styles.header}>
           <BackButton
             text="Back"
+            position="bottom-left"
             onPress={() => router.push("/(tabs)/subscriptionspage")}
           />
           {/* <Text style={styles.pageTitle}>PAYMENT METHODS</Text> */}
@@ -508,7 +509,7 @@ export default function PaymentScreen() {
       <View style={styles.formWrapper}>
         <BackButton
           text="Back"
-          position="top-right"
+          position="bottom-left"
           onPress={() => {
             console.log("Credit Card: Going back to payment methods");
             setCurrentScreen("methods");
@@ -606,7 +607,7 @@ export default function PaymentScreen() {
         {/* Back button */}
         <BackButton
           text="Back"
-          position="top-right"
+          position="bottom-left"
           onPress={() => {
             console.log("PayPal: Going back to payment methods");
             setCurrentScreen("methods");
@@ -682,7 +683,7 @@ export default function PaymentScreen() {
       <View style={styles.formWrapper}>
         <BackButton
           text="Back"
-          position="top-right"
+          position="bottom-left"
           onPress={() => {
             console.log("Stripe: Going back to payment methods");
             setCurrentScreen("methods");
@@ -768,7 +769,7 @@ export default function PaymentScreen() {
       <View style={styles.formWrapper}>
         <BackButton
           text="Back"
-          position="top-right"
+          position="bottom-left"
           onPress={() => {
             console.log("Bank Transfer: Going back to payment methods");
             setCurrentScreen("methods");

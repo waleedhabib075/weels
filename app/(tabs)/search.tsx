@@ -488,7 +488,7 @@ export default function Search() {
       {/* Back Button */}
       <BackButton
         text="Back"
-        position="top-right"
+        position="bottom-left"
         onPress={() => {
           console.log("Search: Navigating to carsearch");
           router.replace("/carsearch");

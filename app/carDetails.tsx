@@ -42,7 +42,7 @@ const CarDetailsScreen = () => {
 
       <View style={styles.container}>
         <View style={styles.topCont}>
-          <BackButton text="Back" />
+          <BackButton text="Back" position="bottom-left" />
           <Ionicons
             name="heart-outline"
             size={22}

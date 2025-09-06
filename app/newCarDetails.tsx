@@ -49,7 +49,7 @@ const NewCarDetailsScreen = () => {
       <View style={styles.header}>
         <BackButton
           text="Back"
-          position="top-right"
+          position="bottom-left"
           onPress={() => router.push("/newcars")}
         />
         <Text style={styles.headerTitle}>Vehicle Details</Text>

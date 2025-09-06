@@ -354,7 +354,7 @@ const SavedCarDetailsScreen = () => {
       <View style={styles.header}>
         <BackButton
           text="Back"
-          position="top-right"
+          position="bottom-left"
           onPress={() => router.push("/(tabs)/cars")}
         />
         <Text style={styles.headerTitle}>CAR DETAILS</Text>

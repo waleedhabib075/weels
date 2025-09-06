@@ -91,7 +91,7 @@ const AddServicesScreen = () => {
       <View style={[styles.header, { backgroundColor: theme.colors.primary }]}>
         <BackButton
           text="Back"
-          position="top-right"
+          position="bottom-left"
           onPress={() => router.push("/savedCarDetails")}
         />
         <Text

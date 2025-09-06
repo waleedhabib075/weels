@@ -9,7 +9,11 @@ export default function AboutWeels() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <BackButton text="Back" onPress={() => router.push("/(tabs)/home")} />
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/(tabs)/home")}
+      />
       <View style={styles.card}>
         <Text style={styles.heading}>About weels</Text>
         <View style={styles.imageContainer}>
