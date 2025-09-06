@@ -1,21 +1,15 @@
-import { Ionicons } from "@expo/vector-icons";
-import { useNavigation } from "@react-navigation/native";
+import * as Location from "expo-location";
 import { useRouter } from "expo-router";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
-  Animated,
+  Alert,
   Platform,
-  SafeAreaView,
-  StatusBar,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
-
-import { getFontStyle } from "@/utils/fontHelper";
-import { createThemedStyles, useTheme } from "../../hooks/useTheme";
 import BackButton from "../components/BackButton";
 import CustomButton from "../components/custombutton";
 
@@ -30,352 +24,386 @@ export default function EditProfileScreen() {
   const [state, setState] = useState("");
   const [country, setCountry] = useState("");
   const [zipCode, setZipCode] = useState("");
-  const [carCount, setCarCount] = useState(0);
+  const [isLoadingLocation, setIsLoadingLocation] = useState(false);
 
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-  const { theme } = useTheme();
-  const styles = useStyles();
   const router = useRouter();
-  const navigation = useNavigation();
 
-  useEffect(() => {
-    Animated.timing(fadeAnim, {
-      toValue: 1,
-      duration: theme.animation.normal,
-      useNativeDriver: true,
-    }).start();
-  }, []);
-
-  const handleAddCar = () => {
-    const nextCarNumber = carCount + 1;
-    setCarCount(nextCarNumber);
-    router.push({
-      pathname: "/newcars",
-      params: { carNumber: nextCarNumber },
-    });
+  const handleUpdateProfile = () => {
+    // Handle profile update logic here
+    console.log("Updating profile...");
   };
 
-  const navigateToSubscriptions = () => {
-    router.push("/subscriptions");
+  // Auto-detect location on component mount
+  useEffect(() => {
+    detectCurrentLocation();
+  }, []);
+
+  const detectCurrentLocation = async () => {
+    try {
+      // Request location permissions
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") {
+        Alert.alert(
+          "Permission denied",
+          "Location permission is required to auto-fill your address."
+        );
+        return;
+      }
+
+      // Get current position
+      const location = await Location.getCurrentPositionAsync({});
+      const { latitude, longitude } = location.coords;
+
+      // Reverse geocoding to get address details
+      const reverseGeocode = await Location.reverseGeocodeAsync({
+        latitude,
+        longitude,
+      });
+
+      if (reverseGeocode.length > 0) {
+        const address = reverseGeocode[0];
+        setCity(address.city || "");
+        setState(address.region || "");
+        setCountry(address.country || "US");
+        setZipCode(address.postalCode || "");
+
+        // If zip code is still empty, try to get it from the formatted address
+        if (!address.postalCode && address.formattedAddress) {
+          const zipMatch = address.formattedAddress.match(/\b\d{5}(-\d{4})?\b/);
+          if (zipMatch) {
+            setZipCode(zipMatch[0]);
+          }
+        }
+      }
+    } catch (error) {
+      console.error("Error detecting location:", error);
+      Alert.alert(
+        "Location Error",
+        "Unable to detect your current location. Please enter your address manually."
+      );
+    }
+  };
+
+  const fetchLocationFromZip = async (zipCode: string) => {
+    if (zipCode.length < 5) return;
+
+    setIsLoadingLocation(true);
+    try {
+      const response = await fetch(
+        `https://api.zipcodestack.com/v1/lookup?codes=${zipCode}&country=us`
+      );
+      const data = await response.json();
+
+      if (
+        data.results &&
+        data.results[zipCode] &&
+        data.results[zipCode].length > 0
+      ) {
+        const location = data.results[zipCode][0];
+        setCity(location.city || "");
+        setState(location.state || "");
+        setCountry(location.country_code || "US");
+      }
+    } catch (error) {
+      console.error("Error fetching location:", error);
+    } finally {
+      setIsLoadingLocation(false);
+    }
+  };
+
+  const handleZipCodeChange = (text: string) => {
+    setZipCode(text);
+    if (text.length === 5) {
+      fetchLocationFromZip(text);
+    }
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" />
-
-      {/* Header */}
-      <View style={styles.header}>
-        <BackButton
-          text="Back"
-          onPress={() => router.push("/(tabs)/subscriptionspage")}
-        />
-        <Text style={styles.headerTitle}>Account</Text>
-        <TouchableOpacity style={styles.shareButton}>
-          <Ionicons name="share-social-outline" size={24} />
-        </TouchableOpacity>
+    <View style={styles.container}>
+      <View style={styles.stickyHeader}>
+        <BackButton text="Back" />
+        <View style={styles.header}>
+          <Text style={styles.pageTitle}>ACCOUNT</Text>
+        </View>
+        <View style={styles.stickyContent}>
+          <Text style={styles.title}>Provide your Details</Text>
+          <Text style={styles.description}>
+            Keep your information up to date for the best experience.
+          </Text>
+        </View>
       </View>
 
-      {/* Profile Picture */}
-      {/* <View style={styles.editProfileImageSection}>
-        <View style={styles.profileImageContainer}> */}
-      {/* You can uncomment this and add your placeholder image */}
-      {/* <Image 
-            source={require('../assets/images/profile-placeholder.jpg')} 
-            style={styles.profileImage}
-          /> */}
-      {/* </View>
-        <TouchableOpacity>
-          <Text style={styles.changePictureText}>Change Picture</Text>
-        </TouchableOpacity>
-      </View> */}
-
-      {/* Form Fields */}
-      <Animated.ScrollView
-        style={[styles.formContainer, { opacity: fadeAnim }]}
-        contentContainerStyle={styles.formContentContainer}
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
       >
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Username</Text>
-          <TextInput
-            style={styles.input}
-            value={username}
-            onChangeText={setUsername}
-            placeholder="Username"
-            placeholderTextColor={theme.colors.text.light}
-          />
-        </View>
+        <View style={styles.content}>
+          <View style={styles.formContainer}>
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Username</Text>
+              <TextInput
+                style={styles.input}
+                value={username}
+                onChangeText={setUsername}
+                placeholder="Username"
+                placeholderTextColor="#999"
+              />
+            </View>
 
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Email Id</Text>
-          <TextInput
-            style={styles.input}
-            value={email}
-            onChangeText={setEmail}
-            placeholder="Email"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            placeholderTextColor={theme.colors.text.light}
-          />
-        </View>
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Email Id</Text>
+              <TextInput
+                style={styles.input}
+                value={email}
+                onChangeText={setEmail}
+                placeholder="Email"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                placeholderTextColor="#999"
+              />
+            </View>
 
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Phone Number</Text>
-          <TextInput
-            style={styles.input}
-            value={phone}
-            onChangeText={setPhone}
-            placeholder="Phone Number"
-            keyboardType="phone-pad"
-            placeholderTextColor={theme.colors.text.light}
-          />
-        </View>
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Phone Number</Text>
+              <TextInput
+                style={styles.input}
+                value={phone}
+                onChangeText={setPhone}
+                placeholder="Phone Number"
+                keyboardType="phone-pad"
+                placeholderTextColor="#999"
+              />
+            </View>
 
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Password</Text>
-          <TextInput
-            style={styles.input}
-            value={password}
-            onChangeText={setPassword}
-            placeholder="Password"
-            secureTextEntry
-            placeholderTextColor={theme.colors.text.light}
-          />
-        </View>
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Address line 1 </Text>
-          <TextInput
-            style={styles.input}
-            value={addressLine1}
-            onChangeText={setAddressLine1}
-            placeholder="Address line 1"
-            keyboardType="default"
-            autoCapitalize="none"
-            placeholderTextColor={theme.colors.text.light}
-          />
-        </View>
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Address line 2 </Text>
-          <TextInput
-            style={styles.input}
-            value={addressLine2}
-            onChangeText={setAddressLine2}
-            placeholder="Address line 2"
-            keyboardType="default"
-            autoCapitalize="none"
-            placeholderTextColor={theme.colors.text.light}
-          />
-        </View>
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>City</Text>
-          <TextInput
-            style={styles.input}
-            value={city}
-            onChangeText={setCity}
-            placeholder="City"
-            keyboardType="default"
-            autoCapitalize="none"
-            placeholderTextColor={theme.colors.text.light}
-          />
-        </View>
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>State</Text>
-          <TextInput
-            style={styles.input}
-            value={state}
-            onChangeText={setState}
-            placeholder="State"
-            keyboardType="default"
-            autoCapitalize="none"
-            placeholderTextColor={theme.colors.text.light}
-          />
-        </View>
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Country</Text>
-          <TextInput
-            style={styles.input}
-            value={country}
-            onChangeText={setCountry}
-            placeholder="Country"
-            keyboardType="default"
-            autoCapitalize="none"
-            placeholderTextColor={theme.colors.text.light}
-          />
-        </View>
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Zip Code</Text>
-          <TextInput
-            style={styles.input}
-            value={zipCode}
-            onChangeText={setZipCode}
-            placeholder="Zip Code"
-            keyboardType="numeric"
-            autoCapitalize="none"
-            placeholderTextColor={theme.colors.text.light}
-          />
-        </View>
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Password</Text>
+              <TextInput
+                style={styles.input}
+                value={password}
+                onChangeText={setPassword}
+                placeholder="Password"
+                secureTextEntry
+                placeholderTextColor="#999"
+              />
+            </View>
 
-        <View style={styles.buttonContainer}>
-          <CustomButton
-            title="Update"
-            onPress={() => {}}
-            style={{ backgroundColor: theme.colors.primary }}
-            icon="person-outline"
-          />
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Address line 1</Text>
+              <TextInput
+                style={styles.input}
+                value={addressLine1}
+                onChangeText={setAddressLine1}
+                placeholder="Address line 1"
+                keyboardType="default"
+                autoCapitalize="none"
+                placeholderTextColor="#999"
+              />
+            </View>
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.label}>Address line 2</Text>
+              <TextInput
+                style={styles.input}
+                value={addressLine2}
+                onChangeText={setAddressLine2}
+                placeholder="Address line 2"
+                keyboardType="default"
+                autoCapitalize="none"
+                placeholderTextColor="#999"
+              />
+            </View>
+
+            <View style={styles.rowContainer}>
+              <View style={[styles.inputContainer, styles.halfWidth]}>
+                <Text style={styles.label}>City</Text>
+                <TextInput
+                  style={styles.input}
+                  value={city}
+                  onChangeText={setCity}
+                  placeholder="City"
+                  keyboardType="default"
+                  autoCapitalize="none"
+                  placeholderTextColor="#999"
+                />
+              </View>
+
+              <View style={[styles.inputContainer, styles.halfWidth]}>
+                <Text style={styles.label}>State</Text>
+                <TextInput
+                  style={styles.input}
+                  value={state}
+                  onChangeText={setState}
+                  placeholder="State"
+                  keyboardType="default"
+                  autoCapitalize="none"
+                  placeholderTextColor="#999"
+                />
+              </View>
+            </View>
+
+            <View style={styles.rowContainer}>
+              <View style={[styles.inputContainer, styles.halfWidth]}>
+                <Text style={styles.label}>Country</Text>
+                <TextInput
+                  style={styles.input}
+                  value={country}
+                  onChangeText={setCountry}
+                  placeholder="Country"
+                  keyboardType="default"
+                  autoCapitalize="none"
+                  placeholderTextColor="#999"
+                />
+              </View>
+
+              <View style={[styles.inputContainer, styles.halfWidth]}>
+                <Text style={styles.label}>Zip Code</Text>
+                <TextInput
+                  style={styles.input}
+                  value={zipCode}
+                  onChangeText={handleZipCodeChange}
+                  placeholder="Zip Code"
+                  keyboardType="numeric"
+                  autoCapitalize="none"
+                  placeholderTextColor="#999"
+                  maxLength={5}
+                />
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.buttonContainer}>
+            <CustomButton
+              title="Update"
+              onPress={handleUpdateProfile}
+              icon="checkmark-circle"
+              style={{ width: "60%" }}
+            />
+          </View>
         </View>
-      </Animated.ScrollView>
-    </SafeAreaView>
+      </ScrollView>
+    </View>
   );
 }
 
-const useStyles = createThemedStyles((theme) =>
-  StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: theme.colors.background,
-      paddingBottom: 100,
-    },
-    header: {
-      marginTop: Platform.OS === "android" ? 30 : 0,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      paddingVertical: 15,
-      paddingHorizontal: 15,
-    },
-    backButton: {
-      padding: 5,
-    },
-    headerTitle: {
-      ...getFontStyle("Montserrat", "500"),
-      fontSize: theme.typography.fontSize.lg,
-    },
-    shareButton: {
-      padding: 5,
-    },
-    buttonContainer: {
-      flexDirection: "column",
-      gap: theme.spacing.md,
-      justifyContent: "center",
-      alignItems: "center",
-      marginTop: theme.spacing.md,
-      marginBottom: theme.spacing.md,
-    },
-    editProfileImageSection: {
-      alignItems: "center",
-      paddingVertical: 20,
-    },
-    profileImageContainer: {
-      width: 120,
-      height: 120,
-      borderRadius: theme.borderRadius.full,
-      overflow: "hidden",
-      borderWidth: 3,
-      borderColor: "white",
-    },
-    profileImage: {
-      width: "100%",
-      height: "100%",
-    },
-    changePictureText: {
-      marginTop: 10,
-      fontSize: theme.typography.fontSize.md,
-      ...getFontStyle("Montserrat", "500"),
-    },
-    formContainer: {
-      flex: 1,
-      padding: theme.spacing.lg,
-    },
-    formContentContainer: {
-      paddingBottom: theme.spacing.xl,
-    },
-    inputContainer: {
-      width: "100%",
-      marginBottom: theme.spacing.lg,
-      gap: 1,
-    },
-    label: {
-      ...getFontStyle("Montserrat", "400"),
-      fontSize: theme.typography.fontSize.md,
-      color: theme.colors.text.secondary,
-      marginBottom: 5,
-    },
-    input: {
-      width: "100%",
-      height: 45,
-      borderRadius: theme.borderRadius.md,
-      paddingHorizontal: theme.spacing.lg,
-      backgroundColor: "white",
-      fontSize: theme.typography.fontSize.sm,
-      color: theme.colors.text.primary,
-      ...getFontStyle("Montserrat", "400"),
-    },
-    button: {
-      backgroundColor: theme.colors.primary,
-      borderRadius: theme.borderRadius.md,
-      paddingHorizontal: theme.components.button.paddingHorizontal,
-      height: theme.components.button.height,
-      alignItems: "center",
-      justifyContent: "center",
-      width: "100%",
-      marginBottom: theme.spacing.md, // Added spacing between buttons
-    },
-    buttonText: {
-      color: theme.colors.text.inverse,
-      fontSize: theme.typography.fontSize.md,
-      ...getFontStyle("Montserrat", "600"),
-    },
-    addCarButton: {
-      backgroundColor: theme.colors.primary,
-      borderRadius: theme.borderRadius.md,
-      paddingHorizontal: theme.components.button.paddingHorizontal,
-      height: theme.components.button.height,
-      alignItems: "center",
-      justifyContent: "center",
-      width: "100%",
-      marginBottom: theme.spacing.md,
-    },
-    addCarButtonText: {
-      color: theme.colors.text.inverse,
-      fontSize: theme.typography.fontSize.md,
-      ...getFontStyle("Montserrat", "600"),
-      textAlign: "center",
-    },
-    section: {
-      marginBottom: 24,
-      paddingHorizontal: 16,
-    },
-    sectionTitle: {
-      fontSize: 18,
-      fontWeight: "600",
-      color: theme.colors.text.primary,
-      marginBottom: 12,
-    },
-    subscriptionButton: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      backgroundColor: theme.colors.card,
-      borderRadius: 12,
-      padding: 16,
-      borderWidth: 1,
-      borderColor: theme.colors.border,
-    },
-    subscriptionInfo: {
-      flexDirection: "row",
-      alignItems: "center",
-    },
-    subscriptionTextContainer: {
-      marginLeft: 12,
-    },
-    subscriptionTitle: {
-      fontSize: 16,
-      fontWeight: "500",
-      color: theme.colors.text.primary,
-      marginBottom: 2,
-    },
-    subscriptionSubtitle: {
-      fontSize: 14,
-      color: theme.colors.text.secondary,
-    },
-  })
-);
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f8f9fa",
+    justifyContent: "flex-start",
+  },
+
+  stickyHeader: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 1000,
+    backgroundColor: "#f8f9fa",
+    paddingTop: Platform.OS === "ios" ? 70 : 60,
+    paddingBottom: 20,
+  },
+
+  header: {
+    paddingTop: Platform.OS === "ios" ? 20 : 10,
+    paddingBottom: 0,
+    alignItems: "center",
+  },
+
+  pageTitle: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#2C4EEE",
+    textAlign: "center",
+    marginBottom: 10,
+  },
+
+  stickyContent: {
+    paddingHorizontal: 32,
+    paddingTop: 5,
+    paddingVertical: 5,
+    alignItems: "center",
+  },
+
+  scrollView: {
+    flex: 1,
+    marginTop: Platform.OS === "ios" ? 240 : 220,
+  },
+  scrollContent: {
+    paddingTop: 20,
+    paddingBottom: 70,
+  },
+  content: {
+    justifyContent: "flex-start",
+    alignItems: "center",
+    paddingHorizontal: 32,
+    paddingVertical: 5,
+    marginTop: 0,
+  },
+
+  title: {
+    fontSize: 22,
+    fontWeight: "600",
+    color: "#1a1a1a",
+    textAlign: "left",
+    lineHeight: 28,
+    marginTop: 0,
+    marginBottom: 20,
+  },
+
+  description: {
+    fontSize: 16,
+    color: "#4a4a4a",
+    textAlign: "left",
+    lineHeight: 24,
+    paddingHorizontal: 0,
+    marginBottom: 20,
+  },
+
+  formContainer: {
+    width: "100%",
+    marginBottom: 30,
+  },
+
+  inputContainer: {
+    marginBottom: 20,
+  },
+
+  label: {
+    fontSize: 14,
+    fontWeight: "500",
+    color: "#666",
+    marginBottom: 8,
+  },
+
+  input: {
+    width: "100%",
+    height: 50,
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    backgroundColor: "#fff",
+    borderWidth: 1,
+    borderColor: "#e0e0e0",
+    fontSize: 16,
+    color: "#1a1a1a",
+  },
+
+  rowContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+
+  halfWidth: {
+    flex: 1,
+  },
+
+  buttonContainer: {
+    width: "100%",
+    maxWidth: 200,
+    marginTop: 20,
+    alignSelf: "center",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});
