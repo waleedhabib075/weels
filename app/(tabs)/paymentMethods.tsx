@@ -19,12 +19,42 @@ import {
 } from "react-native";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
 import BackButton from "../components/BackButton";
+import CreditCardBrand from "../components/CreditCardBrand";
 import CustomBottomNavigation from "../components/customBottomNavigation";
 import PaymentButton from "../components/paymentbutton";
 import SubButton from "../components/subbutton";
 
 type PaymentMethod = "paypal" | "stripe" | "card" | "Bank Transfer";
 type PaymentScreen = "methods" | "form";
+
+// Function to get card brand title based on card number
+const getCardBrandTitle = (cardNumber: string): string => {
+  const cleanNumber = cardNumber.replace(/\s/g, "");
+
+  if (cleanNumber.length === 0) {
+    return "CARD";
+  }
+
+  // Visa: starts with 4
+  if (cleanNumber.startsWith("4")) {
+    return "VISA";
+  }
+
+  // Mastercard: starts with 51-55, 2221-2720
+  if (
+    (cleanNumber.length >= 2 &&
+      cleanNumber.substring(0, 2) >= "51" &&
+      cleanNumber.substring(0, 2) <= "55") ||
+    (cleanNumber.length >= 4 &&
+      cleanNumber.substring(0, 4) >= "2221" &&
+      cleanNumber.substring(0, 4) <= "2720")
+  ) {
+    return "MASTERCARD";
+  }
+
+  // For other card numbers
+  return "CARD";
+};
 
 export default function PaymentScreen() {
   const router = useRouter();
@@ -475,13 +505,13 @@ export default function PaymentScreen() {
         </View>
 
         <View style={styles.content}>
-          <View style={styles.buttonContainer}>
+          <View style={styles.methodButtonContainer}>
             <View style={styles.content}>
               <Text style={styles.title}>Alternatives</Text>
               <Text style={styles.description}>
                 Enter the details for your preferred payment method.
               </Text>
-              <View style={styles.buttonContainer}>
+              <View style={styles.methodButtonContainer}>
                 <View style={styles.buttonRow}>
                   <PaymentButton
                     title="Bank"
@@ -507,16 +537,6 @@ export default function PaymentScreen() {
   const renderCreditCardForm = () => {
     return (
       <View style={styles.formWrapper}>
-        <BackButton
-          text="Back"
-          position="bottom-left"
-          onPress={() => {
-            console.log("Credit Card: Going back to payment methods");
-            setCurrentScreen("methods");
-          }}
-        />
-        {/* Back button */}
-
         <View style={styles.cardPreview}>
           <View style={styles.cardChip}></View>
           <Text style={styles.cardNumber}>
@@ -529,7 +549,11 @@ export default function PaymentScreen() {
             <Text style={styles.cardExpiry}>{expiryDate || "03/30"}</Text>
           </View>
           <View style={styles.cardBrand}>
-            <Text style={styles.visaText}>VISA</Text>
+            <CreditCardBrand
+              cardNumber={cardNumber}
+              size="large"
+              variant="white"
+            />
           </View>
         </View>
 
@@ -543,12 +567,22 @@ export default function PaymentScreen() {
               value={cardNumber}
               onChangeText={setCardNumber}
             />
-            <Ionicons
-              name="card-outline"
-              size={20}
-              color="#999"
-              style={styles.inputIcon}
-            />
+            <View style={styles.inputIconContainer}>
+              {cardNumber.length > 0 ? (
+                <CreditCardBrand
+                  cardNumber={cardNumber}
+                  size="small"
+                  variant="blue"
+                />
+              ) : (
+                <Ionicons
+                  name="card-outline"
+                  size={20}
+                  color="#999"
+                  style={styles.inputIcon}
+                />
+              )}
+            </View>
           </View>
 
           <View style={styles.rowInputs}>
@@ -604,16 +638,6 @@ export default function PaymentScreen() {
   const renderPayPalForm = () => {
     return (
       <View style={styles.formWrapper}>
-        {/* Back button */}
-        <BackButton
-          text="Back"
-          position="bottom-left"
-          onPress={() => {
-            console.log("PayPal: Going back to payment methods");
-            setCurrentScreen("methods");
-          }}
-        />
-
         <View style={[styles.cardPreview, styles.paypalCard]}>
           <Text style={styles.paypalLogo}>PayPal</Text>
           <Text style={styles.paypalTagline}>The safer, easier way to pay</Text>
@@ -681,16 +705,6 @@ export default function PaymentScreen() {
   const renderStripeForm = () => {
     return (
       <View style={styles.formWrapper}>
-        <BackButton
-          text="Back"
-          position="bottom-left"
-          onPress={() => {
-            console.log("Stripe: Going back to payment methods");
-            setCurrentScreen("methods");
-          }}
-        />
-        {/* Back button */}
-
         <View style={[styles.cardPreview, styles.stripeCard]}>
           <Text style={styles.stripeLogo}>Stripe</Text>
           <Text style={styles.stripeTagline}>Simple & secure payment</Text>
@@ -706,12 +720,22 @@ export default function PaymentScreen() {
               value={cardNumber}
               onChangeText={setCardNumber}
             />
-            <Ionicons
-              name="card-outline"
-              size={20}
-              color="#999"
-              style={styles.inputIcon}
-            />
+            <View style={styles.inputIconContainer}>
+              {cardNumber.length > 0 ? (
+                <CreditCardBrand
+                  cardNumber={cardNumber}
+                  size="small"
+                  variant="blue"
+                />
+              ) : (
+                <Ionicons
+                  name="card-outline"
+                  size={20}
+                  color="#999"
+                  style={styles.inputIcon}
+                />
+              )}
+            </View>
           </View>
 
           <View style={styles.rowInputs}>
@@ -767,16 +791,6 @@ export default function PaymentScreen() {
   const renderBankTransferForm = () => {
     return (
       <View style={styles.formWrapper}>
-        <BackButton
-          text="Back"
-          position="bottom-left"
-          onPress={() => {
-            console.log("Bank Transfer: Going back to payment methods");
-            setCurrentScreen("methods");
-          }}
-        />
-        {/* Back button */}
-
         <View style={styles.formContainer}>
           <Text style={styles.formLabel}>Name on Account</Text>
           <TextInput
@@ -951,6 +965,9 @@ export default function PaymentScreen() {
               : "PAYMENT METHODS"
             : "PAYMENT METHODS"}
         </Text>
+        {currentScreen === "form" && selectedMethod === "card" && (
+          <Text style={styles.brandTitle}>{getCardBrandTitle(cardNumber)}</Text>
+        )}
       </View>
 
       {/* Render form or methods screen */}
@@ -987,11 +1004,18 @@ export default function PaymentScreen() {
       {/* Only show confirmation button when keyboard is not visible on Android or on iOS */}
       {currentScreen === "form" &&
         !(Platform.OS === "android" && isKeyboardVisible) && (
-          <SubButton
-            title="Confirm Payment"
-            onPress={handleConfirmPayment}
-            style={styles.confirmButton}
-          />
+          <View style={styles.buttonContainer}>
+            <SubButton
+              title="Submit"
+              onPress={handleConfirmPayment}
+              style={styles.submitButton}
+            />
+            <BackButton
+              text="Back"
+              onPress={() => setCurrentScreen("methods")}
+              style={styles.backButton}
+            />
+          </View>
         )}
       <CustomBottomNavigation />
     </SafeAreaView>
@@ -1021,7 +1045,15 @@ const useStyles = createThemedStyles((theme) =>
       fontWeight: "bold",
       color: "#2C4EEE",
       textAlign: "center",
-      marginBottom: 60, // same for consistency
+      marginBottom: 10,
+    },
+    brandTitle: {
+      fontSize: 16,
+      fontWeight: "600",
+      color: "#1a1a1a",
+      textAlign: "center",
+      marginBottom: 20,
+      letterSpacing: 1,
     },
 
     content: {
@@ -1050,7 +1082,7 @@ const useStyles = createThemedStyles((theme) =>
 
     // ... existing code ...
     // ... existing code ...
-    buttonContainer: {
+    methodButtonContainer: {
       width: "100%",
       maxWidth: 400,
     },
@@ -1116,6 +1148,11 @@ const useStyles = createThemedStyles((theme) =>
       right: 15,
       top: 13,
     },
+    inputIconContainer: {
+      position: "absolute",
+      right: 15,
+      top: 13,
+    },
     textInput: {
       width: "100%",
       height: 45,
@@ -1154,15 +1191,22 @@ const useStyles = createThemedStyles((theme) =>
       fontSize: theme.typography.fontSize.sm,
       color: theme.colors.text.secondary,
     },
-    confirmButton: {
+    buttonContainer: {
       position: "absolute",
       bottom: 100,
-      left: 20,
-      right: 20,
-      backgroundColor: theme.colors.primary,
-      borderRadius: theme.borderRadius.md,
-      minHeight: 45,
+      left: 0,
+      right: 0,
       zIndex: 999,
+      alignItems: "center",
+      paddingHorizontal: 20,
+      flexDirection: "column", // Stack buttons vertically
+    },
+    submitButton: {
+      width: 200, // Smaller horizontal size
+      marginBottom: 10,
+    },
+    backButton: {
+      // Back button styling handled by BackButton component
     },
     cardPreview: {
       height: 180,
@@ -1204,11 +1248,6 @@ const useStyles = createThemedStyles((theme) =>
       position: "absolute",
       top: 20,
       right: 20,
-    },
-    visaText: {
-      color: theme.colors.text.inverse,
-      ...getFontStyle("Montserrat", "600"),
-      fontSize: theme.typography.fontSize.xl,
     },
     paypalCard: {
       backgroundColor: "#003087",
