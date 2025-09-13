@@ -268,6 +268,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
+    gap: 5,
   },
   logo: {
     width: 60,
@@ -276,8 +277,8 @@ const styles = StyleSheet.create({
   },
   typewriterText: {
     fontFamily:
-      Platform.OS === "web" ? '"Poppins", sans-serif' : "Poppins-Regular",
-    fontWeight: Platform.OS === "web" ? "400" : "normal",
+      Platform.OS === "web" ? '"Poppins", sans-serif' : "Poppins-Bold",
+    fontWeight: Platform.OS === "web" ? "500" : "bold",
     letterSpacing: 0.1,
     color: "#000000",
     fontSize: 30,

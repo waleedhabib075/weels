@@ -1,6 +1,6 @@
 "use client";
 
-import { MaterialIcons } from "@expo/vector-icons";
+import { IconSymbol } from "@/components/ui/IconSymbol";
 import { usePathname, useRouter, type Route } from "expo-router";
 import React from "react";
 import {
@@ -26,10 +26,16 @@ export default function FooterNavigation() {
   }
 
   const routes: { path: Route; icon: string; label: string }[] = [
-    { path: "/", icon: "home", label: "Home" },
-    { path: "/contact", icon: "email", label: "Contact" },
-    { path: "/blog", icon: "article", label: "Blog" },
-    { path: "/search", icon: "search", label: "Search" },
+    { path: "/home", icon: "home", label: "Home" },
+    { path: "/carsearch", icon: "search", label: "Car Search" },
+    { path: "/mycar", icon: "car.fill", label: "My Cars" },
+    {
+      path: "/subscriptionspage",
+      icon: "notifications-outline",
+      label: "Subscribe",
+    },
+    { path: "/blogpage", icon: "blog", label: "Blog" },
+    { path: "/help", icon: "chatbubble-ellipses", label: "Support" },
   ];
 
   const navigate = (path: Route) => {
@@ -51,17 +57,18 @@ export default function FooterNavigation() {
               style={styles.footerItem}
               accessibilityRole="button"
             >
-              <MaterialIcons
+              <IconSymbol
                 name={icon as any}
-                size={isSmall ? 22 : 28}
-                color={pathname === path ? "#047857" : "#374151"}
+                size={isSmall ? 22 : 24}
+                color={pathname === path ? "#2C4EEE" : "#555555"}
               />
               <Text
                 style={[
                   styles.footerText,
                   {
-                    color: pathname === path ? "#047857" : "#374151",
-                    fontSize: isSmall ? 10 : 12,
+                    color: pathname === path ? "#2C4EEE" : "#555555",
+                    fontSize: isSmall ? 9 : 10,
+                    fontWeight: pathname === path ? "600" : "normal",
                   },
                 ]}
               >
@@ -102,8 +109,10 @@ const styles = StyleSheet.create({
   },
   footerText: {
     marginTop: 2,
-    fontSize: 11,
-    color: "#374151",
+    fontSize: 9,
+    color: "#555555",
+    textAlign: "center",
+    includeFontPadding: false,
   },
   divider: {
     width: 1,

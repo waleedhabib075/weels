@@ -33,7 +33,7 @@ const navItems: NavItem[] = [
     route: "/subscriptionspage",
   },
   { name: "Blog", icon: "blog", route: "/blogpage" },
-  { name: "Support", icon: "bubble", route: "/help" },
+  { name: "Support", icon: "chatbubble-ellipses", route: "/help" },
 ];
 
 const CustomBottomNavigation = () => {

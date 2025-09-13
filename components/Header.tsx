@@ -1,6 +1,7 @@
 "use client";
 import {
   FontAwesome,
+  Ionicons,
   MaterialCommunityIcons,
   MaterialIcons,
 } from "@expo/vector-icons";
@@ -182,34 +183,12 @@ export default function Header() {
           <MaterialIcons
             name="home"
             size={24}
-            color={pathname === "/" ? "#047857" : "#374151"}
+            color={pathname === "/" ? "#2C4EEE" : "#555555"}
           />
           <Text
             style={[styles.navText, pathname === "/" && styles.activeNavText]}
           >
             Home
-          </Text>
-        </Pressable>
-
-        <Pressable
-          style={[
-            styles.navItem,
-            pathname === "/contact" && styles.activeNavItem,
-          ]}
-          onPress={() => router.replace("/contact")}
-        >
-          <MaterialIcons
-            name="email"
-            size={24}
-            color={pathname === "/contact" ? "#047857" : "#374151"}
-          />
-          <Text
-            style={[
-              styles.navText,
-              pathname === "/contact" && styles.activeNavText,
-            ]}
-          >
-            Support
           </Text>
         </Pressable>
 
@@ -220,7 +199,7 @@ export default function Header() {
           <MaterialIcons
             name="article"
             size={24}
-            color={pathname === "/blog" ? "#047857" : "#374151"}
+            color={pathname === "/blog" ? "#2C4EEE" : "#555555"}
           />
           <Text
             style={[
@@ -242,7 +221,7 @@ export default function Header() {
           <MaterialIcons
             name="search"
             size={24}
-            color={pathname === "/search" ? "#047857" : "#374151"}
+            color={pathname === "/search" ? "#2C4EEE" : "#555555"}
           />
           <Text
             style={[
@@ -250,7 +229,29 @@ export default function Header() {
               pathname === "/search" && styles.activeNavText,
             ]}
           >
-            Search
+            Support
+          </Text>
+        </Pressable>
+
+        <Pressable
+          style={[
+            styles.navItem,
+            pathname === "/contact" && styles.activeNavItem,
+          ]}
+          onPress={() => router.replace("/contact")}
+        >
+          <Ionicons
+            name="chatbubble-ellipses"
+            size={24}
+            color={pathname === "/contact" ? "#2C4EEE" : "#555555"}
+          />
+          <Text
+            style={[
+              styles.navText,
+              pathname === "/contact" && styles.activeNavText,
+            ]}
+          >
+            Support
           </Text>
         </Pressable>
       </View>
@@ -319,7 +320,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     height: 72,
-    backgroundColor: "white",
+    backgroundColor: "#FFFFFF",
     paddingHorizontal: 6, // Reduced further for small screens
     borderBottomColor: "#e5e7eb",
     borderBottomWidth: 1,
@@ -343,7 +344,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     height: 72,
-    backgroundColor: "white",
+    backgroundColor: "#FFFFFF",
     paddingHorizontal: 16,
     borderBottomColor: "#e5e7eb",
     borderBottomWidth: 1,
@@ -361,9 +362,18 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "flex-start", // Close to logo
-    gap: 24,
+    gap: 20,
     marginLeft: 20,
     flexShrink: 1,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 2,
   },
   buttonSection: {
     position: "absolute",
@@ -382,17 +392,24 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+    minWidth: 50,
   },
   activeNavItem: {
-    // Active state styling
+    backgroundColor: "rgba(44, 78, 238, 0.1)",
   },
   navText: {
-    fontSize: 14,
-    color: "#374151",
-    marginTop: 4,
+    fontSize: 9,
+    color: "#555555",
+    marginTop: 2,
+    textAlign: "center",
+    includeFontPadding: false,
   },
   activeNavText: {
-    color: "#047857",
+    color: "#2C4EEE",
+    fontWeight: "600",
   },
 
   // Shared styles

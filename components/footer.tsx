@@ -1,12 +1,5 @@
 import { FontAwesome5, MaterialCommunityIcons } from "@expo/vector-icons";
-import {
-  Image,
-  Linking,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
 
 export default function Footer() {
   // const socialLinks = [
@@ -58,11 +51,10 @@ export default function Footer() {
         {/* Logo Section */}
         <View style={styles.logoContainer}>
           <Image
-            source={require("../assets/images/weelzLogo.png")}
+            source={require("../assets/images/weels_logo.png")}
             style={styles.logoImage}
             accessibilityLabel="Weels logo"
           />
-          <Text style={styles.logoText}>weels</Text>
         </View>
 
         {/* Social Links */}
@@ -94,7 +86,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#ffffff",
     borderTopWidth: 1,
     borderColor: "#e5e7eb",
-    paddingVertical: 22,
+    paddingVertical: 15,
     paddingHorizontal: 16, // added horizontal padding
   },
   contentContainer: {
@@ -108,8 +100,8 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   logoImage: {
-    width: 36,
-    height: 36,
+    width: 180,
+    height: 180,
     marginRight: 8,
     resizeMode: "contain", // ✅ ensures image scales without getting cut
   },
@@ -131,6 +123,5 @@ const styles = StyleSheet.create({
   copyrightText: {
     fontSize: 16,
     color: "#000",
-    fontWeight: "bold",
   },
 });

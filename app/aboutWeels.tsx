@@ -76,6 +76,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     flexGrow: 0,
+    marginBottom: 100,
   },
   heading: {
     fontSize: 22,

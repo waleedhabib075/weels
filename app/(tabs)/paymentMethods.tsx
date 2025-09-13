@@ -32,12 +32,12 @@ const getCardBrandTitle = (cardNumber: string): string => {
   const cleanNumber = cardNumber.replace(/\s/g, "");
 
   if (cleanNumber.length === 0) {
-    return "CARD";
+    return "Card";
   }
 
   // Visa: starts with 4
   if (cleanNumber.startsWith("4")) {
-    return "VISA";
+    return "Visa";
   }
 
   // Mastercard: starts with 51-55, 2221-2720
@@ -49,11 +49,11 @@ const getCardBrandTitle = (cardNumber: string): string => {
       cleanNumber.substring(0, 4) >= "2221" &&
       cleanNumber.substring(0, 4) <= "2720")
   ) {
-    return "MASTERCARD";
+    return "Mastercard";
   }
 
   // For other card numbers
-  return "CARD";
+  return "Card";
 };
 
 export default function PaymentScreen() {
@@ -496,11 +496,6 @@ export default function PaymentScreen() {
     return (
       <View style={styles.container}>
         <View style={styles.header}>
-          <BackButton
-            text="Back"
-            position="bottom-left"
-            onPress={() => router.push("/(tabs)/subscriptionspage")}
-          />
           {/* <Text style={styles.pageTitle}>PAYMENT METHODS</Text> */}
         </View>
 
@@ -530,6 +525,12 @@ export default function PaymentScreen() {
             </View>
           </View>
         </View>
+        <BackButton
+          text="Back"
+          style={styles.backButton}
+          position="bottom-left"
+          onPress={() => router.push("/(tabs)/subscriptionspage")}
+        />
       </View>
     );
   };
@@ -966,7 +967,7 @@ export default function PaymentScreen() {
             : "PAYMENT METHODS"}
         </Text>
         {currentScreen === "form" && selectedMethod === "card" && (
-          <Text style={styles.brandTitle}>{getCardBrandTitle(cardNumber)}</Text>
+          <Text style={styles.brandTitle}>Input Card Details</Text>
         )}
       </View>
 
@@ -1007,6 +1008,7 @@ export default function PaymentScreen() {
           <View style={styles.buttonContainer}>
             <SubButton
               title="Submit"
+              icon="card"
               onPress={handleConfirmPayment}
               style={styles.submitButton}
             />
@@ -1048,11 +1050,12 @@ const useStyles = createThemedStyles((theme) =>
       marginBottom: 10,
     },
     brandTitle: {
-      fontSize: 16,
+      fontSize: 22,
       fontWeight: "600",
       color: "#1a1a1a",
       textAlign: "center",
-      marginBottom: 20,
+      marginTop: 10, // Push away from CREDIT CARD
+      marginBottom: 15, // Bring closer to card image
       letterSpacing: 1,
     },
 
@@ -1203,7 +1206,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     submitButton: {
       width: 200, // Smaller horizontal size
-      marginBottom: 10,
+      marginBottom: 30,
     },
     backButton: {
       // Back button styling handled by BackButton component
