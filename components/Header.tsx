@@ -236,19 +236,19 @@ export default function Header() {
         <Pressable
           style={[
             styles.navItem,
-            pathname === "/contact" && styles.activeNavItem,
+            pathname === "/support" && styles.activeNavItem,
           ]}
-          onPress={() => router.replace("/contact")}
+          onPress={() => router.replace("/support")}
         >
           <Ionicons
             name="chatbubble-ellipses"
             size={24}
-            color={pathname === "/contact" ? "#2C4EEE" : "#555555"}
+            color={pathname === "/support" ? "#2C4EEE" : "#555555"}
           />
           <Text
             style={[
               styles.navText,
-              pathname === "/contact" && styles.activeNavText,
+              pathname === "/support" && styles.activeNavText,
             ]}
           >
             Support

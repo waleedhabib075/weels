@@ -9,10 +9,10 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import Footer from "../components/footer";
+import CustomButton from "./components/custombutton";
 
 // Removed WebChatWidget import since we're opening chat directly
 
@@ -33,7 +33,7 @@ const scalePadding = (size: number) => {
   return Math.round(size * scale);
 };
 
-export default function contact() {
+export default function Support() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -41,7 +41,7 @@ export default function contact() {
   });
 
   const pathname = usePathname();
-  const isContactPage = pathname === "/contact";
+  const isSupportPage = pathname === "/support";
 
   const handleChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -158,18 +158,18 @@ ${formData.name}
                 may have.
               </Text>
               <View style={styles.buttonContainer}>
-                <TouchableOpacity
-                  style={styles.supportButton}
+                <CustomButton
+                  title="Chat"
                   onPress={handleChatPress}
-                >
-                  <Text style={styles.buttonText}>Chat</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
+                  icon="chatbubble-ellipses"
                   style={styles.supportButton}
+                />
+                <CustomButton
+                  title="Email"
                   onPress={handleEmailPress}
-                >
-                  <Text style={styles.buttonText}>Email </Text>
-                </TouchableOpacity>
+                  icon="mail"
+                  style={styles.supportButton}
+                />
               </View>
             </View>
           </View>
@@ -183,7 +183,7 @@ ${formData.name}
   // Mobile app layout (native app)
   return (
     <Layout>
-      {/* <FooterNavigation activePage={"/contact"} /> */}
+      {/* <FooterNavigation activePage={"/support"} /> */}
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.container}>
           <View style={styles.header}>
@@ -197,18 +197,18 @@ ${formData.name}
               have.
             </Text>
             <View style={styles.buttonContainer}>
-              <TouchableOpacity
-                style={styles.supportButton}
+              <CustomButton
+                title="Chat"
                 onPress={handleChatPress}
-              >
-                <Text style={styles.buttonText}>Chat</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
+                icon="chatbubble-ellipses"
                 style={styles.supportButton}
+              />
+              <CustomButton
+                title="Email"
                 onPress={handleEmailPress}
-              >
-                <Text style={styles.buttonText}>Email</Text>
-              </TouchableOpacity>
+                icon="mail"
+                style={styles.supportButton}
+              />
             </View>
           </View>
         </View>

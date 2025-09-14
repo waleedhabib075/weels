@@ -19,6 +19,7 @@ import {
   ViewStyle,
 } from "react-native";
 import { getSupabaseClient } from "../config/supabase";
+import CustomButton from "./components/custombutton";
 
 // Get device dimensions
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
@@ -227,8 +228,21 @@ export default function HomeScreen() {
 
         {/* Mailing List Section */}
         <View style={styles.section} id="mailingList">
-          <Text style={styles.sectionHeading}>JOIN OUR MAILING LIST</Text>
-          <Text style={styles.subHeading}>
+          <Text
+            style={[
+              styles.paragraph,
+              {
+                textAlign: "center",
+                fontSize: 30,
+                ...getFontStyle("Montserrat", "700"),
+                marginBottom: 18,
+                color: "#2C4EEE",
+              },
+            ]}
+          >
+            JOIN OUR MAILING LIST
+          </Text>
+          <Text style={[styles.paragraph, { textAlign: "center" }]}>
             Be the first to be notified of the launch of our mobile app!
           </Text>
           <View style={styles.formContainer}>
@@ -259,17 +273,21 @@ export default function HomeScreen() {
                 {subscriptionMessage.text}
               </Text>
             )}
-            <TouchableOpacity
-              style={[styles.button, isSubscribing && styles.buttonDisabled]}
-              onPress={handleSubscribe}
-              disabled={isSubscribing}
-            >
-              {isSubscribing ? (
+            {isSubscribing ? (
+              <TouchableOpacity
+                style={[styles.button, styles.buttonDisabled]}
+                disabled={true}
+              >
                 <ActivityIndicator color="#fff" size="small" />
-              ) : (
-                <Text style={styles.buttonText}>SIGN UP</Text>
-              )}
-            </TouchableOpacity>
+              </TouchableOpacity>
+            ) : (
+              <CustomButton
+                title="Submit"
+                onPress={handleSubscribe}
+                icon="mail"
+                style={styles.button}
+              />
+            )}
           </View>
         </View>
       </ScrollView>
@@ -511,15 +529,16 @@ const styles = StyleSheet.create<{
   button: {
     alignSelf: "center",
     width: "33%",
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
     backgroundColor: "#2C4EEE",
-    borderRadius: 4,
-    paddingVertical: 10,
-    marginTop: 8,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 2,
+    minWidth: 120,
+    minHeight: 48,
   },
   buttonText: {
     color: "#fff",

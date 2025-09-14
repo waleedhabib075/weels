@@ -85,10 +85,10 @@ export default function WebLayout({ children }: { children: React.ReactNode }) {
 
         <Pressable
           style={styles.footerItem}
-          onPress={() => navigate("/contact")}
+          onPress={() => navigate("/support")}
         >
           <MaterialIcons name="mail-outline" size={24} color="#1f2937" />
-          <Text style={styles.footerText}>Contact</Text>
+          <Text style={styles.footerText}>Support</Text>
         </Pressable>
 
         <Pressable style={styles.footerItem} onPress={() => navigate("/blogs")}>
