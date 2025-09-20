@@ -518,7 +518,7 @@ const styles = StyleSheet.create<{
     borderColor: "#d1d5db",
     borderRadius: 4,
     padding: 16,
-    fontSize: scaleFont(16),
+    fontSize: 18,
     backgroundColor: "#fff",
     marginBottom: 16,
   },
@@ -549,7 +549,7 @@ const styles = StyleSheet.create<{
   emailInput: {
     borderColor: "#4b5563",
     borderWidth: 1.5,
-    fontSize: scaleFont(16),
+    fontSize: 18,
   },
   messageText: {
     fontSize: scaleFont(14),

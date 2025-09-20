@@ -1,20 +1,79 @@
 "use client";
 import Layout from "@/components/layout";
 import { usePathname } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Dimensions,
-  Linking,
   Platform,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from "react-native";
 import Footer from "../components/footer";
 import CustomButton from "./components/custombutton";
 
-// Removed WebChatWidget import since we're opening chat directly
+// ==================
+// Import MSAL per platform
+// ==================
+let msalClient: any = null;
+let msalInitialized = false;
+
+const initializeMSAL = async () => {
+  if (msalInitialized) return;
+
+  if (Platform.OS === "web") {
+    // Determine redirect URI based on environment
+    const getRedirectUri = () => {
+      if (typeof window !== "undefined") {
+        const { hostname, protocol, port } = window.location;
+
+        // Development
+        if (hostname === "localhost" || hostname === "127.0.0.1") {
+          return `${protocol}//${hostname}:${port}`;
+        }
+
+        // Production - use the current origin
+        return `${protocol}//${hostname}`;
+      }
+
+      // Fallback
+      return "http://localhost:8081";
+    };
+
+    // Web: use msal-browser
+    const { PublicClientApplication } = require("@azure/msal-browser");
+    msalClient = new PublicClientApplication({
+      auth: {
+        clientId: "dd8a3171-2c00-4634-a456-31f97fe75b1d",
+        authority:
+          "https://login.microsoftonline.com/92b22203-ef86-4ce0-8bb6-1b42b4f9966f",
+        redirectUri: getRedirectUri(), // ✅ Dynamic redirect URI
+      },
+      cache: {
+        cacheLocation: "localStorage",
+        storeAuthStateInCookie: true,
+      },
+    });
+
+    console.log("MSAL Redirect URI:", getRedirectUri()); // Debug log
+
+    // Initialize the client for web
+    await msalClient.initialize();
+  } else {
+    // Mobile: use react-native-msal - NOTE: Different import pattern
+    const { MSALClient } = require("react-native-msal");
+    msalClient = new MSALClient({
+      clientId: "dd8a3171-2c00-4634-a456-31f97fe75b1d",
+      // Add authority for mobile as well if needed
+      authority:
+        "https://login.microsoftonline.com/92b22203-ef86-4ce0-8bb6-1b42b4f9966f",
+    });
+  }
+
+  msalInitialized = true;
+};
 
 export const options = {
   headerShown: false,
@@ -23,7 +82,7 @@ export const options = {
 // Get device dimensions
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
-// Adaptive scaling functions
+// Adaptive scaling
 const scaleFont = (size: number) => {
   const scale = Math.min(SCREEN_WIDTH / 375, 1.5);
   return Math.round(size * scale);
@@ -39,110 +98,183 @@ export default function Support() {
     email: "",
     message: "",
   });
+  const [showForm, setShowForm] = useState(false);
 
   const pathname = usePathname();
   const isSupportPage = pathname === "/support";
+
+  // Initialize MSAL when component mounts
+  useEffect(() => {
+    initializeMSAL().catch(console.error);
+  }, []);
 
   const handleChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleEmailPress = () => {
-    // Open default email client
-    const email = "hello@weels.ai";
-    const subject = "Support Request";
-    const body = "Hello Weels Support Team,\n\nI need assistance with:";
-    const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-
-    // For web
-    if (typeof window !== "undefined" && Platform.OS === "web") {
-      window.open(mailtoUrl, "_blank");
-    } else {
-      // For React Native
-      Linking.openURL(mailtoUrl);
-    }
-  };
-
-  const handleChatPress = () => {
-    // Open chat directly without showing the widget
-    const baseUrl =
-      "https://customerconnect.teams.usercontent.microsoft/customer-service-chatbot";
-    const userId = `weels-${Date.now()}`;
-    const displayName = "Customer Web User";
-
-    const params = new URLSearchParams({
-      environmentId: "b91c786b-4896-eb96-9d67-d2725892a91b",
-      displayName,
-      userId,
-      conversationTitle: displayName,
-      context: JSON.stringify({
-        source: "weels-web",
-        platform: "web",
-        timestamp: new Date().toISOString(),
-      }),
-    });
-
-    const chatUrl = `${baseUrl}?${params.toString()}`;
-
-    // Open chat in popup window
-    const features =
-      "width=500,height=700,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no";
-    window.open(chatUrl, "_blank", features);
-  };
-
-  const handleContactSubmit = () => {
-    // Validate form fields
-    if (!formData.name || !formData.email || !formData.message) {
-      alert("Please fill in all fields");
-      return;
-    }
-
-    // Format the email subject and body for a professional look
-    const subject = encodeURIComponent("Support Request");
-
-    // Create a professional email body with proper formatting
-    const currentDate = new Date().toLocaleDateString();
-
-    const bodyContent = `
-Dear Support Team,
-
-I am reaching out through your website support form.
-
-Contact Information:
-- Name: ${formData.name}
-- Email: ${formData.email}
-- Date: ${currentDate}
-
-Message:
-${formData.message}
-
-I look forward to hearing back from you.
-
-Best regards,
-${formData.name}
-    `;
-
-    const body = encodeURIComponent(bodyContent);
-
-    // Create the mailto link
-    const mailtoLink = `mailto:m.hello@weels.ai?subject=${subject}&body=${body}`;
-
-    // Open the email client
-    window.open(mailtoLink, "_blank");
-
-    // Clear the form fields after successful submission
-    setFormData({ name: "", email: "", message: "" });
-
-    // Show success message
-    alert(
-      "Email client opened with your message. Please send the email to complete your support request."
+  // Form validation
+  const isFormValid = () => {
+    return (
+      formData.name.trim() !== "" &&
+      formData.email.trim() !== "" &&
+      formData.message.trim() !== "" &&
+      isValidEmail(formData.email)
     );
   };
 
-  // Always show web layout if in browser, regardless of screen size
-  if (typeof window !== "undefined" && Platform.OS === "web") {
+  const isValidEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const getValidationMessage = () => {
+    if (!formData.name.trim()) return "Please enter your name";
+    if (!formData.email.trim()) return "Please enter your email";
+    if (!isValidEmail(formData.email))
+      return "Please enter a valid email address";
+    if (!formData.message.trim()) return "Please describe your issue";
+    return "";
+  };
+
+  // ==================
+  // Microsoft Graph Email
+  // ==================
+  const handleEmailPress = () => {
+    setShowForm(true);
+  };
+
+  const handleSubmitPress = async () => {
+    // Check form validation before proceeding
+    if (!isFormValid()) {
+      alert("⚠️ " + getValidationMessage());
+      return;
+    }
+
+    try {
+      // Ensure MSAL is initialized (should already be done in useEffect)
+      if (!msalInitialized) {
+        await initializeMSAL();
+      }
+
+      let token: string | null = null;
+
+      if (Platform.OS === "web") {
+        // Web login
+        const result = await msalClient.loginPopup({
+          scopes: ["User.Read", "Mail.Send"],
+        });
+        token = result.accessToken;
+      } else {
+        // Mobile login - different method signature
+        const result = await msalClient.acquireToken({
+          scopes: ["User.Read", "Mail.Send"],
+        });
+        token = result.accessToken;
+      }
+
+      if (!token) throw new Error("No access token");
+
+      // Email body - sending from user's email to hello@weels.ai
+      const emailPayload = {
+        message: {
+          subject: `Support Request from ${formData.name}`,
+          body: {
+            contentType: "HTML",
+            content: `
+              <h3>New Support Request</h3>
+              <p><b>Name:</b> ${formData.name}</p>
+              <p><b>Email:</b> ${formData.email}</p>
+              <p><b>Message:</b></p>
+              <p>${formData.message.replace(/\n/g, "<br>")}</p>
+              <hr>
+              <p><small>Submitted on: ${new Date().toLocaleString()}</small></p>
+            `,
+          },
+          toRecipients: [
+            {
+              emailAddress: {
+                address: "hello@weels.ai",
+              },
+            },
+          ],
+          replyTo: [
+            {
+              emailAddress: {
+                address: formData.email,
+                name: formData.name,
+              },
+            },
+          ],
+        },
+        saveToSentItems: true,
+      };
+
+      // Send via Microsoft Graph
+      const response = await fetch(
+        "https://graph.microsoft.com/v1.0/me/sendMail",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(emailPayload),
+        }
+      );
+
+      if (response.ok) {
+        alert(
+          "✅ Support request sent successfully! We'll get back to you soon."
+        );
+        setFormData({ name: "", email: "", message: "" });
+        setShowForm(false);
+      } else {
+        const error = await response.text();
+        alert("❌ Failed to send support request: " + error);
+      }
+    } catch (err: any) {
+      console.error(err);
+      alert("❌ Sign in or email failed: " + err.message);
+    }
+  };
+
+  // ==================
+  // Chat Button
+  // ==================
+  const handleChatPress = () => {
+    if (Platform.OS === "web") {
+      const baseUrl =
+        "https://customerconnect.teams.usercontent.microsoft/customer-service-chatbot";
+      const userId = `weels-${Date.now()}`;
+      const displayName = "Customer Web User";
+
+      const params = new URLSearchParams({
+        environmentId: "b91c786b-4896-eb96-9d67-d2725892a91b",
+        displayName,
+        userId,
+        conversationTitle: displayName,
+        context: JSON.stringify({
+          source: "weels-web",
+          platform: "web",
+          timestamp: new Date().toISOString(),
+        }),
+      });
+
+      const chatUrl = `${baseUrl}?${params.toString()}`;
+
+      const features =
+        "width=500,height=700,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no";
+      window.open(chatUrl, "_blank", features);
+    } else {
+      // For mobile, you might want to handle differently
+      alert("Chat feature not available on mobile yet");
+    }
+  };
+
+  // ==================
+  // Layouts
+  // ==================
+  if (Platform.OS === "web") {
     return (
       <View style={styles.pageContainer}>
         <Layout>
@@ -157,6 +289,113 @@ ${formData.name}
                 Our team is here to help you with any questions or issues you
                 may have.
               </Text>
+
+              {!showForm ? (
+                // Initial buttons
+                <View style={styles.buttonContainer}>
+                  <CustomButton
+                    title="Chat"
+                    onPress={handleChatPress}
+                    icon="chatbubble-ellipses"
+                    style={styles.supportButton}
+                  />
+                  <CustomButton
+                    title="Email"
+                    onPress={handleEmailPress}
+                    icon="mail"
+                    style={styles.supportButton}
+                  />
+                </View>
+              ) : (
+                // Form fields and submit button
+                <>
+                  <View style={styles.formContainer}>
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Your Name"
+                      value={formData.name}
+                      onChangeText={(text) => handleChange("name", text)}
+                      placeholderTextColor="#999"
+                    />
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Your Email"
+                      value={formData.email}
+                      onChangeText={(text) => handleChange("email", text)}
+                      keyboardType="email-address"
+                      autoCapitalize="none"
+                      placeholderTextColor="#999"
+                    />
+                    <TextInput
+                      style={[styles.input, styles.messageInput]}
+                      placeholder="Describe your issue or question..."
+                      value={formData.message}
+                      onChangeText={(text) => handleChange("message", text)}
+                      multiline
+                      numberOfLines={4}
+                      textAlignVertical="top"
+                      placeholderTextColor="#999"
+                    />
+                  </View>
+
+                  {/* Validation Message */}
+                  {!isFormValid() &&
+                    (formData.name !== "" ||
+                      formData.email !== "" ||
+                      formData.message !== "") && (
+                      <View style={styles.validationContainer}>
+                        <Text style={styles.validationText}>
+                          ⚠️ {getValidationMessage()}
+                        </Text>
+                      </View>
+                    )}
+
+                  <View style={styles.submitContainer}>
+                    <CustomButton
+                      title="Back"
+                      onPress={() => setShowForm(false)}
+                      icon="arrow-back"
+                      style={styles.backButton}
+                    />
+                    <CustomButton
+                      title="Submit"
+                      onPress={handleSubmitPress}
+                      icon="send"
+                      style={
+                        !isFormValid()
+                          ? [styles.submitButton, styles.disabledButton]
+                          : styles.submitButton
+                      }
+                      disabled={!isFormValid()}
+                    />
+                  </View>
+                </>
+              )}
+            </View>
+          </View>
+        </Layout>
+      </View>
+    );
+  }
+
+  // Mobile app layout
+  return (
+    <Layout>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <Text style={styles.pageTitle}>SUPPORT</Text>
+          </View>
+
+          <View style={styles.content}>
+            <Text style={styles.title}>How may we help you?</Text>
+            <Text style={styles.description}>
+              Our team is here to help you with any questions or issues you may
+              have.
+            </Text>
+
+            {!showForm ? (
+              // Initial buttons
               <View style={styles.buttonContainer}>
                 <CustomButton
                   title="Chat"
@@ -171,45 +410,71 @@ ${formData.name}
                   style={styles.supportButton}
                 />
               </View>
-            </View>
-          </View>
-        </Layout>
+            ) : (
+              // Form fields and submit button
+              <>
+                <View style={styles.formContainer}>
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Your Name"
+                    value={formData.name}
+                    onChangeText={(text) => handleChange("name", text)}
+                    placeholderTextColor="#999"
+                  />
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Your Email"
+                    value={formData.email}
+                    onChangeText={(text) => handleChange("email", text)}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    placeholderTextColor="#999"
+                  />
+                  <TextInput
+                    style={[styles.input, styles.messageInput]}
+                    placeholder="Describe your issue or question..."
+                    value={formData.message}
+                    onChangeText={(text) => handleChange("message", text)}
+                    multiline
+                    numberOfLines={4}
+                    textAlignVertical="top"
+                    placeholderTextColor="#999"
+                  />
+                </View>
 
-        {/* Chat opens directly in popup window */}
-      </View>
-    );
-  }
+                {/* Validation Message */}
+                {!isFormValid() &&
+                  (formData.name !== "" ||
+                    formData.email !== "" ||
+                    formData.message !== "") && (
+                    <View style={styles.validationContainer}>
+                      <Text style={styles.validationText}>
+                        ⚠️ {getValidationMessage()}
+                      </Text>
+                    </View>
+                  )}
 
-  // Mobile app layout (native app)
-  return (
-    <Layout>
-      {/* <FooterNavigation activePage={"/support"} /> */}
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.container}>
-          <View style={styles.header}>
-            <Text style={styles.pageTitle}>SUPPORT</Text>
-          </View>
-
-          <View style={styles.content}>
-            <Text style={styles.title}>How may we help you?</Text>
-            <Text style={styles.description}>
-              Our team is here to help you with any questions or issues you may
-              have.
-            </Text>
-            <View style={styles.buttonContainer}>
-              <CustomButton
-                title="Chat"
-                onPress={handleChatPress}
-                icon="chatbubble-ellipses"
-                style={styles.supportButton}
-              />
-              <CustomButton
-                title="Email"
-                onPress={handleEmailPress}
-                icon="mail"
-                style={styles.supportButton}
-              />
-            </View>
+                <View style={styles.submitContainer}>
+                  <CustomButton
+                    title="Back"
+                    onPress={() => setShowForm(false)}
+                    icon="arrow-back"
+                    style={styles.backButton}
+                  />
+                  <CustomButton
+                    title="Submit"
+                    onPress={handleSubmitPress}
+                    icon="send"
+                    style={
+                      !isFormValid()
+                        ? [styles.submitButton, styles.disabledButton]
+                        : styles.submitButton
+                    }
+                    disabled={!isFormValid()}
+                  />
+                </View>
+              </>
+            )}
           </View>
         </View>
       </ScrollView>
@@ -247,7 +512,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32,
     paddingVertical: 80,
     marginBottom: 70,
-    marginTop: -50, // Reduced negative margin for better balance
+    marginTop: -50,
   },
   title: {
     fontSize: 22,
@@ -255,7 +520,7 @@ const styles = StyleSheet.create({
     color: "#1a1a1a",
     textAlign: "center",
     lineHeight: 28,
-    marginBottom: 48, // Increased space below title
+    marginBottom: 48,
   },
   description: {
     fontSize: 16,
@@ -263,14 +528,64 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 24,
     paddingHorizontal: 20,
-    marginBottom: 64, // Increased space below description
+    marginBottom: 32,
+  },
+  formContainer: {
+    width: "100%",
+    maxWidth: 500,
+    marginBottom: 32,
+    paddingHorizontal: Platform.OS === "web" ? 0 : 16,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ddd",
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    fontSize: 16,
+    backgroundColor: "#fff",
+    marginBottom: 16,
+    color: "#333",
+    ...(Platform.OS === "web" && {
+      outlineStyle: "none",
+      // Remove default web input styling
+    }),
+  },
+  messageInput: {
+    height: 120,
+    paddingTop: 12,
+  },
+  validationContainer: {
+    marginBottom: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    backgroundColor: "#fff3cd",
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: "#ffeaa7",
+    maxWidth: 500,
+    width: "100%",
+  },
+  validationText: {
+    color: "#856404",
+    fontSize: 14,
+    textAlign: "center",
+    fontWeight: "500",
   },
   buttonContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
     width: "100%",
     maxWidth: 400,
-    gap: 24, // Increase gap between buttons
+    gap: 24,
+  },
+  submitContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "100%",
+    maxWidth: 400,
+    gap: 16,
+    marginTop: 8,
   },
   supportButton: {
     flex: 1,
@@ -283,6 +598,32 @@ const styles = StyleSheet.create({
     backgroundColor: "#2C4EEE",
     minWidth: 120,
     minHeight: 48,
+  },
+  backButton: {
+    flex: 0.4,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    backgroundColor: "#2C4EEE",
+    minHeight: 48,
+  },
+  submitButton: {
+    flex: 0.6,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    backgroundColor: "#2C4EEE",
+    minHeight: 48,
+  },
+  disabledButton: {
+    backgroundColor: "#cccccc",
+    opacity: 0.6,
   },
   buttonText: {
     color: "#fff",

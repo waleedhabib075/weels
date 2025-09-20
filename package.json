@@ -17,6 +17,7 @@
     "preset": "jest-expo"
   },
   "dependencies": {
+    "@azure/msal-browser": "^4.23.0",
     "@expo-google-fonts/montserrat": "^0.2.3",
     "@expo/html-elements": "^0.11.2",
     "@expo/vector-icons": "^14.0.2",
@@ -62,6 +63,7 @@
     "react-native-gifted-chat": "^2.8.1",
     "react-native-heroicons": "^4.0.0",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",
+    "react-native-msal": "^4.0.4",
     "react-native-paper": "^5.14.5",
     "react-native-reanimated": "~3.16.1",
     "react-native-reanimated-carousel": "^4.0.2",
