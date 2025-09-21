@@ -279,43 +279,50 @@ export default function Support() {
       <View style={styles.pageContainer}>
         <Layout>
           <View style={styles.container}>
-            <View style={styles.header}>
-              <Text style={styles.pageTitle}>SUPPORT</Text>
-            </View>
+            {!showForm && (
+              <View style={styles.header}>
+                <Text style={styles.pageTitle}>SUPPORT</Text>
+              </View>
+            )}
 
             <View style={styles.content}>
-              <Text style={styles.title}>How may we help you?</Text>
-              <Text style={styles.description}>
-                Our team is here to help you with any questions or issues you
-                may have.
-              </Text>
-
               {!showForm ? (
-                // Initial buttons
-                <View style={styles.buttonContainer}>
-                  <CustomButton
-                    title="Chat"
-                    onPress={handleChatPress}
-                    icon="chatbubble-ellipses"
-                    style={styles.supportButton}
-                  />
-                  <CustomButton
-                    title="Email"
-                    onPress={handleEmailPress}
-                    icon="mail"
-                    style={styles.supportButton}
-                  />
-                </View>
-              ) : (
-                // Form fields and submit button
                 <>
+                  <Text style={styles.title}>How may we help you?</Text>
+                  <Text style={styles.description}>
+                    Our team is here to help you with any questions or issues
+                    you may have.
+                  </Text>
+
+                  {/* Initial buttons */}
+                  <View style={styles.buttonContainer}>
+                    <CustomButton
+                      title="Chat"
+                      onPress={handleChatPress}
+                      icon="chatbubble-ellipses"
+                      style={styles.supportButton}
+                    />
+                    <CustomButton
+                      title="Email"
+                      onPress={handleEmailPress}
+                      icon="mail"
+                      style={styles.supportButton}
+                    />
+                  </View>
+                </>
+              ) : (
+                <View style={styles.emailFormLayout}>
+                  {/* Email Form Title */}
+                  <Text style={styles.formTitle}>EMAIL</Text>
+
+                  {/* Form fields only */}
                   <View style={styles.formContainer}>
                     <TextInput
                       style={styles.input}
                       placeholder="Your Name"
                       value={formData.name}
                       onChangeText={(text) => handleChange("name", text)}
-                      placeholderTextColor="#999"
+                      placeholderTextColor="#666"
                     />
                     <TextInput
                       style={styles.input}
@@ -324,7 +331,7 @@ export default function Support() {
                       onChangeText={(text) => handleChange("email", text)}
                       keyboardType="email-address"
                       autoCapitalize="none"
-                      placeholderTextColor="#999"
+                      placeholderTextColor="#666"
                     />
                     <TextInput
                       style={[styles.input, styles.messageInput]}
@@ -334,7 +341,7 @@ export default function Support() {
                       multiline
                       numberOfLines={4}
                       textAlignVertical="top"
-                      placeholderTextColor="#999"
+                      placeholderTextColor="#666"
                     />
                   </View>
 
@@ -350,17 +357,12 @@ export default function Support() {
                       </View>
                     )}
 
-                  <View style={styles.submitContainer}>
-                    <CustomButton
-                      title="Back"
-                      onPress={() => setShowForm(false)}
-                      icon="arrow-back"
-                      style={styles.backButton}
-                    />
+                  {/* Single Submit Button */}
+                  <View style={styles.singleButtonContainer}>
                     <CustomButton
                       title="Submit"
                       onPress={handleSubmitPress}
-                      icon="send"
+                      icon="mail"
                       style={
                         !isFormValid()
                           ? [styles.submitButton, styles.disabledButton]
@@ -369,7 +371,7 @@ export default function Support() {
                       disabled={!isFormValid()}
                     />
                   </View>
-                </>
+                </View>
               )}
             </View>
           </View>
@@ -383,43 +385,50 @@ export default function Support() {
     <Layout>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.container}>
-          <View style={styles.header}>
-            <Text style={styles.pageTitle}>SUPPORT</Text>
-          </View>
+          {!showForm && (
+            <View style={styles.header}>
+              <Text style={styles.pageTitle}>SUPPORT</Text>
+            </View>
+          )}
 
           <View style={styles.content}>
-            <Text style={styles.title}>How may we help you?</Text>
-            <Text style={styles.description}>
-              Our team is here to help you with any questions or issues you may
-              have.
-            </Text>
-
             {!showForm ? (
-              // Initial buttons
-              <View style={styles.buttonContainer}>
-                <CustomButton
-                  title="Chat"
-                  onPress={handleChatPress}
-                  icon="chatbubble-ellipses"
-                  style={styles.supportButton}
-                />
-                <CustomButton
-                  title="Email"
-                  onPress={handleEmailPress}
-                  icon="mail"
-                  style={styles.supportButton}
-                />
-              </View>
-            ) : (
-              // Form fields and submit button
               <>
+                <Text style={styles.title}>How may we help you?</Text>
+                <Text style={styles.description}>
+                  Our team is here to help you with any questions or issues you
+                  may have.
+                </Text>
+
+                {/* Initial buttons */}
+                <View style={styles.buttonContainer}>
+                  <CustomButton
+                    title="Chat"
+                    onPress={handleChatPress}
+                    icon="chatbubble-ellipses"
+                    style={styles.supportButton}
+                  />
+                  <CustomButton
+                    title="Email"
+                    onPress={handleEmailPress}
+                    icon="mail"
+                    style={styles.supportButton}
+                  />
+                </View>
+              </>
+            ) : (
+              <View style={styles.emailFormLayout}>
+                {/* Email Form Title */}
+                <Text style={styles.formTitle}>EMAIL</Text>
+
+                {/* Form fields only */}
                 <View style={styles.formContainer}>
                   <TextInput
                     style={styles.input}
                     placeholder="Your Name"
                     value={formData.name}
                     onChangeText={(text) => handleChange("name", text)}
-                    placeholderTextColor="#999"
+                    placeholderTextColor="#666"
                   />
                   <TextInput
                     style={styles.input}
@@ -428,7 +437,7 @@ export default function Support() {
                     onChangeText={(text) => handleChange("email", text)}
                     keyboardType="email-address"
                     autoCapitalize="none"
-                    placeholderTextColor="#999"
+                    placeholderTextColor="#666"
                   />
                   <TextInput
                     style={[styles.input, styles.messageInput]}
@@ -438,7 +447,7 @@ export default function Support() {
                     multiline
                     numberOfLines={4}
                     textAlignVertical="top"
-                    placeholderTextColor="#999"
+                    placeholderTextColor="#666"
                   />
                 </View>
 
@@ -454,17 +463,12 @@ export default function Support() {
                     </View>
                   )}
 
-                <View style={styles.submitContainer}>
-                  <CustomButton
-                    title="Back"
-                    onPress={() => setShowForm(false)}
-                    icon="arrow-back"
-                    style={styles.backButton}
-                  />
+                {/* Single Submit Button */}
+                <View style={styles.singleButtonContainer}>
                   <CustomButton
                     title="Submit"
                     onPress={handleSubmitPress}
-                    icon="send"
+                    icon="mail"
                     style={
                       !isFormValid()
                         ? [styles.submitButton, styles.disabledButton]
@@ -473,7 +477,7 @@ export default function Support() {
                     disabled={!isFormValid()}
                   />
                 </View>
-              </>
+              </View>
             )}
           </View>
         </View>
@@ -510,9 +514,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 32,
-    paddingVertical: 80,
+    paddingVertical: 40,
     marginBottom: 70,
-    marginTop: -50,
+    marginTop: 40,
+  },
+  emailFormLayout: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    width: "100%",
+    paddingVertical: 20,
+    marginTop: 60,
   },
   title: {
     fontSize: 22,
@@ -520,7 +532,7 @@ const styles = StyleSheet.create({
     color: "#1a1a1a",
     textAlign: "center",
     lineHeight: 28,
-    marginBottom: 48,
+    marginBottom: 24,
   },
   description: {
     fontSize: 16,
@@ -528,17 +540,17 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 24,
     paddingHorizontal: 20,
-    marginBottom: 32,
+    marginBottom: 48,
   },
   formContainer: {
     width: "100%",
     maxWidth: 500,
-    marginBottom: 32,
+    marginBottom: 24,
     paddingHorizontal: Platform.OS === "web" ? 0 : 16,
   },
   input: {
-    borderWidth: 1,
-    borderColor: "#ddd",
+    borderWidth: 2,
+    borderColor: "#333",
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -554,6 +566,19 @@ const styles = StyleSheet.create({
   messageInput: {
     height: 120,
     paddingTop: 12,
+  },
+  formTitle: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#2C4EEE",
+    textAlign: "center",
+    marginBottom: 48,
+  },
+  singleButtonContainer: {
+    alignItems: "center",
+    width: "100%",
+    maxWidth: 200,
+    marginTop: 24,
   },
   validationContainer: {
     marginBottom: 16,
@@ -611,7 +636,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
   },
   submitButton: {
-    flex: 0.6,
+    width: "100%",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
