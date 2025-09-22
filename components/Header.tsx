@@ -32,49 +32,49 @@ export default function Header() {
   const logoWidth = isVerySmall
     ? 70
     : isSmall
-    ? 80
-    : isMedium
-    ? 90
-    : isDesktop
-    ? 100
-    : 90;
+      ? 80
+      : isMedium
+        ? 90
+        : isDesktop
+          ? 100
+          : 90;
   const logoHeight = isVerySmall
     ? 70
     : isSmall
-    ? 80
-    : isMedium
-    ? 90
-    : isDesktop
-    ? 100
-    : 90;
+      ? 80
+      : isMedium
+        ? 90
+        : isDesktop
+          ? 100
+          : 90;
 
   const fontSize = isVerySmall
     ? 6
     : isSmall
-    ? 7
-    : isMedium
-    ? 10
-    : isDesktop
-    ? 14
-    : 12;
+      ? 7
+      : isMedium
+        ? 10
+        : isDesktop
+          ? 14
+          : 12;
   const buttonMinWidth = isVerySmall
     ? 80
     : isSmall
-    ? 100
-    : isMedium
-    ? 120
-    : isDesktop
-    ? 200
-    : 180;
+      ? 100
+      : isMedium
+        ? 120
+        : isDesktop
+          ? 200
+          : 180;
   const buttonPadding = isVerySmall
     ? { paddingVertical: 2, paddingHorizontal: 4 }
     : isSmall
-    ? { paddingVertical: 3, paddingHorizontal: 6 }
-    : isMedium
-    ? { paddingVertical: 4, paddingHorizontal: 8 }
-    : isDesktop
-    ? { paddingVertical: 8, paddingHorizontal: 14 }
-    : { paddingVertical: 6, paddingHorizontal: 10 };
+      ? { paddingVertical: 3, paddingHorizontal: 6 }
+      : isMedium
+        ? { paddingVertical: 4, paddingHorizontal: 8 }
+        : isDesktop
+          ? { paddingVertical: 8, paddingHorizontal: 14 }
+          : { paddingVertical: 6, paddingHorizontal: 10 };
 
   const navigateHome = () => {
     if (Platform.OS === "web") {
@@ -148,8 +148,8 @@ export default function Header() {
               {isVerySmall
                 ? "ACCESS"
                 : isSmall
-                ? "APP ACCESS"
-                : "EARLY APP ACCESS"}
+                  ? "APP ACCESS"
+                  : "EARLY APP ACCESS"}
             </Text>
           </Pressable>
         </View>
@@ -229,7 +229,7 @@ export default function Header() {
               pathname === "/search" && styles.activeNavText,
             ]}
           >
-            Support
+            Search
           </Text>
         </Pressable>
 

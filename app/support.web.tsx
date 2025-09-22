@@ -285,14 +285,22 @@ export default function Support() {
               </View>
             )}
 
+            {showForm && (
+              <View style={styles.header}>
+                <Text style={styles.pageTitle}>EMAIL</Text>
+              </View>
+            )}
+
             <View style={styles.content}>
               {!showForm ? (
                 <>
-                  <Text style={styles.title}>How may we help you?</Text>
-                  <Text style={styles.description}>
-                    Our team is here to help you with any questions or issues
-                    you may have.
-                  </Text>
+                  <View style={styles.titleContainer}>
+                    <Text style={styles.title}>How may we help you?</Text>
+                    <Text style={styles.description}>
+                      Our team is here to help you with any questions or issues
+                      you may have.
+                    </Text>
+                  </View>
 
                   {/* Initial buttons */}
                   <View style={styles.buttonContainer}>
@@ -311,11 +319,8 @@ export default function Support() {
                   </View>
                 </>
               ) : (
-                <View style={styles.emailFormLayout}>
-                  {/* Email Form Title */}
-                  <Text style={styles.formTitle}>EMAIL</Text>
-
-                  {/* Form fields only */}
+                <View style={styles.formStartPosition}>
+                  {/* Form fields starting from the same position as title */}
                   <View style={styles.formContainer}>
                     <TextInput
                       style={styles.input}
@@ -391,6 +396,12 @@ export default function Support() {
             </View>
           )}
 
+          {showForm && (
+            <View style={styles.header}>
+              <Text style={styles.pageTitle}>EMAIL</Text>
+            </View>
+          )}
+
           <View style={styles.content}>
             {!showForm ? (
               <>
@@ -417,11 +428,8 @@ export default function Support() {
                 </View>
               </>
             ) : (
-              <View style={styles.emailFormLayout}>
-                {/* Email Form Title */}
-                <Text style={styles.formTitle}>EMAIL</Text>
-
-                {/* Form fields only */}
+              <View style={styles.formStartPosition}>
+                {/* Form fields starting from the same position as title */}
                 <View style={styles.formContainer}>
                   <TextInput
                     style={styles.input}
@@ -458,7 +466,7 @@ export default function Support() {
                     formData.message !== "") && (
                     <View style={styles.validationContainer}>
                       <Text style={styles.validationText}>
-                        ⚠️ {getValidationMessage()}
+                        {getValidationMessage()}
                       </Text>
                     </View>
                   )}
@@ -507,7 +515,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#2C4EEE",
     textAlign: "center",
-    marginBottom: 10,
   },
   content: {
     flex: 1,
@@ -519,12 +526,10 @@ const styles = StyleSheet.create({
     marginTop: 40,
   },
   emailFormLayout: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    width: "100%",
-    paddingVertical: 20,
-    marginTop: 60,
+    // Removed - no longer needed
+  },
+  titleContainer: {
+    marginBottom: 60,
   },
   title: {
     fontSize: 22,
@@ -532,7 +537,6 @@ const styles = StyleSheet.create({
     color: "#1a1a1a",
     textAlign: "center",
     lineHeight: 28,
-    marginBottom: 24,
   },
   description: {
     fontSize: 16,
@@ -540,12 +544,17 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 24,
     paddingHorizontal: 20,
-    marginBottom: 48,
+    marginBottom: 24,
+  },
+  formStartPosition: {
+    width: "100%",
+    alignItems: "center",
+    // This will make the form start from the same vertical position as the title
   },
   formContainer: {
     width: "100%",
     maxWidth: 500,
-    marginBottom: 24,
+    top: -64,
     paddingHorizontal: Platform.OS === "web" ? 0 : 16,
   },
   input: {
@@ -556,7 +565,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
     backgroundColor: "#fff",
-    marginBottom: 16,
+    marginBottom: 24,
     color: "#333",
     ...(Platform.OS === "web" && {
       outlineStyle: "none",
@@ -568,20 +577,16 @@ const styles = StyleSheet.create({
     paddingTop: 12,
   },
   formTitle: {
-    fontSize: 28,
-    fontWeight: "bold",
-    color: "#2C4EEE",
-    textAlign: "center",
-    marginBottom: 48,
+    // Removed - no longer needed since title is now in header
   },
   singleButtonContainer: {
     alignItems: "center",
     width: "100%",
     maxWidth: 200,
-    marginTop: 24,
+    top: -34,
   },
   validationContainer: {
-    marginBottom: 16,
+    marginBottom: 24,
     paddingHorizontal: 16,
     paddingVertical: 8,
     backgroundColor: "#fff3cd",
@@ -603,6 +608,7 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 400,
     gap: 24,
+    marginTop: 24,
   },
   submitContainer: {
     flexDirection: "row",
@@ -610,7 +616,7 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 400,
     gap: 16,
-    marginTop: 8,
+    // marginTop: 8,
   },
   supportButton: {
     flex: 1,
