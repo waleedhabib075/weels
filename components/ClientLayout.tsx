@@ -1,19 +1,20 @@
-"use client"
-import type React from "react"
-import { View, StyleSheet, ScrollView, Platform } from "react-native"
-import FooterNavigation from "./FooterNavigation"
-import Header from "../components/Header"
-import SocialIcons from "../components/SocialIcons"
-import Footer from "./footer"
-import { useWindowDimensions } from "react-native"
+"use client";
+import type React from "react";
+import { StyleSheet, useWindowDimensions, View } from "react-native";
+import Header from "../components/Header";
+import SocialIcons from "../components/SocialIcons";
+import FooterNavigation from "./FooterNavigation";
 
-export default function ClientLayout({ children }: { children: React.ReactNode }) {
-  const { width } = useWindowDimensions()
+export default function ClientLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { width } = useWindowDimensions();
   // Only consider desktop for screens 1024px and above
-  const isDesktop = width >= 1048
-  const isMobile = width < 768
-  const isTabletOrSmaller = width <= 834
-
+  const isDesktop = width >= 1048;
+  const isMobile = width < 768;
+  const isTabletOrSmaller = width <= 834;
 
   return (
     <View style={styles.container}>
@@ -25,12 +26,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       </View>
 
       {/* Scrollable Content */}
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.scrollInner}>
-          {children}
-          <Footer />
-        </View>
-      </ScrollView>
+
+      <View style={styles.scrollInner}>{children}</View>
 
       {/* Fixed Bottom Navigation - Only on non-desktop */}
       <View style={styles.fixedBottom}>
@@ -40,7 +37,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       {/* Social Intents Chat - Only on web */}
       {/* Chat functionality moved to specific pages */}
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
@@ -71,4 +68,4 @@ const styles = StyleSheet.create({
   scrollInner: {
     flexGrow: 1,
   },
-})
+});
