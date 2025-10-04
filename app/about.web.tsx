@@ -75,7 +75,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     minWidth: 80,
   },
-  section: { padding: 20, backgroundColor: "#fff", alignItems: "center" },
+  section: {
+    padding: 20,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+    top: 100,
+  },
   sectionHeading: {
     fontSize: 30,
     ...getFontStyle("Montserrat", "700"),

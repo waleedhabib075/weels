@@ -1,5 +1,7 @@
 "use client";
 import Layout from "@/components/layout";
+import { Ionicons } from "@expo/vector-icons";
+
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { useMemo } from "react";
@@ -28,6 +30,7 @@ interface Styles {
   buttonContainer: ViewStyle;
   button: ViewStyle;
   buttonText: TextStyle;
+  buttonIcon: ViewStyle;
 }
 
 export default function HomeScreen() {
@@ -47,24 +50,21 @@ export default function HomeScreen() {
         scrollContent: {
           flexGrow: 1,
           width: "100%",
-          paddingBottom: 80,
+          minHeight: height,
         },
         contentWrapper: {
           flex: 1,
           width: "100%",
           padding: width < 640 ? 12 : width < 1024 ? 20 : 32,
-          justifyContent: "flex-start",
+          justifyContent: "space-evenly",
         },
         textSection: {
           width: "100%",
-          paddingTop: isVerySmall
-            ? height * 0.12
-            : isSmallHeight
-              ? height * 0.15
-              : height * 0.18,
-          paddingBottom: isVerySmall ? 8 : 16,
-          alignItems: "center", // ✅ Left aligned
+          alignItems: "center",
           paddingHorizontal: 16,
+          flex: 1,
+          justifyContent: "center",
+          minHeight: height * 0.25,
         },
         titleText: {
           color: "#ffffff",
@@ -93,7 +93,7 @@ export default function HomeScreen() {
                     : isVerySmall
                       ? 22
                       : 24,
-          textAlign: "left", // ✅ Left aligned
+          textAlign: "left",
           textShadowColor: "rgba(0, 0, 0, 0.8)",
           textShadowOffset: { width: 0, height: 2 },
           textShadowRadius: 8,
@@ -103,56 +103,57 @@ export default function HomeScreen() {
           width: "100%",
           alignItems: "center",
           justifyContent: "center",
-          paddingVertical: isVerySmall ? 8 : isSmallHeight ? 12 : 20,
-          marginTop: isVerySmall ? 4 : 8,
+          flex: 1.5,
+          minHeight: height * 0.35,
         },
         carImage: {
           width:
             width >= 1280
-              ? "50%"
+              ? "60%"
               : width >= 1024
-                ? "60%"
+                ? "70%"
                 : width >= 768
-                  ? "70%"
-                  : "85%",
+                  ? "80%"
+                  : "90%",
           height: undefined,
           aspectRatio: 1.5,
-          maxWidth: 600,
-          maxHeight: isVerySmall
-            ? height * 0.25
-            : isSmallHeight
-              ? height * 0.28
-              : height * 0.32,
+          maxWidth: 700,
+          maxHeight: height * 0.35,
+          bottom: height * 0.05,
         },
         buttonContainer: {
           flexDirection: "row",
           justifyContent: "center",
           alignItems: "center",
-          gap: width < 640 ? 15 : 24, // was 10/16 → now 15/24
+          gap: width < 640 ? 15 : 24,
           paddingHorizontal: 20,
-          marginTop: isVerySmall ? 12 : 24, // was 8/16 → now bigger
-          marginBottom: isVerySmall ? 18 : 30, // was 12/20 → now bigger
           flexWrap: "wrap",
           width: "100%",
+          flex: 0.8,
+          minHeight: height * 0.15,
         },
 
         button: {
-          backgroundColor: "#5c40f7", // custom button color
-          paddingVertical: isVerySmall ? 8 : 12,
-          paddingHorizontal: width < 640 ? 14 : 20,
-          borderRadius: 10,
-          minWidth: width < 640 ? 100 : 140,
+          flexDirection: "row",
           alignItems: "center",
           justifyContent: "center",
-          shadowColor: "#000",
-          shadowOpacity: 0.3,
-          shadowRadius: 4,
-          elevation: 3,
+          backgroundColor: "#2C4EEE",
+          paddingHorizontal: 16,
+          borderRadius: 8,
+          minHeight: 45,
+          minWidth: width < 640 ? 110 : 150,
         },
         buttonText: {
           color: "#fff",
-          fontSize: width < 640 ? 14 : 16,
-          fontWeight: "600",
+          fontSize: 16,
+          fontWeight: "500",
+          textAlignVertical: "center",
+          includeFontPadding: false,
+          lineHeight: 20,
+        },
+        buttonIcon: {
+          marginRight: 8,
+          alignSelf: "center",
         },
       }),
     [width, height, isVerySmall, isSmallHeight]
@@ -185,18 +186,27 @@ export default function HomeScreen() {
                 />
               </View>
 
-              {/* ✅ Buttons under text & image */}
               <View style={styles.buttonContainer}>
                 <TouchableOpacity
                   style={styles.button}
                   onPress={() => router.push("/join")}
                 >
+                  <View style={styles.buttonIcon}>
+                    <Ionicons name="mail" size={24} color="white" />
+                  </View>
                   <Text style={styles.buttonText}>Join</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.button}
                   onPress={() => router.push("/about")}
                 >
+                  <View style={styles.buttonIcon}>
+                    <Ionicons
+                      name="information-circle"
+                      size={24}
+                      color="white"
+                    />
+                  </View>
                   <Text style={styles.buttonText}>About</Text>
                 </TouchableOpacity>
               </View>

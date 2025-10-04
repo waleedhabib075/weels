@@ -1,8 +1,9 @@
 "use client";
 import Layout from "@/components/layout";
 import { usePathname } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
+  ActivityIndicator,
   Dimensions,
   Platform,
   ScrollView,
@@ -13,67 +14,6 @@ import {
 } from "react-native";
 import Footer from "../components/footer";
 import CustomButton from "./components/custombutton";
-
-// ==================
-// Import MSAL per platform
-// ==================
-let msalClient: any = null;
-let msalInitialized = false;
-
-const initializeMSAL = async () => {
-  if (msalInitialized) return;
-
-  if (Platform.OS === "web") {
-    // Determine redirect URI based on environment
-    const getRedirectUri = () => {
-      if (typeof window !== "undefined") {
-        const { hostname, protocol, port } = window.location;
-
-        // Development
-        if (hostname === "localhost" || hostname === "127.0.0.1") {
-          return `${protocol}//${hostname}:${port}`;
-        }
-
-        // Production - use the current origin
-        return `${protocol}//${hostname}`;
-      }
-
-      // Fallback
-      return "http://localhost:8081";
-    };
-
-    // Web: use msal-browser
-    const { PublicClientApplication } = require("@azure/msal-browser");
-    msalClient = new PublicClientApplication({
-      auth: {
-        clientId: "dd8a3171-2c00-4634-a456-31f97fe75b1d",
-        authority:
-          "https://login.microsoftonline.com/92b22203-ef86-4ce0-8bb6-1b42b4f9966f",
-        redirectUri: getRedirectUri(), // ✅ Dynamic redirect URI
-      },
-      cache: {
-        cacheLocation: "localStorage",
-        storeAuthStateInCookie: true,
-      },
-    });
-
-    console.log("MSAL Redirect URI:", getRedirectUri()); // Debug log
-
-    // Initialize the client for web
-    await msalClient.initialize();
-  } else {
-    // Mobile: use react-native-msal - NOTE: Different import pattern
-    const { MSALClient } = require("react-native-msal");
-    msalClient = new MSALClient({
-      clientId: "dd8a3171-2c00-4634-a456-31f97fe75b1d",
-      // Add authority for mobile as well if needed
-      authority:
-        "https://login.microsoftonline.com/92b22203-ef86-4ce0-8bb6-1b42b4f9966f",
-    });
-  }
-
-  msalInitialized = true;
-};
 
 export const options = {
   headerShown: false,
@@ -99,14 +39,10 @@ export default function Support() {
     message: "",
   });
   const [showForm, setShowForm] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const pathname = usePathname();
   const isSupportPage = pathname === "/support";
-
-  // Initialize MSAL when component mounts
-  useEffect(() => {
-    initializeMSAL().catch(console.error);
-  }, []);
 
   const handleChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -137,7 +73,7 @@ export default function Support() {
   };
 
   // ==================
-  // Microsoft Graph Email
+  // Email via Backend API (Resend)
   // ==================
   const handleEmailPress = () => {
     setShowForm(true);
@@ -150,91 +86,42 @@ export default function Support() {
       return;
     }
 
+    setIsSubmitting(true);
+
     try {
-      // Ensure MSAL is initialized (should already be done in useEffect)
-      if (!msalInitialized) {
-        await initializeMSAL();
-      }
-
-      let token: string | null = null;
-
-      if (Platform.OS === "web") {
-        // Web login
-        const result = await msalClient.loginPopup({
-          scopes: ["User.Read", "Mail.Send"],
-        });
-        token = result.accessToken;
-      } else {
-        // Mobile login - different method signature
-        const result = await msalClient.acquireToken({
-          scopes: ["User.Read", "Mail.Send"],
-        });
-        token = result.accessToken;
-      }
-
-      if (!token) throw new Error("No access token");
-
-      // Email body - sending from user's email to hello@weels.ai
-      const emailPayload = {
-        message: {
-          subject: `Support Request from ${formData.name}`,
-          body: {
-            contentType: "HTML",
-            content: `
-              <h3>New Support Request</h3>
-              <p><b>Name:</b> ${formData.name}</p>
-              <p><b>Email:</b> ${formData.email}</p>
-              <p><b>Message:</b></p>
-              <p>${formData.message.replace(/\n/g, "<br>")}</p>
-              <hr>
-              <p><small>Submitted on: ${new Date().toLocaleString()}</small></p>
-            `,
-          },
-          toRecipients: [
-            {
-              emailAddress: {
-                address: "hello@weels.ai",
-              },
-            },
-          ],
-          replyTo: [
-            {
-              emailAddress: {
-                address: formData.email,
-                name: formData.name,
-              },
-            },
-          ],
+      // Call your backend API
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-        saveToSentItems: true,
-      };
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
 
-      // Send via Microsoft Graph
-      const response = await fetch(
-        "https://graph.microsoft.com/v1.0/me/sendMail",
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(emailPayload),
-        }
-      );
+      const data = await response.json();
 
       if (response.ok) {
         alert(
           "✅ Support request sent successfully! We'll get back to you soon."
         );
+        // Reset form
         setFormData({ name: "", email: "", message: "" });
         setShowForm(false);
       } else {
-        const error = await response.text();
-        alert("❌ Failed to send support request: " + error);
+        alert(
+          "❌ Failed to send support request: " +
+            (data.error || "Unknown error")
+        );
       }
     } catch (err: any) {
-      console.error(err);
-      alert("❌ Sign in or email failed: " + err.message);
+      console.error("Email error:", err);
+      alert("❌ Failed to send email: " + err.message);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -328,6 +215,7 @@ export default function Support() {
                       value={formData.name}
                       onChangeText={(text) => handleChange("name", text)}
                       placeholderTextColor="#666"
+                      editable={!isSubmitting}
                     />
                     <TextInput
                       style={styles.input}
@@ -337,6 +225,7 @@ export default function Support() {
                       keyboardType="email-address"
                       autoCapitalize="none"
                       placeholderTextColor="#666"
+                      editable={!isSubmitting}
                     />
                     <TextInput
                       style={[styles.input, styles.messageInput]}
@@ -347,6 +236,7 @@ export default function Support() {
                       numberOfLines={4}
                       textAlignVertical="top"
                       placeholderTextColor="#666"
+                      editable={!isSubmitting}
                     />
                   </View>
 
@@ -365,16 +255,23 @@ export default function Support() {
                   {/* Single Submit Button */}
                   <View style={styles.singleButtonContainer}>
                     <CustomButton
-                      title="Submit"
+                      title={isSubmitting ? "Sending..." : "Submit"}
                       onPress={handleSubmitPress}
                       icon="mail"
                       style={
-                        !isFormValid()
+                        !isFormValid() || isSubmitting
                           ? [styles.submitButton, styles.disabledButton]
                           : styles.submitButton
                       }
-                      disabled={!isFormValid()}
+                      disabled={!isFormValid() || isSubmitting}
                     />
+                    {isSubmitting && (
+                      <ActivityIndicator
+                        size="small"
+                        color="#2C4EEE"
+                        style={styles.loader}
+                      />
+                    )}
                   </View>
                 </View>
               )}
@@ -437,6 +334,7 @@ export default function Support() {
                     value={formData.name}
                     onChangeText={(text) => handleChange("name", text)}
                     placeholderTextColor="#666"
+                    editable={!isSubmitting}
                   />
                   <TextInput
                     style={styles.input}
@@ -446,6 +344,7 @@ export default function Support() {
                     keyboardType="email-address"
                     autoCapitalize="none"
                     placeholderTextColor="#666"
+                    editable={!isSubmitting}
                   />
                   <TextInput
                     style={[styles.input, styles.messageInput]}
@@ -456,6 +355,7 @@ export default function Support() {
                     numberOfLines={4}
                     textAlignVertical="top"
                     placeholderTextColor="#666"
+                    editable={!isSubmitting}
                   />
                 </View>
 
@@ -466,7 +366,7 @@ export default function Support() {
                     formData.message !== "") && (
                     <View style={styles.validationContainer}>
                       <Text style={styles.validationText}>
-                        {getValidationMessage()}
+                        ⚠️ {getValidationMessage()}
                       </Text>
                     </View>
                   )}
@@ -474,16 +374,23 @@ export default function Support() {
                 {/* Single Submit Button */}
                 <View style={styles.singleButtonContainer}>
                   <CustomButton
-                    title="Submit"
+                    title={isSubmitting ? "Sending..." : "Submit"}
                     onPress={handleSubmitPress}
                     icon="mail"
                     style={
-                      !isFormValid()
+                      !isFormValid() || isSubmitting
                         ? [styles.submitButton, styles.disabledButton]
                         : styles.submitButton
                     }
-                    disabled={!isFormValid()}
+                    disabled={!isFormValid() || isSubmitting}
                   />
+                  {isSubmitting && (
+                    <ActivityIndicator
+                      size="small"
+                      color="#2C4EEE"
+                      style={styles.loader}
+                    />
+                  )}
                 </View>
               </View>
             )}
@@ -525,9 +432,6 @@ const styles = StyleSheet.create({
     marginBottom: 70,
     marginTop: 40,
   },
-  emailFormLayout: {
-    // Removed - no longer needed
-  },
   titleContainer: {
     marginBottom: 60,
   },
@@ -549,7 +453,6 @@ const styles = StyleSheet.create({
   formStartPosition: {
     width: "100%",
     alignItems: "center",
-    // This will make the form start from the same vertical position as the title
   },
   formContainer: {
     width: "100%",
@@ -569,15 +472,11 @@ const styles = StyleSheet.create({
     color: "#333",
     ...(Platform.OS === "web" && {
       outlineStyle: "none",
-      // Remove default web input styling
     }),
   },
   messageInput: {
     height: 120,
     paddingTop: 12,
-  },
-  formTitle: {
-    // Removed - no longer needed since title is now in header
   },
   singleButtonContainer: {
     alignItems: "center",
@@ -610,14 +509,6 @@ const styles = StyleSheet.create({
     gap: 24,
     marginTop: 24,
   },
-  submitContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    width: "100%",
-    maxWidth: 400,
-    gap: 16,
-    // marginTop: 8,
-  },
   supportButton: {
     flex: 1,
     flexDirection: "row",
@@ -628,17 +519,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: "#2C4EEE",
     minWidth: 120,
-    minHeight: 48,
-  },
-  backButton: {
-    flex: 0.4,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    backgroundColor: "#2C4EEE",
     minHeight: 48,
   },
   submitButton: {
@@ -656,10 +536,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#cccccc",
     opacity: 0.6,
   },
-  buttonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
+  loader: {
+    marginTop: 12,
   },
   scrollContent: {
     flexGrow: 1,

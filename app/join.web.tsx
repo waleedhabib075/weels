@@ -1,5 +1,6 @@
 "use client";
 import Layout from "@/components/layout";
+import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
@@ -12,7 +13,6 @@ import {
 } from "react-native";
 import { getSupabaseClient } from "../config/supabase";
 import { getFontStyle } from "../utils/fontHelper";
-import CustomButton from "./components/custombutton";
 
 export default function JoinScreen() {
   const router = useRouter();
@@ -64,14 +64,20 @@ export default function JoinScreen() {
   return (
     <Layout>
       <View style={styles.container}>
-        <View style={styles.backButtonContainer}>
-          <CustomButton
-            title="Back"
-            onPress={() => router.push("/")}
-            icon="arrow-back"
+        {/* <View style={styles.backButtonContainer}>
+          <TouchableOpacity
             style={styles.backButton}
-          />
-        </View>
+            onPress={() => router.push("/")}
+          >
+            <Ionicons
+              name="arrow-back"
+              size={20}
+              color="#fff"
+              style={styles.buttonIcon}
+            />
+            <Text style={styles.buttonText}>Back</Text>
+          </TouchableOpacity>
+        </View> */}
 
         <View style={styles.section}>
           <Text style={styles.heading}>JOIN OUR MAILING LIST</Text>
@@ -108,18 +114,24 @@ export default function JoinScreen() {
 
             {isSubscribing ? (
               <TouchableOpacity
-                style={[styles.button, styles.disabled]}
+                style={[styles.submitButton, styles.disabled]}
                 disabled
               >
                 <ActivityIndicator color="#fff" />
               </TouchableOpacity>
             ) : (
-              <CustomButton
-                title="Submit"
+              <TouchableOpacity
+                style={styles.submitButton}
                 onPress={handleSubscribe}
-                icon="mail"
-                style={styles.button}
-              />
+              >
+                <Ionicons
+                  name="mail"
+                  size={20}
+                  color="#fff"
+                  style={styles.buttonIcon}
+                />
+                <Text style={styles.buttonText}>Submit</Text>
+              </TouchableOpacity>
             )}
           </View>
         </View>
@@ -130,52 +142,92 @@ export default function JoinScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1, // ✅ full height
+    flex: 1,
     backgroundColor: "#fff",
   },
   backButtonContainer: {
     position: "absolute",
-    top: 20,
+    top: 100,
     left: 20,
     zIndex: 100,
   },
   backButton: {
-    paddingVertical: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#2C4EEE",
     paddingHorizontal: 16,
-    minWidth: 80,
+    borderRadius: 8,
+    minHeight: 45,
+    minWidth: 110,
   },
   section: {
-    flex: 1, // ✅ take available height
-    justifyContent: "center", // centers vertically
+    flex: 1,
+    justifyContent: "center",
     alignItems: "center",
-    padding: 20,
+    padding: 40,
     backgroundColor: "#fff",
+    paddingVertical: 60,
   },
   heading: {
     fontSize: 30,
     ...getFontStyle("Montserrat", "700"),
     color: "#2C4EEE",
-    marginBottom: 18,
+    marginBottom: 32,
     textAlign: "center",
   },
-  subtext: { fontSize: 16, marginBottom: 18, textAlign: "center" },
-  formContainer: { width: "100%", maxWidth: 500, gap: 16 },
+  subtext: {
+    fontSize: 16,
+    marginBottom: 48,
+    textAlign: "center",
+    lineHeight: 24,
+  },
+  formContainer: {
+    width: "100%",
+    maxWidth: 500,
+    gap: 24,
+  },
   input: {
     borderWidth: 1,
     borderColor: "#ccc",
     borderRadius: 6,
-    padding: 12,
+    padding: 16,
     fontSize: 16,
-    marginBottom: 12,
+    marginBottom: 20,
   },
-  button: {
-    alignSelf: "center",
-    width: "50%",
-    paddingVertical: 12,
+  submitButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     backgroundColor: "#2C4EEE",
+    paddingHorizontal: 16,
     borderRadius: 8,
+    minHeight: 45,
+    minWidth: 150,
+    alignSelf: "center",
+    marginTop: 12,
   },
-  disabled: { backgroundColor: "#93c5fd" },
-  success: { color: "green", marginBottom: 10 },
-  error: { color: "red", marginBottom: 10 },
+  buttonIcon: {
+    marginRight: 8,
+    alignSelf: "center",
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "500",
+    textAlignVertical: "center",
+    includeFontPadding: false,
+    lineHeight: 20,
+  },
+  disabled: {
+    backgroundColor: "#93c5fd",
+  },
+  success: {
+    color: "green",
+    marginBottom: 10,
+  },
+  error: {
+    color: "red",
+    marginBottom: 10,
+  },
 });
