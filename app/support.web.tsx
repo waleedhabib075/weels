@@ -4,6 +4,7 @@ import { usePathname } from "expo-router";
 import { useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   Dimensions,
   Platform,
   ScrollView,
@@ -17,6 +18,11 @@ import CustomButton from "./components/custombutton";
 
 export const options = {
   headerShown: false,
+};
+
+// Backend API Configuration
+const API_CONFIG = {
+  endpoint: process.env.EXPO_PUBLIC_API_ENDPOINT || 'https://weels-app-email.azurewebsites.net/api/app_email',
 };
 
 // Get device dimensions
@@ -72,9 +78,39 @@ export default function Support() {
     return "";
   };
 
+  // Show alert helper for cross-platform
+  const showAlert = (title: string, message: string) => {
+    if (Platform.OS === "web") {
+      alert(`${title}\n\n${message}`);
+    } else {
+      Alert.alert(title, message);
+    }
+  };
+
   // ==================
-  // Email via Backend API (Resend)
+  // Send Email via Backend API
   // ==================
+  const sendEmailViaBackend = async () => {
+    const response = await fetch(API_CONFIG.endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `Server Error: ${response.status}`);
+    }
+
+    return response.json();
+  };
+
   const handleEmailPress = () => {
     setShowForm(true);
   };
@@ -82,44 +118,26 @@ export default function Support() {
   const handleSubmitPress = async () => {
     // Check form validation before proceeding
     if (!isFormValid()) {
-      alert("⚠️ " + getValidationMessage());
+      showAlert("Validation Error", "⚠️ " + getValidationMessage());
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-      // Call your backend API
-      const response = await fetch("/api/send-email", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        alert(
-          "✅ Support request sent successfully! We'll get back to you soon."
-        );
-        // Reset form
-        setFormData({ name: "", email: "", message: "" });
-        setShowForm(false);
-      } else {
-        alert(
-          "❌ Failed to send support request: " +
-            (data.error || "Unknown error")
-        );
-      }
-    } catch (err: any) {
+      await sendEmailViaBackend();
+      
+      showAlert(
+        "Success",
+        "✅ Support request sent successfully! We'll get back to you soon."
+      );
+      
+      // Clear form but keep it visible (removed reset/hide)
+      setFormData({ name: "", email: "", message: "" });
+    } catch (err) {
       console.error("Email error:", err);
-      alert("❌ Failed to send email: " + err.message);
+      const errorMessage = err instanceof Error ? err.message : "Network error";
+      showAlert("Error", "❌ Failed to send email: " + errorMessage);
     } finally {
       setIsSubmitting(false);
     }
@@ -153,8 +171,7 @@ export default function Support() {
         "width=500,height=700,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no";
       window.open(chatUrl, "_blank", features);
     } else {
-      // For mobile, you might want to handle differently
-      alert("Chat feature not available on mobile yet");
+      showAlert("Info", "Chat feature not available on mobile yet");
     }
   };
 
@@ -471,7 +488,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
     color: "#333",
     ...(Platform.OS === "web" && {
-      outlineStyle: "none",
+      outlineStyle: "none" as any,
     }),
   },
   messageInput: {
