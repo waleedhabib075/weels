@@ -20,8 +20,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-foreground.png",
         "backgroundColor": "#ffffff"
-      },
-      "package": "com.waleedg.weels"
+      }
     },
     "web": {
       "bundler": "metro",
@@ -47,7 +46,7 @@
         "origin": false
       },
       "eas": {
-        "projectId": "2a475dda-5fe0-47bb-937e-69848d3e4926"
+        "projectId": "a8a3d55c-1043-4b3e-bf14-82526bf79189"
       }
     }
   }

@@ -47,7 +47,7 @@ export default function HomeScreen() {
           </Text>
 
           <Image
-            source={require("../../assets/images/lamboo.png")}
+            source={require("../../assets/images/homecar.png")}
             style={styles.heroImageMobile}
             resizeMode="contain"
           />

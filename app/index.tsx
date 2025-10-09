@@ -108,13 +108,13 @@ export default function LoginScreen() {
             </Text>
 
             <Image
-              source={require("../assets/images/lamboo.png")}
+              source={require("../assets/images/homecar.png")}
               style={styles.carImage}
               resizeMode="contain"
             />
           </View>
 
-          <View ref={loginRef} style={styles.bottomContent}>
+          <View style={styles.bottomContent} ref={loginRef}>
             {/* <TouchableOpacity
             style={styles.scrollDownButton}
             onPress={scrollToLogin}

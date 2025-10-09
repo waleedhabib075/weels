@@ -39,6 +39,7 @@ export default function HomeScreen() {
 
   const isVerySmall = height < 600;
   const isSmallHeight = height < 700;
+  const isMobile = width < 768;
 
   const styles = useMemo(
     (): Styles =>
@@ -50,21 +51,20 @@ export default function HomeScreen() {
         scrollContent: {
           flexGrow: 1,
           width: "100%",
-          minHeight: height,
         },
         contentWrapper: {
           flex: 1,
           width: "100%",
-          padding: width < 640 ? 12 : width < 1024 ? 20 : 32,
-          justifyContent: "space-evenly",
+          padding: width < 640 ? 16 : width < 1024 ? 20 : 32,
+          justifyContent: isMobile ? "center" : "space-between",
+          minHeight: height,
+          gap: isMobile ? 20 : 0,
         },
         textSection: {
           width: "100%",
           alignItems: "center",
-          paddingHorizontal: 16,
-          flex: 1,
-          justifyContent: "center",
-          minHeight: height * 0.25,
+          paddingHorizontal: isMobile ? 8 : 16,
+          paddingTop: isMobile ? 40 : 60,
         },
         titleText: {
           color: "#ffffff",
@@ -79,8 +79,8 @@ export default function HomeScreen() {
                   : width >= 640
                     ? 22
                     : isVerySmall
-                      ? 16
-                      : 18,
+                      ? 18
+                      : 20,
           lineHeight:
             width >= 1280
               ? 56
@@ -89,37 +89,27 @@ export default function HomeScreen() {
                 : width >= 768
                   ? 36
                   : width >= 640
-                    ? 28
+                    ? 30
                     : isVerySmall
-                      ? 22
-                      : 24,
+                      ? 26
+                      : 28,
           textAlign: "left",
           textShadowColor: "rgba(0, 0, 0, 0.8)",
           textShadowOffset: { width: 0, height: 2 },
           textShadowRadius: 8,
-          maxWidth: "90%",
         },
         imageSection: {
           width: "100%",
           alignItems: "center",
           justifyContent: "center",
-          flex: 1.5,
-          minHeight: height * 0.35,
+          paddingVertical: isMobile ? 20 : 40,
         },
         carImage: {
-          width:
-            width >= 1280
-              ? "60%"
-              : width >= 1024
-                ? "70%"
-                : width >= 768
-                  ? "80%"
-                  : "90%",
+          width: width >= 1280 ? "60%" : width >= 1024 ? "70%" : "85%",
           height: undefined,
           aspectRatio: 1.5,
           maxWidth: 700,
-          maxHeight: height * 0.35,
-          bottom: height * 0.05,
+          maxHeight: isMobile ? 250 : 350,
         },
         buttonContainer: {
           flexDirection: "row",
@@ -127,10 +117,9 @@ export default function HomeScreen() {
           alignItems: "center",
           gap: width < 640 ? 15 : 24,
           paddingHorizontal: 20,
+          paddingBottom: isMobile ? 40 : 60,
           flexWrap: "wrap",
           width: "100%",
-          flex: 0.8,
-          minHeight: height * 0.15,
         },
 
         button: {
@@ -138,10 +127,10 @@ export default function HomeScreen() {
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: "#2C4EEE",
-          paddingHorizontal: 16,
+          paddingHorizontal: 20,
+          paddingVertical: 12,
           borderRadius: 8,
-          minHeight: 45,
-          minWidth: width < 640 ? 110 : 150,
+          minWidth: width < 640 ? 120 : 150,
         },
         buttonText: {
           color: "#fff",
@@ -156,7 +145,7 @@ export default function HomeScreen() {
           alignSelf: "center",
         },
       }),
-    [width, height, isVerySmall, isSmallHeight]
+    [width, height, isVerySmall, isSmallHeight, isMobile]
   );
 
   return (
