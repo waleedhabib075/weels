@@ -37,9 +37,170 @@ export default function HomeScreen() {
   const router = useRouter();
   const { width, height } = useWindowDimensions();
 
-  const isVerySmall = height < 600;
-  const isSmallHeight = height < 700;
+  // Mobile breakpoints
+  const isExtraSmallMobile = width < 360; // Very small phones
+  const isSmallMobile = width >= 360 && width < 480; // Small phones
+  const isMediumMobile = width >= 480 && width < 640; // Medium phones
+  const isLargeMobile = width >= 640 && width < 768; // Large phones/phablets
+  const isTabletPortrait = width >= 768 && width < 900; // Small tablets
+
+  // Desktop breakpoints
+  const isSmallDesktop = width >= 900 && width < 1024; // Small desktop/tablet landscape
+  const isMediumDesktop = width >= 1024 && width < 1280; // Medium desktop
+  const isLargeDesktop = width >= 1280 && width < 1536; // Large desktop
+  const isExtraLargeDesktop = width >= 1536 && width < 1920; // XL desktop
+  const isUltraLargeDesktop = width >= 1920; // 4K and above
+
+  // Height breakpoints
+  const isExtraShortScreen = height < 568; // iPhone SE, very short
+  const isShortScreen = height >= 568 && height < 667; // iPhone 8
+  const isMediumScreen = height >= 667 && height < 800; // Standard phones
+  const isTallScreen = height >= 800 && height < 900; // Tall phones
+  const isExtraTallScreen = height >= 900; // Very tall screens
+
+  // Combined checks
   const isMobile = width < 768;
+  const isDesktop = width >= 768;
+
+  // Get responsive values
+  const getFontSize = () => {
+    if (isExtraSmallMobile) return 24;
+    if (isSmallMobile) return 26;
+    if (isMediumMobile) return 28;
+    if (isLargeMobile) return 30;
+    if (isTabletPortrait) return 32;
+    if (isSmallDesktop) return 34;
+    if (isMediumDesktop) return 36;
+    if (isLargeDesktop) return 38;
+    if (isExtraLargeDesktop) return 42;
+    if (isUltraLargeDesktop) return 46;
+    return 26;
+  };
+
+  const getLineHeight = () => {
+    if (isExtraSmallMobile) return 28;
+    if (isSmallMobile) return 30;
+    if (isMediumMobile) return 32;
+    if (isLargeMobile) return 34;
+    if (isTabletPortrait) return 36;
+    if (isSmallDesktop) return 40;
+    if (isMediumDesktop) return 44;
+    if (isLargeDesktop) return 50;
+    if (isExtraLargeDesktop) return 54;
+    if (isUltraLargeDesktop) return 60;
+    return 30;
+  };
+
+  const getPadding = () => {
+    if (isExtraSmallMobile) return 12;
+    if (isSmallMobile) return 14;
+    if (isMediumMobile) return 16;
+    if (isLargeMobile) return 18;
+    if (isTabletPortrait) return 24;
+    if (isSmallDesktop) return 28;
+    if (isMediumDesktop) return 32;
+    if (isLargeDesktop) return 40;
+    if (isExtraLargeDesktop) return 48;
+    if (isUltraLargeDesktop) return 56;
+    return 16;
+  };
+
+  const getTextPaddingTop = () => {
+    if (isExtraShortScreen) return 30;
+    if (isShortScreen) return 40;
+    if (isMediumScreen && isMobile) return 50;
+    if (isTallScreen && isMobile) return 60;
+    if (isMobile) return 55;
+    return 60;
+  };
+
+  const getImageHeight = () => {
+    if (isExtraShortScreen) return height * 0.15;
+    if (isShortScreen) return height * 0.18;
+    if (isMediumScreen && isMobile) return height * 0.2;
+    if (isTallScreen && isMobile) return height * 0.22;
+    if (isExtraTallScreen && isMobile) return height * 0.24;
+    if (isTabletPortrait) return height * 0.28;
+    if (isDesktop) return height * 0.3;
+    return height * 0.2;
+  };
+
+  const getMaxImageHeight = () => {
+    if (isExtraSmallMobile) return 140;
+    if (isSmallMobile) return 160;
+    if (isMediumMobile) return 200;
+    if (isLargeMobile) return 240;
+    if (isTabletPortrait) return 300;
+    if (isSmallDesktop) return 320;
+    if (isMediumDesktop) return 350;
+    if (isLargeDesktop) return 400;
+    if (isExtraLargeDesktop) return 450;
+    if (isUltraLargeDesktop) return 500;
+    return 200;
+  };
+
+  const getImageWidth = () => {
+    if (isExtraSmallMobile) return "95%";
+    if (isSmallMobile) return "90%";
+    if (isMediumMobile) return "88%";
+    if (isLargeMobile) return "85%";
+    if (isTabletPortrait) return "80%";
+    if (isSmallDesktop) return "75%";
+    if (isMediumDesktop) return "70%";
+    if (isLargeDesktop) return "65%";
+    if (isExtraLargeDesktop) return "60%";
+    if (isUltraLargeDesktop) return "55%";
+    return "90%";
+  };
+
+  const getButtonPaddingBottom = () => {
+    if (isExtraShortScreen) return 40;
+    if (isShortScreen) return 45;
+    if (isMediumScreen && isMobile) return 50;
+    if (isTallScreen && isMobile) return 55;
+    if (isExtraTallScreen && isMobile) return 60;
+    if (isTabletPortrait) return 60;
+    return 70;
+  };
+
+  const getButtonMinWidth = () => {
+    if (isExtraSmallMobile) return 110;
+    if (isSmallMobile) return 120;
+    if (isMediumMobile) return 130;
+    if (isLargeMobile) return 140;
+    if (isTabletPortrait) return 150;
+    if (isDesktop) return 160;
+    return 120;
+  };
+
+  const getButtonGap = () => {
+    if (isExtraSmallMobile) return 12;
+    if (isSmallMobile) return 15;
+    if (isMediumMobile) return 18;
+    if (isLargeMobile) return 20;
+    if (isTabletPortrait) return 24;
+    if (isDesktop) return 28;
+    return 15;
+  };
+
+  const getContentGap = () => {
+    if (isExtraShortScreen) return 20;
+    if (isShortScreen && isMobile) return 25;
+    if (isMediumScreen && isMobile) return 30;
+    if (isTallScreen && isMobile) return 35;
+    if (isExtraTallScreen && isMobile) return 40;
+    return isMobile ? 30 : 0;
+  };
+
+  const getImagePaddingVertical = () => {
+    if (isExtraShortScreen) return 15;
+    if (isShortScreen) return 20;
+    if (isMediumScreen && isMobile) return 25;
+    if (isTallScreen && isMobile) return 30;
+    if (isMobile) return 28;
+    if (isTabletPortrait) return 30;
+    return 40;
+  };
 
   const styles = useMemo(
     (): Styles =>
@@ -55,44 +216,22 @@ export default function HomeScreen() {
         contentWrapper: {
           flex: 1,
           width: "100%",
-          padding: width < 640 ? 16 : width < 1024 ? 20 : 32,
+          padding: getPadding(),
           justifyContent: isMobile ? "center" : "space-between",
           minHeight: height,
-          gap: isMobile ? 20 : 0,
+          gap: getContentGap(),
         },
         textSection: {
           width: "100%",
           alignItems: "center",
           paddingHorizontal: isMobile ? 8 : 16,
-          paddingTop: isMobile ? 40 : 60,
+          paddingTop: getTextPaddingTop(),
         },
         titleText: {
           color: "#ffffff",
           fontWeight: "700",
-          fontSize:
-            width >= 1280
-              ? 40
-              : width >= 1024
-                ? 36
-                : width >= 768
-                  ? 28
-                  : width >= 640
-                    ? 22
-                    : isVerySmall
-                      ? 18
-                      : 20,
-          lineHeight:
-            width >= 1280
-              ? 56
-              : width >= 1024
-                ? 44
-                : width >= 768
-                  ? 36
-                  : width >= 640
-                    ? 30
-                    : isVerySmall
-                      ? 26
-                      : 28,
+          fontSize: getFontSize(),
+          lineHeight: getLineHeight(),
           textAlign: "left",
           textShadowColor: "rgba(0, 0, 0, 0.8)",
           textShadowOffset: { width: 0, height: 2 },
@@ -102,26 +241,25 @@ export default function HomeScreen() {
           width: "100%",
           alignItems: "center",
           justifyContent: "center",
-          paddingVertical: isMobile ? 20 : 40,
+          paddingVertical: getImagePaddingVertical(),
         },
         carImage: {
-          width: width >= 1280 ? "60%" : width >= 1024 ? "70%" : "85%",
-          height: undefined,
+          width: getImageWidth(),
+          height: getImageHeight(),
           aspectRatio: 1.5,
           maxWidth: 700,
-          maxHeight: isMobile ? 250 : 350,
+          maxHeight: getMaxImageHeight(),
         },
         buttonContainer: {
           flexDirection: "row",
           justifyContent: "center",
           alignItems: "center",
-          gap: width < 640 ? 15 : 24,
-          paddingHorizontal: 20,
-          paddingBottom: isMobile ? 40 : 60,
+          gap: getButtonGap(),
+          paddingHorizontal: getPadding(),
+          paddingBottom: getButtonPaddingBottom(),
           flexWrap: "wrap",
           width: "100%",
         },
-
         button: {
           flexDirection: "row",
           alignItems: "center",
@@ -130,7 +268,7 @@ export default function HomeScreen() {
           paddingHorizontal: 20,
           paddingVertical: 12,
           borderRadius: 8,
-          minWidth: width < 640 ? 120 : 150,
+          minWidth: getButtonMinWidth(),
         },
         buttonText: {
           color: "#fff",
@@ -145,7 +283,7 @@ export default function HomeScreen() {
           alignSelf: "center",
         },
       }),
-    [width, height, isVerySmall, isSmallHeight, isMobile]
+    [width, height, isMobile, isDesktop]
   );
 
   return (

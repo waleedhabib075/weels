@@ -1,6 +1,15 @@
 import { useRouter } from "expo-router";
-import React from "react";
-import { Linking, Platform, StyleSheet, Text, View } from "react-native";
+import React, { useState } from "react";
+import {
+  ActivityIndicator,
+  Alert,
+  Linking,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import CustomButton from "../components/custombutton";
 
 const theme = {
@@ -21,8 +30,20 @@ const theme = {
   },
 };
 
+// Backend API Configuration
+const API_CONFIG = {
+  endpoint: process.env.EXPO_PUBLIC_API_ENDPOINT || 'https://weels-app-email.azurewebsites.net/api/app_email',
+};
+
 export default function HelpScreen() {
   const router = useRouter();
+  const [showForm, setShowForm] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
 
   const handleChatPress = () => {
     if (typeof window !== "undefined" && Platform.OS === "web") {
@@ -45,50 +66,199 @@ export default function HelpScreen() {
     }
   };
 
-  const handleEmailPress = () => {
-    // Open default email client
-    const email = "support@weels.ai";
-    const subject = "Support Request";
-    const body = "Hello Weels Support Team,\n\nI need assistance with:";
-    const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+  const handleChange = (name: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
-    // For web
-    if (typeof window !== "undefined" && Platform.OS === "web") {
-      window.open(mailtoUrl, "_blank");
+  // Form validation
+  const isFormValid = () => {
+    return (
+      formData.name.trim() !== "" &&
+      formData.email.trim() !== "" &&
+      formData.message.trim() !== "" &&
+      isValidEmail(formData.email)
+    );
+  };
+
+  const isValidEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const getValidationMessage = () => {
+    if (!formData.name.trim()) return "Please enter your name";
+    if (!formData.email.trim()) return "Please enter your email";
+    if (!isValidEmail(formData.email))
+      return "Please enter a valid email address";
+    if (!formData.message.trim()) return "Please describe your issue";
+    return "";
+  };
+
+  // Show alert helper for cross-platform
+  const showAlert = (title: string, message: string) => {
+    if (Platform.OS === "web") {
+      alert(`${title}\n\n${message}`);
     } else {
-      // For React Native
-      Linking.openURL(mailtoUrl);
+      Alert.alert(title, message);
+    }
+  };
+
+  // Send Email via Backend API
+  const sendEmailViaBackend = async () => {
+    const response = await fetch(API_CONFIG.endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `Server Error: ${response.status}`);
+    }
+
+    return response.json();
+  };
+
+  const handleEmailPress = () => {
+    setShowForm(true);
+  };
+
+  const handleSubmitPress = async () => {
+    // Check form validation before proceeding
+    if (!isFormValid()) {
+      showAlert("Validation Error", "⚠️ " + getValidationMessage());
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      await sendEmailViaBackend();
+      
+      showAlert(
+        "Success",
+        "✅ Support request sent successfully! We'll get back to you soon."
+      );
+      
+      // Clear form and go back to initial view
+      setFormData({ name: "", email: "", message: "" });
+      setShowForm(false);
+    } catch (err) {
+      console.error("Email error:", err);
+      const errorMessage = err instanceof Error ? err.message : "Network error";
+      showAlert("Error", "❌ Failed to send email: " + errorMessage);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.pageTitle}>SUPPORT</Text>
+        <Text style={styles.pageTitle}>
+          {showForm ? "EMAIL" : "SUPPORT"}
+        </Text>
       </View>
 
       <View style={styles.content}>
-        <Text style={styles.title}>How may we help you?</Text>
-        <Text style={styles.description}>
-          Our team is here to help you with any questions or issues you may
-          have.
-        </Text>
-        <View style={styles.buttonContainer}>
-          <CustomButton
-            title="Chat"
-            onPress={handleChatPress}
-            icon="chatbubble-ellipses"
-            style={{ flex: 1 }}
-          />
-          <CustomButton
-            title="Email"
-            onPress={handleEmailPress}
-            icon="mail"
-            style={{ flex: 1 }}
-          />
-        </View>
+        {!showForm ? (
+          <>
+            <Text style={styles.title}>How may we help you?</Text>
+            <Text style={styles.description}>
+              Our team is here to help you with any questions or issues you may
+              have.
+            </Text>
+            <View style={styles.buttonContainer}>
+              <CustomButton
+                title="Chat"
+                onPress={handleChatPress}
+                icon="chatbubble-ellipses"
+                style={{ flex: 1 }}
+              />
+              <CustomButton
+                title="Email"
+                onPress={handleEmailPress}
+                icon="mail"
+                style={{ flex: 1 }}
+              />
+            </View>
+          </>
+        ) : (
+          <View style={styles.formStartPosition}>
+            {/* Form fields */}
+            <View style={styles.formContainer}>
+              <TextInput
+                style={styles.input}
+                placeholder="Your Name"
+                value={formData.name}
+                onChangeText={(text) => handleChange("name", text)}
+                placeholderTextColor="#666"
+                editable={!isSubmitting}
+              />
+              <TextInput
+                style={styles.input}
+                placeholder="Your Email"
+                value={formData.email}
+                onChangeText={(text) => handleChange("email", text)}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                placeholderTextColor="#666"
+                editable={!isSubmitting}
+              />
+              <TextInput
+                style={[styles.input, styles.messageInput]}
+                placeholder="Describe your issue or question..."
+                value={formData.message}
+                onChangeText={(text) => handleChange("message", text)}
+                multiline
+                numberOfLines={4}
+                textAlignVertical="top"
+                placeholderTextColor="#666"
+                editable={!isSubmitting}
+              />
+            </View>
+
+            {/* Validation Message */}
+            {!isFormValid() &&
+              (formData.name !== "" ||
+                formData.email !== "" ||
+                formData.message !== "") && (
+                <View style={styles.validationContainer}>
+                  <Text style={styles.validationText}>
+                    ⚠️ {getValidationMessage()}
+                  </Text>
+                </View>
+              )}
+
+            {/* Submit Button */}
+            <View style={styles.singleButtonContainer}>
+              <CustomButton
+                title={isSubmitting ? "Sending..." : "Submit"}
+                onPress={handleSubmitPress}
+                icon="mail"
+                style={
+                  !isFormValid() || isSubmitting
+                    ? [styles.submitButton, styles.disabledButton]
+                    : styles.submitButton
+                }
+                disabled={!isFormValid() || isSubmitting}
+              />
+              {isSubmitting && (
+                <ActivityIndicator
+                  size="small"
+                  color="#2C4EEE"
+                  style={styles.loader}
+                />
+              )}
+            </View>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -122,7 +292,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32,
     paddingVertical: 100,
     marginBottom: 70,
-    marginTop: -100, // move entire content upward
+    marginTop: -100,
   },
 
   title: {
@@ -147,6 +317,85 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 400,
     gap: 16,
+  },
+
+  formStartPosition: {
+    width: "100%",
+    alignItems: "center",
+  },
+
+  formContainer: {
+    width: "100%",
+    maxWidth: 500,
+    top: -64,
+    paddingHorizontal: Platform.OS === "web" ? 0 : 16,
+  },
+
+  input: {
+    borderWidth: 2,
+    borderColor: "#333",
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    fontSize: 16,
+    backgroundColor: "#fff",
+    marginBottom: 24,
+    color: "#333",
+    ...(Platform.OS === "web" && {
+      outlineStyle: "none" as any,
+    }),
+  },
+
+  messageInput: {
+    height: 120,
+    paddingTop: 12,
+  },
+
+  singleButtonContainer: {
+    alignItems: "center",
+    width: "100%",
+    maxWidth: 200,
+    top: -34,
+  },
+
+  validationContainer: {
+    marginBottom: 24,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    backgroundColor: "#fff3cd",
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: "#ffeaa7",
+    maxWidth: 500,
+    width: "100%",
+  },
+
+  validationText: {
+    color: "#856404",
+    fontSize: 14,
+    textAlign: "center",
+    fontWeight: "500",
+  },
+
+  submitButton: {
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    backgroundColor: "#2C4EEE",
+    minHeight: 48,
+  },
+
+  disabledButton: {
+    backgroundColor: "#cccccc",
+    opacity: 0.6,
+  },
+
+  loader: {
+    marginTop: 12,
   },
 
   supportButton: {

@@ -19,7 +19,7 @@ import { z } from "zod";
 
 import SocialIcons from "@/components/SocialIcons";
 import { getFontStyle } from "@/utils/fontHelper";
-import { createThemedStyles, useTheme } from "../hooks/useTheme";
+import { createThemedStyles, useTheme } from "@/hooks/useTheme";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),

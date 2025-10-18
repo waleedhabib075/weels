@@ -1,8 +1,8 @@
 import { useRouter } from "expo-router";
 import React from "react";
 import { Platform, SafeAreaView, StyleSheet, Text, View } from "react-native";
-import CustomBottomNavigation from "./components/customBottomNavigation";
-import CustomButton from "./components/custombutton";
+import CustomBottomNavigation from "../components/customBottomNavigation";
+import CustomButton from "../components/custombutton";
 
 export default function CarSearch() {
   const router = useRouter();
