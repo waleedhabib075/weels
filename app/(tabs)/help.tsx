@@ -5,6 +5,13 @@
  * @version 1.0.0
  */
 
+/**
+ * @file help.tsx
+ * @description Help and support screen component for the Weels application.
+ * Provides users with options to contact support via chat or email.
+ * @version 1.0.0
+ */
+
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -16,6 +23,7 @@ import {
   Text,
   TextInput,
   View,
+  ViewStyle,
 } from "react-native";
 import CustomButton from "../components/custombutton";
 import Constants from 'expo-constants';
@@ -295,11 +303,7 @@ export default function HelpScreen() {
                 title={isSubmitting ? "Sending..." : "Submit"}
                 onPress={handleSubmit}
                 icon="mail"
-                style={
-                  !isFormValid() || isSubmitting
-                    ? [styles.submitButton, styles.disabledButton]
-                    : styles.submitButton
-                }
+                style={styles.submitButton}
                 disabled={!isFormValid() || isSubmitting}
               />
               {isSubmitting && (

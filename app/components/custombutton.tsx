@@ -22,6 +22,7 @@ type CustomButtonProps = {
   onPress: () => void;
   icon?: keyof typeof Ionicons.glyphMap;
   style?: ViewStyle;
+  disabled?: boolean;
 };
 
 /**
@@ -48,9 +49,19 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   onPress,
   icon,
   style,
+  disabled = false,
 }) => {
   return (
-    <TouchableOpacity style={[styles.button, style]} onPress={onPress}>
+    <TouchableOpacity
+      style={[
+        styles.button, 
+        style, 
+        disabled && styles.disabledButton
+      ]}
+      onPress={onPress}
+      activeOpacity={0.7}
+      disabled={disabled}
+    >
       {icon && (
         <Ionicons
           name={icon}
@@ -70,13 +81,16 @@ const CustomButton: React.FC<CustomButtonProps> = ({
  */
 const styles = StyleSheet.create({
   button: {
-    flexDirection: "row",
-    alignItems: "center", // ensures icon + text align vertically
-    justifyContent: "center", // center both in the button
-    backgroundColor: "#2C4EEE",
-    paddingHorizontal: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 24,
     borderRadius: 8,
-    minHeight: 45,
+    backgroundColor: '#2C4EEE',
+  },
+  disabledButton: {
+    opacity: 0.6,
   },
   buttonIcon: {
     marginRight: 8,

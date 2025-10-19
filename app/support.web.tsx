@@ -214,8 +214,8 @@ export default function Support() {
    * @throws {Error} If the email sending fails or validation errors occur
    * @see API_CONFIG.endpoint - The API endpoint used for sending emails
    */
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault?.();
     if (isSubmitting) return;
 
     // Basic validation
@@ -568,15 +568,11 @@ export default function Support() {
 
                 {/* Single Submit Button */}
                 <View style={styles.singleButtonContainer}>
-                  <CustomButton
+<CustomButton
                     title={isSubmitting ? "Sending..." : "Submit"}
                     onPress={handleSubmit}
                     icon="mail"
-                    style={
-                      !isFormValid() || isSubmitting
-                        ? [styles.submitButton, styles.disabledButton]
-                        : styles.submitButton
-                    }
+                    style={styles.submitButton}
                     disabled={!isFormValid() || isSubmitting}
                   />
                   {isSubmitting && (
