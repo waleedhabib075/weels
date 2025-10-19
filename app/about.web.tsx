@@ -130,31 +130,27 @@ export default function AboutScreen() {
             
             <View style={styles.textContainer}>
               <Text style={styles.paragraph}>
-                <Text style={styles.bold}>weels</Text> is on a mission to empower
-                car owners.
-              </Text>
-              <Text style={styles.paragraph}>
-                A car is your lifeline to work, school, and your daily activities.
+                A car is your lifeline for work, school, and other activities.
               </Text>
               <Text style={styles.paragraph}>
                 It should be reliable, low cost, attractive, and fun.
               </Text>
               <Text style={styles.paragraph}>
-                We'll look out for your best interest in buying and maintaining your
-                car by:
+                But, car ownership is difficult and expensive.
+              </Text>
+              <Text style={styles.paragraph}>
+                Our goal is to be your trusted advisor:
               </Text>
               <View style={styles.bulletList}>
                 <Text style={styles.bulletItem}>
-                  • Searching for a reliable, maintainable, and good-value car.
+                  • from finding a reliable car at an affordable cost
                 </Text>
                 <Text style={styles.bulletItem}>
-                  • Informing you of needed repairs and guiding you to trustworthy
-                  service.
+                  • to maintaining your car through an honest and expert technician.
                 </Text>
               </View>
               <Text style={styles.paragraph}>
-                Join our Mailing List to see how we plan to{" "}
-                <Text style={styles.bold}>"OCCUPY BIG AUTO"</Text>
+                Join our Mailing List to see how we're revolutionizing car ownership.
               </Text>
             </View>
           </View>

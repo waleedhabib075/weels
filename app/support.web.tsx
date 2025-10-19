@@ -1,4 +1,12 @@
 "use client";
+
+/**
+ * @file support.web.tsx
+ * @description Support page component for the Weels application (web version).
+ * Handles user support requests with a contact form that sends emails via a backend API.
+ * @version 1.0.0
+ */
+
 import Layout from "@/components/layout";
 import { usePathname } from "expo-router";
 import { useState } from "react";
@@ -12,32 +20,74 @@ import {
   Text,
   TextInput,
   View,
+  StyleProp,
+  ViewStyle,
+  TextStyle,
 } from "react-native";
 import Footer from "../components/footer";
 import CustomButton from "./components/custombutton";
+import Constants from 'expo-constants';
 
+/**
+ * Navigation options for the Support screen.
+ * @type {Object}
+ * @property {boolean} headerShown - Controls the visibility of the navigation header.
+ */
 export const options = {
   headerShown: false,
 };
 
-// Backend API Configuration
+/**
+ * Configuration for the backend API endpoints.
+ * @type {Object}
+ * @property {string} endpoint - The base URL for the email API endpoint.
+ *                             Falls back to a default production URL if not configured.
+ */
+/**
+ * Configuration for the backend API endpoints used for email and chat functionality.
+ * @type {Object}
+ * @property {string} endpoint - The base URL for the email API endpoint.
+ *                             Falls back to a default production URL if not configured.
+ * @property {string} [chatEndpoint] - The base URL for the live chat API (if applicable).
+ */
 const API_CONFIG = {
-  endpoint: process.env.EXPO_PUBLIC_API_ENDPOINT || 'https://weels-app-email.azurewebsites.net/api/app_email',
+  endpoint: Constants.expoConfig?.extra?.apiEndpoint || 
+            'https://weels-app-email-bbfdf6fdbzfjfybu.centralus-01.azurewebsites.net/api/app_email',
 };
 
-// Get device dimensions
+/**
+ * Gets the screen width for responsive design.
+ * @type {number}
+ */
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
-// Adaptive scaling
-const scaleFont = (size: number) => {
+/**
+ * Scales font size based on screen width for responsive typography.
+ * @param {number} size - The base font size to scale.
+ * @returns {number} The scaled font size.
+ */
+const scaleFont = (size: number): number => {
   const scale = Math.min(SCREEN_WIDTH / 375, 1.5);
   return Math.round(size * scale);
 };
-const scalePadding = (size: number) => {
+
+/**
+ * Scales padding/margin values based on screen width for responsive layouts.
+ * @param {number} size - The base size to scale.
+ * @returns {number} The scaled size.
+ */
+const scalePadding = (size: number): number => {
   const scale = Math.min(SCREEN_WIDTH / 375, 2);
   return Math.round(size * scale);
 };
 
+/**
+ * Support page component that renders a contact form for user support requests.
+ * Handles form validation, submission, and feedback to the user.
+ * 
+ * @component
+ * @returns {JSX.Element} The rendered Support component
+ */
 export default function Support() {
   const [formData, setFormData] = useState({
     name: "",
@@ -50,12 +100,20 @@ export default function Support() {
   const pathname = usePathname();
   const isSupportPage = pathname === "/support";
 
-  const handleChange = (name: string, value: string) => {
+  /**
+   * Handles form input changes and updates the form state.
+   * @param {string} name - The name of the form field being updated.
+   * @param {string} value - The new value for the form field.
+   */
+  const handleChange = (name: string, value: string): void => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Form validation
-  const isFormValid = () => {
+  /**
+   * Validates the entire form.
+   * @returns {boolean} True if all form fields are valid, false otherwise.
+   */
+  const isFormValid = (): boolean => {
     return (
       formData.name.trim() !== "" &&
       formData.email.trim() !== "" &&
@@ -64,12 +122,21 @@ export default function Support() {
     );
   };
 
-  const isValidEmail = (email: string) => {
+  /**
+   * Validates an email address format.
+   * @param {string} email - The email address to validate.
+   * @returns {boolean} True if the email is valid, false otherwise.
+   */
+  const isValidEmail = (email: string): boolean => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
 
-  const getValidationMessage = () => {
+  /**
+   * Gets the appropriate validation message based on the current form state.
+   * @returns {string} The validation message, or an empty string if the form is valid.
+   */
+  const getValidationMessage = (): string => {
     if (!formData.name.trim()) return "Please enter your name";
     if (!formData.email.trim()) return "Please enter your email";
     if (!isValidEmail(formData.email))
@@ -78,8 +145,12 @@ export default function Support() {
     return "";
   };
 
-  // Show alert helper for cross-platform
-  const showAlert = (title: string, message: string) => {
+  /**
+   * Displays an alert dialog that works across web and mobile platforms.
+   * @param {string} title - The title of the alert.
+   * @param {string} message - The message to display in the alert.
+   */
+  const showAlert = (title: string, message: string): void => {
     if (Platform.OS === "web") {
       alert(`${title}\n\n${message}`);
     } else {
@@ -87,38 +158,76 @@ export default function Support() {
     }
   };
 
-  // ==================
-  // Send Email via Backend API
-  // ==================
-  const sendEmailViaBackend = async () => {
+  /**
+   * Sends the support request via the backend API.
+   * Handles the API call, loading states, and success/error feedback.
+   * @returns {Promise<void>}
+   */
+  const sendEmailViaBackend = async (): Promise<void> => {
+    // Send the support request to the backend API
     const response = await fetch(API_CONFIG.endpoint, {
-      method: "POST",
+      method: 'POST',
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
+        // Add any authentication headers if required
+        // 'Authorization': `Bearer ${userToken}`
       },
       body: JSON.stringify({
         name: formData.name,
         email: formData.email,
         message: formData.message,
+        // Include any additional metadata
+        timestamp: new Date().toISOString(),
+        source: 'weels-web-app',
       }),
     });
 
+    // Handle API response
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.message || `Server Error: ${response.status}`);
+      console.error('API Error:', {
+        status: response.status,
+        statusText: response.statusText,
+        error: errorData
+      });
+      throw new Error(errorData.message || 'Failed to send message');
     }
 
     return response.json();
   };
 
-  const handleEmailPress = () => {
-    setShowForm(true);
-  };
+  /**
+   * Handles form submission for the support request.
+   * Validates the form data and sends an email via the backend API.
+   * 
+   * @async
+   * @function handleSubmit
+   * @param {React.FormEvent} e - The form submission event
+   * @returns {Promise<void>}
+   * 
+   * @example
+   * // In JSX
+   * <form onSubmit={handleSubmit}>
+   *   {/* form fields *\/}
+   * </form>
+   * 
+   * @throws {Error} If the email sending fails or validation errors occur
+   * @see API_CONFIG.endpoint - The API endpoint used for sending emails
+   */
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isSubmitting) return;
 
-  const handleSubmitPress = async () => {
-    // Check form validation before proceeding
-    if (!isFormValid()) {
-      showAlert("Validation Error", "⚠️ " + getValidationMessage());
+    // Basic validation
+    if (!formData.name || !formData.email || !formData.message) {
+      Alert.alert("Error", "Please fill in all required fields.");
+      return;
+    }
+
+    // Email validation using a simple regex pattern
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      Alert.alert("Error", "Please enter a valid email address.");
       return;
     }
 
@@ -132,8 +241,34 @@ export default function Support() {
         "✅ Support request sent successfully! We'll get back to you soon."
       );
       
-      // Clear form but keep it visible (removed reset/hide)
-      setFormData({ name: "", email: "", message: "" });
+      // Reset form and show success message
+      setFormData({ 
+        name: '', 
+        email: '', 
+        message: '' 
+      });
+      
+      // Show success message with platform-appropriate buttons
+      const alertButtons = [
+        {
+          text: "OK",
+          onPress: () => console.log("User acknowledged the success message")
+        }
+      ];
+
+      // Add chat button only on web
+      if (Platform.OS === 'web') {
+        alertButtons.push({
+          text: "Chat Now",
+          onPress: handleChatPress
+        });
+      }
+
+      Alert.alert(
+        "Message Sent", 
+        "Thank you for contacting our support team. We'll get back to you shortly.",
+        alertButtons
+      );
     } catch (err) {
       console.error("Email error:", err);
       const errorMessage = err instanceof Error ? err.message : "Network error";
@@ -143,20 +278,50 @@ export default function Support() {
     }
   };
 
-  // ==================
-  // Chat Button
-  // ==================
+
+  
+
+  /**
+   * Handles the chat button press event.
+   * Opens a Microsoft Teams chat window for customer support on web platforms.
+   * On mobile, shows an informational alert as the chat feature is not available.
+   * 
+   * @function handleChatPress
+   * @returns {void}
+   * 
+   * @example
+   * // In JSX
+   * <Button onPress={handleChatPress} title="Chat with Support" />
+   */
+  /**
+   * Handles the chat button press event.
+   * Opens a Microsoft Teams chat window for customer support on web platforms.
+   * On mobile, shows an informational alert as the chat feature is not available.
+   * 
+   * @function handleChatPress
+   * @returns {void}
+   * 
+   * @example
+   * // In JSX
+   * <Button onPress={handleChatPress} title="Chat with Support" />
+   * 
+   * @remarks
+   * This function checks the platform and either opens a chat window (web)
+   * or shows an alert (mobile) with instructions for contacting support.
+   * The chat functionality is only available on web platforms.
+   */
   const handleChatPress = () => {
+    // Only handle chat on web platform
     if (Platform.OS === "web") {
-      const baseUrl =
-        "https://customerconnect.teams.usercontent.microsoft/customer-service-chatbot";
-      const userId = `weels-${Date.now()}`;
+      const baseUrl = "https://customerconnect.teams.usercontent.microsoft.com/customer-service-chatbot";
+      const userId = `weels-${Date.now()}`; // Generate unique user ID
       const displayName = "Customer Web User";
 
+      // Configure chat parameters
       const params = new URLSearchParams({
-        environmentId: "b91c786b-4896-eb96-9d67-d2725892a91b",
-        displayName,
-        userId,
+        environmentId: "b91c786b-4896-eb96-9d67-d2725892a91b", // Microsoft Teams environment ID
+        displayName, // User's display name in the chat
+        userId, // Unique user identifier
         conversationTitle: displayName,
         context: JSON.stringify({
           source: "weels-web",
@@ -165,13 +330,26 @@ export default function Support() {
         }),
       });
 
+      // Construct the final chat URL with all parameters
       const chatUrl = `${baseUrl}?${params.toString()}`;
 
-      const features =
-        "width=500,height=700,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no";
+      // Configure popup window features
+      const features = [
+        'width=500',
+        'height=700',
+        'scrollbars=yes',
+        'resizable=yes',
+        'toolbar=no',
+        'menubar=no',
+        'location=no',
+        'status=no'
+      ].join(',');
+
+      // Open chat in a new window with specified dimensions and features
       window.open(chatUrl, "_blank", features);
     } else {
-      showAlert("Info", "Chat feature not available on mobile yet");
+      // Show info message for mobile users
+      showAlert("Info", "Chat feature is currently only available on web browsers. Please contact support via email for assistance.");
     }
   };
 
@@ -208,15 +386,15 @@ export default function Support() {
 
                   {/* Initial buttons */}
                   <View style={styles.buttonContainer}>
-                    <CustomButton
+                    {/* <CustomButton
                       title="Chat"
                       onPress={handleChatPress}
                       icon="chatbubble-ellipses"
                       style={styles.supportButton}
-                    />
+                    /> */}
                     <CustomButton
                       title="Email"
-                      onPress={handleEmailPress}
+                      onPress={() => {}} // TODO: Implement email press handler
                       icon="mail"
                       style={styles.supportButton}
                     />
@@ -273,7 +451,7 @@ export default function Support() {
                   <View style={styles.singleButtonContainer}>
                     <CustomButton
                       title={isSubmitting ? "Sending..." : "Submit"}
-                      onPress={handleSubmitPress}
+                      onPress={handleSubmit}
                       icon="mail"
                       style={
                         !isFormValid() || isSubmitting
@@ -327,15 +505,15 @@ export default function Support() {
 
                 {/* Initial buttons */}
                 <View style={styles.buttonContainer}>
-                  <CustomButton
+                  {/* <CustomButton
                     title="Chat"
                     onPress={handleChatPress}
                     icon="chatbubble-ellipses"
                     style={styles.supportButton}
-                  />
+                  /> */}
                   <CustomButton
                     title="Email"
-                    onPress={handleEmailPress}
+                    onPress={() => {}} // TODO: Implement email press handler
                     icon="mail"
                     style={styles.supportButton}
                   />
@@ -392,7 +570,7 @@ export default function Support() {
                 <View style={styles.singleButtonContainer}>
                   <CustomButton
                     title={isSubmitting ? "Sending..." : "Submit"}
-                    onPress={handleSubmitPress}
+                    onPress={handleSubmit}
                     icon="mail"
                     style={
                       !isFormValid() || isSubmitting
@@ -520,14 +698,13 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent: "center",
     width: "100%",
-    maxWidth: 400,
-    gap: 24,
+    maxWidth: 200,
     marginTop: 24,
   },
   supportButton: {
-    flex: 1,
+    width: '100%',
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -535,7 +712,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 8,
     backgroundColor: "#2C4EEE",
-    minWidth: 120,
     minHeight: 48,
   },
   submitButton: {

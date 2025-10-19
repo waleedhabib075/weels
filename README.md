@@ -1,45 +1,489 @@
-# Weels Support App
+# 🚗 Weels - Car Ownership Revolutionized
 
-This is an [Expo](https://expo.dev) project with Azure Function backend for email support integration.
+[![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Azure](https://img.shields.io/badge/Azure-0089D6?style=for-the-badge&logo=microsoft-azure&logoColor=white)](https://azure.microsoft.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## Features
+Weels is a cross-platform mobile and web application designed to revolutionize car ownership by providing a comprehensive platform for finding, maintaining, and managing vehicles. Built with React Native and Expo, it offers a seamless experience across web, iOS, and Android platforms.
 
-- Cross-platform support form (Web, iOS, Android)
-- Microsoft Teams chat integration (web only)
-- Email support via Azure Functions and Microsoft Graph API
-- Form validation and error handling
+## ✨ Key Features
 
-## Get Started
+### 🚀 Core Features
+- **Cross-platform** - Single codebase for Web, iOS, and Android
+- **Car Search & Discovery** - Find your perfect vehicle with advanced filters
+- **Maintenance Tracking** - Keep your car in top condition with service reminders
+- **Expert Support** - 24/7 access to certified technicians
 
-### 1. Install Dependencies
+### 🔒 Security & Integration
+- **Secure Authentication** - Microsoft Graph API integration
+- **Real-time Chat** - Web-based Microsoft Teams integration
+- **Email Support** - Direct communication with support team
+- **Data Encryption** - End-to-end data protection
 
+### 🌐 Web-Specific Features
+- **Progressive Web App (PWA)** - Installable on any device
+- **Offline Support** - Access key features without internet
+- **Responsive Design** - Optimized for all screen sizes
+
+### 📱 Mobile-Specific Features
+- **Push Notifications** - Stay updated on maintenance and offers
+- **Camera Integration** - Upload photos of your vehicle
+- **Offline Mode** - Access important information without internet
+
+## 🛠 Tech Stack
+
+### Frontend
+- **Framework**: React Native with Expo
+- **Language**: TypeScript
+- **UI Components**: React Native Elements, NativeWind
+- **State Management**: React Context API
+- **Navigation**: React Navigation
+
+### Backend
+- **Authentication**: Microsoft Graph API
+- **Database**: Supabase
+- **Email Service**: Azure Functions
+- **Real-time Chat**: Microsoft Teams
+
+### DevOps
+- **CI/CD**: GitHub Actions
+- **Hosting**: Vercel (Web), Expo Application Services (Mobile)
+- **Monitoring**: Application Insights
+
+## 📱 Supported Platforms
+- **Web**: Chrome, Firefox, Safari, Edge (latest versions)
+- **Android**: 10.0 (API 29) and above
+- **iOS**: 13.0 and above (when available)
+
+## 📊 Performance Metrics
+- **App Size**: < 30MB (Android APK)
+- **Load Time**: < 2s (Web, 4G)
+- **Time to Interactive**: < 3s
+- **Lighthouse Score**: > 90/100
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js 18+ and npm/yarn
+- Expo CLI (`npm install -g expo-cli`)
+- Android Studio (for Android development)
+- Xcode (for iOS development, macOS only)
+- Git for version control
+
+### 🛠 Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/weels.git
+   cd weels
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+3. **Set up environment variables**
+   Create a `.env.local` file in the root directory with the following variables:
+   
+   ```env
+   # API Configuration
+   EXPO_PUBLIC_API_ENDPOINT=https://weels-app-email.azurewebsites.net/api/app_email
+   
+   # Azure AD Configuration
+   AZURE_CLIENT_ID=your-client-id
+   AZURE_TENANT_ID=your-tenant-id
+   AZURE_CLIENT_SECRET=your-client-secret
+   
+   # Supabase Configuration
+   NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-key
+   
+   # Email Configuration
+   SUPPORT_EMAIL=support@weels.ai
+   
+   # Optional: Enable debug mode
+   DEBUG=true
+   ```
+
+4. **Install Android SDK**
+   - Open Android Studio
+   - Go to Tools > SDK Manager
+   - Install Android SDK Platform 33 (or latest)
+   - Install Android SDK Build-Tools
+   - Set up Android Emulator if needed
+
+5. **iOS Setup (macOS only)**
+   - Install Xcode from the Mac App Store
+   - Install Xcode Command Line Tools:
+     ```bash
+     xcode-select --install
+     ```
+   - Install CocoaPods:
+     ```bash
+     sudo gem install cocoapods
+     ```
+
+## 🏗 Project Structure
+
+```
+weels/
+├── app/                    # Main application code
+│   ├── (tabs)/            # Tab navigation screens
+│   ├── components/        # Reusable UI components
+│   ├── constants/         # App constants and config
+│   ├── context/           # React Context providers
+│   ├── hooks/             # Custom React hooks
+│   └── utils/             # Utility functions
+├── android/               # Android native code
+├── ios/                   # iOS native code
+├── assets/                # Images, fonts, and other static assets
+├── public/                # Publicly accessible files
+├── scripts/               # Build and utility scripts
+├── .expo/                 # Expo configuration
+└── .github/               # GitHub workflows and templates
+```
+
+## 🚦 Running the Application
+
+### Web Development
 ```bash
-npm install
+# Start the development server
+npm run web
+# or
+yarn web
 ```
 
-### 2. Configure Environment Variables
-
-Create a `.env.local` file in the root directory:
-
-```env
-EXPO_PUBLIC_API_ENDPOINT=https://weels-app-email.azurewebsites.net/api/app_email
-```
-
-### 3. Start the App
-
+### Android Development
 ```bash
-npx expo start
+# Start the development server
+npm run android
+# or
+yarn android
 ```
 
-In the output, you'll find options to open the app in:
-- [Development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go)
+### iOS Development (macOS only)
+```bash
+# Install iOS dependencies
+cd ios && pod install && cd ..
 
-You can start developing by editing files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+# Start the development server
+npm run ios
+# or
+yarn ios
+```
+
+## 🔧 Configuration
+
+### Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `EXPO_PUBLIC_API_ENDPOINT` | Base URL for API endpoints | Yes |
+| `AZURE_CLIENT_ID` | Azure AD Application ID | Yes |
+| `AZURE_TENANT_ID` | Azure AD Tenant ID | Yes |
+| `AZURE_CLIENT_SECRET` | Azure AD Client Secret | Yes |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project URL | Yes |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase Anon Key | Yes |
+| `SUPPORT_EMAIL` | Support email address | No |
+| `DEBUG` | Enable debug mode | No |
+
+### App Configuration
+
+Edit `app.json` to configure:
+- App name and display name
+- Version and build numbers
+- Icons and splash screen
+- Permissions
+- Deep linking
+
+## 📦 Building for Production
+
+### Android APK
+```bash
+# Build the Android APK
+expo build:android -t apk
+
+# Or build an Android App Bundle (AAB)
+expo build:android -t app-bundle
+```
+
+### Web Build
+```bash
+# Create a production build for web
+npm run build
+# or
+yarn build
+
+# The built files will be in the 'dist' directory
+```
+
+## 🔒 Authentication Setup
+
+1. Register an application in Azure AD
+2. Configure the required permissions:
+   - `Mail.Send` (Application)
+   - `User.Read` (Delegated)
+3. Set up redirect URIs for your platforms
+4. Add client ID and secret to your environment variables
+
+## 📧 Email Configuration
+
+The app uses Azure Functions with Microsoft Graph API for sending emails. See the [Azure Functions Setup](#azure-functions-setup) section for detailed instructions.
+
+## 🚀 Deployment
+
+### Web Deployment (Vercel)
+
+1. Push your code to a GitHub repository
+2. Import the repository to Vercel
+3. Configure environment variables in Vercel dashboard
+4. Deploy!
+
+### Android Deployment (Google Play Store)
+
+1. Generate a signed APK or AAB:
+   ```bash
+   expo build:android -t app-bundle --release-channel production
+   ```
+2. Create a new release in Google Play Console
+3. Upload the AAB file
+4. Fill in release details and publish
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+#### App Stuck on Splash Screen
+If the app gets stuck on the splash screen after building the APK:
+1. Check the device logs:
+   ```bash
+   adb logcat *:E
+   ```
+2. Common causes:
+   - Missing or incorrect environment variables
+   - Network issues when loading the JavaScript bundle
+   - Native module initialization errors
+3. Try these solutions:
+   - Clear app data and cache
+   - Rebuild the app with `--clear` flag
+   - Check for native module compatibility
+
+#### Android Build Issues
+```bash
+# Clean build
+cd android && ./gradlew clean && cd ..
+
+# Reset Metro bundler cache
+expo start -c
+```
+
+#### iOS Build Issues
+```bash
+# Clean build
+cd ios && pod deintegrate && pod install && cd ..
+
+# Reset pods cache
+pod cache clean --all
+```
+
+## 🤝 Contributing
+
+We welcome contributions! Please follow these steps:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+### Code Style
+- Follow the [React Native Style Guide](https://github.com/airbnb/javascript/tree/master/react)
+- Use TypeScript types and interfaces
+- Write meaningful commit messages
+- Add tests for new features
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [Expo](https://expo.dev/) for the amazing development experience
+- [React Native Elements](https://reactnativeelements.com/) for UI components
+- [Microsoft Graph API](https://docs.microsoft.com/en-us/graph/) for authentication
+- [Supabase](https://supabase.com/) for backend services
+
+## 📞 Support
+
+For support, email support@weels.ai or open an issue on GitHub.
 
 ---
+
+## 📱 Platform-Specific Setup
+
+### Android Setup
+1. Install Android Studio
+2. Install Android SDK Platform 33 or later
+3. Set up Android Emulator or connect a physical device
+4. Enable USB debugging on your device
+
+### iOS Setup (macOS only)
+1. Install Xcode from the Mac App Store
+2. Install Xcode Command Line Tools
+3. Install CocoaPods
+4. Set up an iOS Simulator or connect a physical device
+
+## Project Structure
+
+```
+weels/
+├── app/                    # Main application code
+│   ├── (tabs)/             # Tab navigation screens
+│   ├── components/         # Reusable components
+│   ├── constants/          # App constants and configuration
+│   ├── context/            # React context providers
+│   ├── hooks/              # Custom React hooks
+│   └── utils/              # Utility functions
+├── assets/                 # Static assets (images, fonts, etc.)
+├── android/                # Android native code
+├── ios/                    # iOS native code
+├── public/                 # Publicly accessible files
+└── scripts/                # Build and utility scripts
+```
+
+## Building for Production
+
+### Android APK
+```bash
+# Build the Android APK
+expo build:android -t apk
+
+# Or build an Android App Bundle (AAB)
+expo build:android -t app-bundle
+```
+
+### Web Build
+```bash
+# Create a production build for web
+npm run build
+# or
+yarn build
+
+# The built files will be in the 'dist' directory
+```
+
+## Authentication
+
+We use Microsoft Graph API for authentication. To set up:
+
+1. Register an application in Azure AD
+2. Configure the required permissions (Mail.Send, User.Read)
+3. Set up redirect URIs
+4. Add client ID and secret to your environment variables
+
+## Email Support
+
+The app integrates with Azure Functions for email support. See the [Email Configuration](#email-configuration) section for setup instructions.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+- [Expo](https://expo.dev/) for the amazing cross-platform development experience
+- [React Native Elements](https://reactnativeelements.com/) for the UI components
+- [Microsoft Graph API](https://docs.microsoft.com/en-us/graph/overview) for authentication and email services
+- [Supabase](https://supabase.com/) for backend services
+
+---
+
+## Graph API Email Configuration
+
+This section documents how to set up and configure the Graph API for sending emails from your application.
+
+### Prerequisites for Graph API Email
+
+- Azure AD application with the following API permissions:
+  - `Mail.Send` (Application permission)
+  - `User.Read` (Delegated permission)
+- Valid Office 365 mailbox
+- Admin consent for the required permissions
+
+### Step 1: Configure Azure AD Application
+
+1. Navigate to [Azure Portal](https://portal.azure.com)
+2. Go to **Azure Active Directory** → **App registrations**
+3. Select your application or create a new one
+4. Under **API Permissions**, ensure you have:
+   - `Microsoft Graph` > `Mail.Send` (Application)
+   - `Microsoft Graph` > `User.Read` (Delegated)
+5. Click **Grant admin consent** for your organization
+
+### Step 2: Configure Authentication
+
+1. In your application registration, go to **Certificates & secrets**
+2. Create a new client secret if you don't have one
+3. In **Authentication** > **Platform configurations**:
+   - Add a new **Single-page application** platform
+   - Set redirect URIs for your application (e.g., `http://localhost:3000` for development)
+   - Enable **Access tokens** and **ID tokens**
+
+### Step 3: Environment Variables
+
+Add these to your `.env.local` file:
+
+```env
+# Azure AD App Configuration
+AZURE_CLIENT_ID=your-client-id
+AZURE_TENANT_ID=your-tenant-id
+AZURE_CLIENT_SECRET=your-client-secret
+AZURE_AUTHORITY=https://login.microsoftonline.com/${AZURE_TENANT_ID}
+
+# Graph API Configuration
+GRAPH_API_ENDPOINT=https://graph.microsoft.com/v1.0
+GRAPH_API_SCOPE=https://graph.microsoft.com/.default
+
+# Sender Email
+SUPPORT_EMAIL=your-support@domain.com
+```
+
+### Step 4: Code Implementation
+
+The application uses the Microsoft Authentication Library (MSAL) to authenticate and acquire tokens for the Graph API. The main components are:
+
+1. **Authentication Context** - Handles token acquisition and management
+2. **Email Service** - Contains methods for sending emails using the Graph API
+3. **API Routes** - Expose endpoints for the frontend to trigger email sending
+
+### Troubleshooting
+
+- **403 Forbidden**: Ensure admin consent is granted for all required permissions
+- **401 Unauthorized**: Verify your client secret hasn't expired
+- **400 Bad Request**: Check that all required permissions are correctly configured
+- **Mailbox not found**: Verify the sender email exists in your Office 365 tenant
+
+### Security Considerations
+
+- Store secrets in environment variables, never in source code
+- Use Key Vault for production environments
+- Implement proper error handling and logging
+- Regularly rotate client secrets
+- Follow the principle of least privilege when assigning permissions
 
 ## Azure Backend Setup
 

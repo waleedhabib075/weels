@@ -1,3 +1,10 @@
+/**
+ * @file help.tsx
+ * @description Help and support screen component for the Weels application.
+ * Provides users with options to contact support via chat or email.
+ * @version 1.0.0
+ */
+
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -11,7 +18,13 @@ import {
   View,
 } from "react-native";
 import CustomButton from "../components/custombutton";
+import Constants from 'expo-constants';
 
+/**
+ * Theme configuration for the Help screen.
+ * Contains spacing, border radius, and color definitions.
+ * @type {Object}
+ */
 const theme = {
   spacing: {
     sm: 8,
@@ -30,11 +43,29 @@ const theme = {
   },
 };
 
-// Backend API Configuration
+/**
+ * Backend API configuration for the Help screen.
+ * @type {Object}
+ * @property {string} endpoint - The base URL for the support email API endpoint.
+ */
 const API_CONFIG = {
-  endpoint: process.env.EXPO_PUBLIC_API_ENDPOINT || 'https://weels-app-email.azurewebsites.net/api/app_email',
+  endpoint: Constants.expoConfig?.extra?.apiEndpoint || 
+            'https://weels-app-email-bbfdf6fdbzfjfybu.centralus-01.azurewebsites.net/api/app_email',
 };
 
+/**
+ * HelpScreen Component
+ * 
+ * Main component for the Help and Support screen.
+ * Provides users with options to contact support via chat or email form.
+ * 
+ * @component
+ * @returns {JSX.Element} Rendered help and support screen
+ * 
+ * @example
+ * // Basic usage
+ * <HelpScreen />
+ */
 export default function HelpScreen() {
   const router = useRouter();
   const [showForm, setShowForm] = useState(false);
@@ -45,6 +76,13 @@ export default function HelpScreen() {
     message: "",
   });
 
+  /**
+   * Handles the chat button press event.
+   * Opens a chat interface or shows an alert based on platform.
+   * 
+   * @function handleChatPress
+   * @returns {void}
+   */
   const handleChatPress = () => {
     if (typeof window !== "undefined" && Platform.OS === "web") {
       const baseUrl =
@@ -125,11 +163,26 @@ export default function HelpScreen() {
     return response.json();
   };
 
+  /**
+   * Handles the email button press event.
+   * Shows the email contact form.
+   * 
+   * @function handleEmailPress
+   * @returns {void}
+   */
   const handleEmailPress = () => {
     setShowForm(true);
   };
 
-  const handleSubmitPress = async () => {
+  /**
+   * Handles form submission for the support request.
+   * Validates the form and sends the support email.
+   * 
+   * @async
+   * @function handleSubmit
+   * @returns {Promise<void>}
+   */
+  const handleSubmit = async () => {
     // Check form validation before proceeding
     if (!isFormValid()) {
       showAlert("Validation Error", "⚠️ " + getValidationMessage());
@@ -240,7 +293,7 @@ export default function HelpScreen() {
             <View style={styles.singleButtonContainer}>
               <CustomButton
                 title={isSubmitting ? "Sending..." : "Submit"}
-                onPress={handleSubmitPress}
+                onPress={handleSubmit}
                 icon="mail"
                 style={
                   !isFormValid() || isSubmitting
@@ -264,6 +317,10 @@ export default function HelpScreen() {
   );
 }
 
+/**
+ * Stylesheet for the HelpScreen component.
+ * @type {Object}
+ */
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -383,11 +440,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 12,
-    paddingHorizontal: 20,
+    paddingHorizontal: 24,
     borderRadius: 8,
-    backgroundColor: "#2C4EEE",
-    minHeight: 48,
-  },
+    backgroundColor: theme.colors.primary,
+    minHeight: 50,
+  } as ViewStyle,
 
   disabledButton: {
     backgroundColor: "#cccccc",

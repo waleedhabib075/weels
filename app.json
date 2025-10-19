@@ -4,7 +4,7 @@
     "slug": "weels",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "myapp",
+    "scheme": "Weels",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "icon": "./assets/images/adaptive-foreground.png",
@@ -42,11 +42,12 @@
       "typedRoutes": true
     },
     "extra": {
+        "apiEndpoint": "https://weels-app-email-bbfdf6fdbzfjfybu.centralus-01.azurewebsites.net/api/app_email",
       "router": {
         "origin": false
       },
       "eas": {
-        "projectId": "a8a3d55c-1043-4b3e-bf14-82526bf79189"
+        "projectId": "cc9bf3e9-6021-410d-a982-c678181a1d1b"
       }
     }
   }

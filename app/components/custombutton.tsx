@@ -1,7 +1,22 @@
+/**
+ * @file custombutton.tsx
+ * @description A reusable button component with optional icon support.
+ * Provides consistent styling and behavior across the application.
+ * @version 1.0.0
+ */
+
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, ViewStyle } from "react-native";
 
+/**
+ * Props for the CustomButton component
+ * @typedef {Object} CustomButtonProps
+ * @property {string} title - The text to display on the button
+ * @property {() => void} onPress - Function to call when the button is pressed
+ * @property {keyof typeof Ionicons.glyphMap} [icon] - Optional Ionicons icon name
+ * @property {ViewStyle} [style] - Additional styles to apply to the button
+ */
 type CustomButtonProps = {
   title: string;
   onPress: () => void;
@@ -9,6 +24,25 @@ type CustomButtonProps = {
   style?: ViewStyle;
 };
 
+/**
+ * CustomButton Component
+ * 
+ * A reusable button component that can display text and an optional icon.
+ * Uses Ionicons for icons and supports custom styling.
+ * 
+ * @component
+ * @param {CustomButtonProps} props - The component props
+ * @returns {JSX.Element} The rendered button component
+ * 
+ * @example
+ * // Basic usage
+ * <CustomButton 
+ *   title="Click me"
+ *   onPress={() => console.log('Button pressed')}
+ *   icon="add"
+ *   style={{ backgroundColor: 'blue' }}
+ * />
+ */
 const CustomButton: React.FC<CustomButtonProps> = ({
   title,
   onPress,
@@ -30,6 +64,10 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   );
 };
 
+/**
+ * Styles for the CustomButton component
+ * @type {Object}
+ */
 const styles = StyleSheet.create({
   button: {
     flexDirection: "row",

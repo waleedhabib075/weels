@@ -1,12 +1,39 @@
+/**
+ * @file carsearch.tsx
+ * @description Car search landing page component for the Weels application.
+ * Provides navigation to filter cars and view special deals.
+ * @version 1.0.0
+ */
+
 import { useRouter } from "expo-router";
 import React from "react";
 import { Platform, SafeAreaView, StyleSheet, Text, View } from "react-native";
 import CustomBottomNavigation from "../components/customBottomNavigation";
 import CustomButton from "../components/custombutton";
 
+/**
+ * CarSearch Component
+ * 
+ * The main component for the car search landing page.
+ * Provides a user interface for navigating to car filters and deals.
+ * 
+ * @component
+ * @returns {JSX.Element} The rendered car search component
+ * 
+ * @example
+ * // Basic usage
+ * <CarSearch />
+ */
 export default function CarSearch() {
+  /**
+   * Router instance for navigation
+   * @type {object}
+   */
   const router = useRouter();
 
+  /**
+   * Renders the car search interface with navigation options
+   */
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
@@ -46,6 +73,10 @@ export default function CarSearch() {
   );
 }
 
+/**
+ * Styles for the CarSearch component
+ * @type {Object}
+ */
 const styles = StyleSheet.create({
   container: {
     flex: 1,

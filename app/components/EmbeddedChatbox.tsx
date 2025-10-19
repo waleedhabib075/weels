@@ -1,4 +1,11 @@
-import React, { useState } from 'react';
+/**
+ * @file EmbeddedChatbox.tsx
+ * @description A reusable chat interface component that can be embedded in screens.
+ * Supports sending/receiving messages, typing indicators, and basic chat functionality.
+ * @version 1.0.0
+ */
+
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,9 +15,21 @@ import {
   StyleSheet,
   Platform,
   KeyboardAvoidingView,
+  StyleProp,
+  ViewStyle,
+  TextStyle,
+  Keyboard,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
+/**
+ * Represents a single chat message
+ * @interface Message
+ * @property {number} id - Unique identifier for the message
+ * @property {'bot'|'user'} sender - Who sent the message
+ * @property {string} text - The message content
+ * @property {string} time - Formatted time string when message was sent
+ */
 interface Message {
   id: number;
   sender: 'bot' | 'user';
@@ -18,24 +37,79 @@ interface Message {
   time: string;
 }
 
+/**
+ * Props for the EmbeddedChatbox component
+ * @interface ChatboxProps
+ * @property {() => void} [onClose] - Callback when the chat is closed
+ * @property {StyleProp<ViewStyle>} [style] - Additional styles for the container
+ * @property {StyleProp<ViewStyle>} [headerStyle] - Styles for the chat header
+ * @property {StyleProp<ViewStyle>} [messageContainerStyle] - Styles for the message container
+ * @property {StyleProp<TextStyle>} [messageTextStyle] - Styles for message text
+ * @property {string} [welcomeMessage] - Custom welcome message from the bot
+ */
 interface ChatboxProps {
   onClose?: () => void;
+  style?: StyleProp<ViewStyle>;
+  headerStyle?: StyleProp<ViewStyle>;
+  messageContainerStyle?: StyleProp<ViewStyle>;
+  messageTextStyle?: StyleProp<TextStyle>;
+  welcomeMessage?: string;
 }
 
-export default function EmbeddedChatbox({ onClose }: ChatboxProps) {
+/**
+ * EmbeddedChatbox Component
+ * 
+ * A customizable chat interface that can be embedded in any screen.
+ * Handles basic chat functionality including sending/receiving messages,
+ * auto-scrolling to new messages, and keyboard handling.
+ * 
+ * @component
+ * @param {ChatboxProps} props - Component properties
+ * @returns {JSX.Element} Rendered chat interface
+ * 
+ * @example
+ * // Basic usage
+ * <EmbeddedChatbox />
+ * 
+ * @example
+ * // With custom styles and close handler
+ * <EmbeddedChatbox 
+ *   onClose={() => console.log('Chat closed')}
+ *   style={{ height: 400 }}
+ *   welcomeMessage="Hello! How can I assist you today?"
+ * />
+ */
+export default function EmbeddedChatbox({ 
+  onClose, 
+  style, 
+  headerStyle,
+  messageContainerStyle,
+  messageTextStyle,
+  welcomeMessage = 'Hey there 👋 Thanks for reaching out. How can we help?'
+}: ChatboxProps) {
   const [message, setMessage] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const scrollViewRef = useRef<ScrollView>(null);
+  
+  // Initialize with welcome message
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
       sender: 'bot',
-      text: 'Hey there 👋 Thanks for reaching out. How can we help?',
+      text: welcomeMessage,
       time: new Date().toLocaleTimeString('en-US', {
         hour: 'numeric',
         minute: '2-digit',
+        hour12: true
       }),
     },
   ]);
 
+  /**
+   * Sends the current message and simulates a bot response
+   * @private
+   * @param {string} text - The message text to send
+   */
   const handleSend = () => {
     if (message.trim()) {
       const newMessage: Message = {
@@ -45,6 +119,7 @@ export default function EmbeddedChatbox({ onClose }: ChatboxProps) {
         time: new Date().toLocaleTimeString('en-US', {
           hour: 'numeric',
           minute: '2-digit',
+          hour12: true
         }),
       };
       setMessages([...messages, newMessage]);
@@ -59,11 +134,56 @@ export default function EmbeddedChatbox({ onClose }: ChatboxProps) {
           time: new Date().toLocaleTimeString('en-US', {
             hour: 'numeric',
             minute: '2-digit',
+            hour12: true
           }),
         };
-        setMessages((prev) => [...prev, botResponse]);
+        setMessages(prev => [...prev, botResponse]);
       }, 1000);
     }
+  };
+
+  // Auto-scroll to bottom when new messages arrive
+  useEffect(() => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToEnd({ animated: true });
+    }
+  }, [messages]);
+
+  /**
+   * Renders a single chat message
+   * @private
+   * @param {Message} msg - The message to render
+   * @returns {JSX.Element} Rendered message component
+   */
+  const renderMessage = (msg: Message) => {
+    const isUser = msg.sender === 'user';
+    return (
+      <View key={msg.id} style={styles.messageWrapper}>
+        <View style={styles.messageRow}>
+          <View
+            style={[
+              styles.messageAvatar,
+              isUser && styles.userAvatar,
+            ]}
+          >
+            <Text style={styles.messageAvatarText}>
+              {isUser ? 'U' : 'W'}
+            </Text>
+          </View>
+          <View style={styles.messageContent}>
+            <View style={styles.messageHeader}>
+              <Text style={styles.messageSender}>
+                {isUser ? 'You' : 'weels'}
+              </Text>
+              <Text style={styles.messageTime}>{msg.time}</Text>
+            </View>
+            <View style={styles.messageBubble}>
+              <Text style={[styles.messageText, messageTextStyle]}>{msg.text}</Text>
+            </View>
+          </View>
+        </View>
+      </View>
+    );
   };
 
   return (
@@ -157,6 +277,10 @@ export default function EmbeddedChatbox({ onClose }: ChatboxProps) {
   );
 }
 
+/**
+ * StyleSheet for the EmbeddedChatbox component
+ * @type {Object}
+ */
 const styles = StyleSheet.create({
   container: {
     flex: 1,

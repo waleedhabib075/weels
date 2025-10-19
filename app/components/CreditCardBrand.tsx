@@ -1,6 +1,22 @@
-import React from "react";
-import { Image, StyleSheet, Text, View, ViewStyle } from "react-native";
+/**
+ * @file CreditCardBrand.tsx
+ * @description A reusable component for displaying credit card brand logos and acceptance marks.
+ * Supports major card networks like Visa and Mastercard with proper brand guidelines compliance.
+ * @version 1.0.0
+ */
 
+import React from "react";
+import { Image, StyleSheet, Text, View, ViewStyle, ImageSourcePropType } from "react-native";
+
+/**
+ * Props for the CreditCardBrand component
+ * @interface CreditCardBrandProps
+ * @property {string} [cardNumber] - The credit card number for brand detection
+ * @property {ViewStyle} [style] - Additional styles for the container
+ * @property {'small'|'medium'|'large'} [size="medium"] - Size variant of the brand mark
+ * @property {'blue'|'white'} [variant="blue"] - Color variant of the brand mark
+ * @property {'card'|'contactless'|'qr'} [acceptanceType="card"] - Type of acceptance mark to display
+ */
 interface CreditCardBrandProps {
   cardNumber?: string;
   style?: ViewStyle;
@@ -9,6 +25,29 @@ interface CreditCardBrandProps {
   acceptanceType?: "card" | "contactless" | "qr";
 }
 
+/**
+ * CreditCardBrand Component
+ * 
+ * Displays credit card brand logos and acceptance marks following official brand guidelines.
+ * Automatically detects card brand from the card number or can be manually specified.
+ * 
+ * @component
+ * @param {CreditCardBrandProps} props - Component properties
+ * @returns {JSX.Element} Rendered credit card brand component
+ * 
+ * @example
+ * // Basic usage with card number
+ * <CreditCardBrand cardNumber="4111111111111111" />
+ * 
+ * @example
+ * // Custom size and variant
+ * <CreditCardBrand 
+ *   cardNumber="5555555555554444" 
+ *   size="large" 
+ *   variant="white"
+ *   style={{ margin: 10 }}
+ * />
+ */
 const CreditCardBrand: React.FC<CreditCardBrandProps> = ({
   cardNumber = "",
   style,
@@ -16,7 +55,14 @@ const CreditCardBrand: React.FC<CreditCardBrandProps> = ({
   variant = "blue",
   acceptanceType = "card",
 }) => {
-  // Detect card brand based on card number
+  /**
+   * Detects the card brand based on the card number using BIN ranges.
+   * Follows official BIN (Bank Identification Number) specifications.
+   * 
+   * @private
+   * @param {string} number - The credit card number
+   * @returns {string|null} The card brand identifier or null if unknown
+   */
   const getCardBrand = (number: string): string | null => {
     const cleanNumber = number.replace(/\s/g, "");
 
@@ -42,8 +88,13 @@ const CreditCardBrand: React.FC<CreditCardBrandProps> = ({
 
   const cardBrand = getCardBrand(cardNumber);
 
-  // Size configurations following official brand guidelines
-  // Minimum sizes and clear space requirements per brand guidelines
+  /**
+   * Size configurations following official brand guidelines.
+   * Defines minimum sizes and clear space requirements for each size variant.
+   * 
+   * @private
+   * @type {Object}
+   */
   const sizeConfig = {
     small: {
       width: 45, // Minimum size per Mastercard guidelines
@@ -64,7 +115,14 @@ const CreditCardBrand: React.FC<CreditCardBrandProps> = ({
 
   const currentSize = sizeConfig[size];
 
-  const renderVisaBrand = () => {
+  /**
+   * Renders the Visa brand mark component.
+   * Uses official Visa Brand Mark / Acceptance Mark assets.
+   * 
+   * @private
+   * @returns {JSX.Element} Rendered Visa brand component
+   */
+  const renderVisaBrand = (): JSX.Element => {
     // Use official Visa Brand Mark / Acceptance Mark
     // Following Visa Merchant Signage Brand Guidelines
     const imageSource =
@@ -94,7 +152,14 @@ const CreditCardBrand: React.FC<CreditCardBrandProps> = ({
     );
   };
 
-  const renderMastercardBrand = () => {
+  /**
+   * Renders the Mastercard brand mark component.
+   * Uses official Mastercard Acceptance Mark assets.
+   * 
+   * @private
+   * @returns {JSX.Element} Rendered Mastercard brand component
+   */
+  const renderMastercardBrand = (): JSX.Element => {
     // Use official Mastercard Acceptance Mark (interlocking circles + wordmark)
     // Following Mastercard Brand Center guidelines
     // Choose specific mark matching acceptance type (card, contactless, QR)
@@ -131,6 +196,31 @@ const CreditCardBrand: React.FC<CreditCardBrandProps> = ({
     );
   };
 
+  /**
+   * Renders a default/fallback brand mark when card brand is unknown.
+   * 
+   * @private
+   * @returns {JSX.Element} Rendered default brand component
+   */
+  const renderDefaultBrand = (): JSX.Element => {
+    console.log(
+      "CreditCardBrand - cardNumber:",
+      cardNumber,
+      "detected brand:",
+      cardBrand
+    );
+
+    return (
+      <View
+        style={[styles.brandContainer, { padding: currentSize.clearSpace }]}
+      >
+        <Text style={{ fontSize: 12, color: "#666" }}>
+          {cardNumber.length > 0 ? "Card" : ""}
+        </Text>
+      </View>
+    );
+  };
+
   const renderBrand = () => {
     console.log(
       "CreditCardBrand - cardNumber:",
@@ -163,6 +253,10 @@ const CreditCardBrand: React.FC<CreditCardBrandProps> = ({
   return <View style={[styles.container, style]}>{renderBrand()}</View>;
 };
 
+/**
+ * StyleSheet for the CreditCardBrand component
+ * @type {Object}
+ */
 const styles = StyleSheet.create({
   container: {
     justifyContent: "center",

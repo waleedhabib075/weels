@@ -1,5 +1,13 @@
 "use client";
 
+/**
+ * @file _layout.tsx
+ * @description Root layout component for the Weels application.
+ * Handles app initialization, theming, and global navigation setup.
+ * Manages splash screen, font loading, and authentication state.
+ * @version 1.0.0
+ */
+
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFonts } from "expo-font";
 import { Stack, usePathname, useRouter } from "expo-router";
@@ -9,15 +17,28 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Animated, Platform, StyleSheet, View } from "react-native";
 import "react-native-reanimated";
 
-// Import our custom theme provider and theme
+// Theme and context providers
 import theme from "@/constants/theme";
 import { ThemeProvider } from "@/hooks/useTheme";
-
 import { CarSearchProvider } from "../context/preferencesContext";
 
-// CRITICAL: Prevent auto hide and configure splash
+// Prevent splash screen from auto-hiding
 SplashScreen.preventAutoHideAsync();
 
+/**
+ * RootLayout Component
+ * 
+ * The root layout component that wraps the entire application.
+ * Handles:
+ * - Font loading
+ * - Splash screen management
+ * - Authentication state
+ * - Global theming
+ * - Navigation setup
+ * 
+ * @component
+ * @returns {JSX.Element} The root layout component
+ */
 export default function RootLayout() {
   const pathname = usePathname();
   const router = useRouter();
@@ -26,7 +47,11 @@ export default function RootLayout() {
   const [isSplashAnimationComplete, setIsSplashAnimationComplete] =
     useState(false);
 
-  // Font loading
+  /**
+   * Loads custom fonts for the application
+   * @type {[boolean, Error | null]}
+   * @property {boolean} fontsLoaded - Indicates if fonts are loaded
+   */
   const [fontsLoaded] = useFonts({
     Montserrat: require("../assets/fonts/Montserrat-Regular.ttf"),
     "Montserrat-Regular": require("../assets/fonts/Montserrat-Regular.ttf"),
@@ -82,6 +107,9 @@ export default function RootLayout() {
     }
   }, [fontsLoaded]);
 
+  /**
+   * Loads Metricool tracking script on web platform.
+   */
   useEffect(() => {
     if (Platform.OS === "web" && typeof window !== "undefined") {
       const script = document.createElement("script");
@@ -98,6 +126,9 @@ export default function RootLayout() {
     }
   }, []);
 
+  /**
+   * Sets document title and loads Google Fonts on web platform.
+   */
   useEffect(() => {
     if (Platform.OS === "web" && typeof document !== "undefined") {
       document.title = "Weels";
@@ -110,6 +141,9 @@ export default function RootLayout() {
     }
   }, []);
 
+  /**
+   * Starts the splash animation by animating the logo opacity and background color.
+   */
   const startSplashAnimation = useCallback(() => {
     console.log("Starting splash animation");
 
@@ -143,6 +177,9 @@ export default function RootLayout() {
     }, 500);
   }, [logoOpacity, bgColorAnimation, fullText]);
 
+  /**
+   * Handles the hiding of the splash screen once the app is ready and fonts are loaded.
+   */
   const onLayoutRootView = useCallback(async () => {
     if (appIsReady && fontsLoaded && !isSplashAnimationComplete) {
       console.log("onLayoutRootView called - starting animation");
