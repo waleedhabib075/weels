@@ -128,8 +128,12 @@ export default function Search() {
   // Open filter based on active tab
   const openFilterModal = () => {
     if (activeTab === "new") {
-      router.push("/filters?level=newSearchFilter");
+      router.push({
+        pathname: "/(tabs)/search/filter",
+        params: { tab: 'new' }
+      });
     } else {
+      // For saved searches, use the original navigation
       router.push("/filters?level=savedSearchFilter");
     }
   };
@@ -260,6 +264,8 @@ export default function Search() {
     setHasActiveFilters(false);
     globalFilters = {};
     globalHasActiveFilters = false;
+    // Force re-render to update the UI
+    setSearchQuery('');
   };
 
   // Render the original main search interface
