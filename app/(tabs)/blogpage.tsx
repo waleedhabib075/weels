@@ -28,13 +28,13 @@ export default function CarSearch() {
         <View style={styles.buttonContainer}>
           <CustomButton
             title="Posts"
-            onPress={() => router.push("/blog")}
+            onPress={() => router.push("/blogs/blog")}
             icon="newspaper"
             style={{ flex: 1 }}
           />
           <CustomButton
             title="Search"
-            onPress={() => router.push("/(tabs)/SearchScreen")}
+            onPress={() => router.push("/(tabs)/blogs/SearchBlog")}
             icon="search"
             style={{ flex: 1 }}
           />

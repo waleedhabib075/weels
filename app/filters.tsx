@@ -20,7 +20,7 @@ import { cars } from "../constants/cars";
 import { useCarSearch } from "../context/preferencesContext";
 import { createThemedStyles, useTheme } from "../hooks/useTheme";
 import { filterCars } from "../utils/carFilterUtils";
-import { updateGlobalFilters } from "./(tabs)/search";
+import { updateGlobalFilters } from "./(tabs)/search/search";
 
 type FilterLevel =
   | "main" // Original filter editing screen
@@ -283,8 +283,8 @@ export default function FiltersScreen() {
                       ? styles.selectedOption
                       : null
                     : filters[field][0] === option
-                    ? styles.selectedOption
-                    : null,
+                      ? styles.selectedOption
+                      : null,
                 ]}
                 onPress={() =>
                   isMultiSelect
@@ -300,8 +300,8 @@ export default function FiltersScreen() {
                         ? styles.selectedOptionText
                         : null
                       : filters[field][0] === option
-                      ? styles.selectedOptionText
-                      : null,
+                        ? styles.selectedOptionText
+                        : null,
                   ]}
                 >
                   {option}

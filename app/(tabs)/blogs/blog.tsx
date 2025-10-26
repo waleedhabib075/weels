@@ -6,8 +6,8 @@ import { useRouter } from "expo-router";
 import React, { useCallback, useState } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import WebView from "react-native-webview";
-import { createThemedStyles, useTheme } from "../../hooks/useTheme";
-import BackButton from "../components/BackButton";
+import { createThemedStyles, useTheme } from "../../../hooks/useTheme";
+import BackButton from "../../components/BackButton";
 
 const BlogScreen: React.FC = () => {
   const router = useRouter();
@@ -22,7 +22,7 @@ const BlogScreen: React.FC = () => {
   );
 
   const goToSearch = () => {
-    router.push("/(tabs)/SearchScreen"); // Make sure SearchScreen is registered in your stack
+    router.push("/(tabs)/blogs/SearchBlog"); // Make sure SearchScreen is registered in your stack
   };
 
   return (

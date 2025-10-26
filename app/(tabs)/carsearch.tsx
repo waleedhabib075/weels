@@ -13,13 +13,13 @@ import CustomButton from "../components/custombutton";
 
 /**
  * CarSearch Component
- * 
+ *
  * The main component for the car search landing page.
  * Provides a user interface for navigating to car filters and deals.
- * 
+ *
  * @component
  * @returns {JSX.Element} The rendered car search component
- * 
+ *
  * @example
  * // Basic usage
  * <CarSearch />
@@ -54,13 +54,13 @@ export default function CarSearch() {
         <View style={styles.buttonContainer}>
           <CustomButton
             title="Filter"
-            onPress={() => router.push("/(tabs)/search")}
+            onPress={() => router.push("/(tabs)/search/filter")}
             icon="funnel"
             style={{ flex: 1 }}
           />
           <CustomButton
             title="Deals"
-            onPress={() => router.push("/(tabs)/deals")}
+            onPress={() => router.push("/(tabs)/deals/dealmenu")}
             icon="car"
             style={{ flex: 1 }}
           />

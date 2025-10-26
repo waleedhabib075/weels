@@ -3,9 +3,9 @@ import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { SafeAreaView, StyleSheet, View } from "react-native";
 import WebView from "react-native-webview";
-import BackButton from "../components/BackButton";
+import BackButton from "../../components/BackButton";
 
-const SearchScreen = () => {
+const SearchBlog = () => {
   const [nocache] = useState(Date.now());
   const navigation = useNavigation();
   const router = useRouter();
@@ -35,7 +35,7 @@ const SearchScreen = () => {
   );
 };
 
-export default SearchScreen;
+export default SearchBlog;
 
 const styles = StyleSheet.create({
   container: {

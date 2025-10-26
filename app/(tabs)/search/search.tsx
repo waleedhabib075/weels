@@ -18,9 +18,9 @@ import {
 } from "react-native";
 
 import { getFontStyle } from "@/utils/fontHelper";
-import { cars } from "../../constants/cars";
-import { createThemedStyles, useTheme } from "../../hooks/useTheme";
-import BackButton from "../components/BackButton";
+import { cars } from "../../../constants/cars";
+import { createThemedStyles, useTheme } from "../../../hooks/useTheme";
+import BackButton from "../../components/BackButton";
 
 type NavigationMode = "main" | "flow";
 
@@ -130,7 +130,7 @@ export default function Search() {
     if (activeTab === "new") {
       router.push({
         pathname: "/(tabs)/search/filter",
-        params: { tab: 'new' }
+        params: { tab: "new" },
       });
     } else {
       // For saved searches, use the original navigation
@@ -157,7 +157,7 @@ export default function Search() {
           <Text style={styles.modalCarPrice}>$220,000</Text>
         </View>
         <Image
-          source={require("../../assets/images/porshe.png")}
+          source={require("../../../assets/images/porshe.png")}
           style={styles.modalImage}
         />
       </View>
@@ -265,7 +265,7 @@ export default function Search() {
     globalFilters = {};
     globalHasActiveFilters = false;
     // Force re-render to update the UI
-    setSearchQuery('');
+    setSearchQuery("");
   };
 
   // Render the original main search interface
@@ -394,7 +394,7 @@ export default function Search() {
               <Text style={styles.carName}>$220,000</Text>
             </View>
             <Image
-              source={require("../../assets/images/porshe.png")}
+              source={require("../../../assets/images/porshe.png")}
               style={styles.image}
             />
           </TouchableOpacity>
