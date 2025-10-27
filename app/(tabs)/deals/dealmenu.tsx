@@ -44,7 +44,7 @@ export default function dealmenu() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.pageTitle}>Deals</Text>
+        <Text style={styles.pageTitle}>DEALS</Text>
       </View>
 
       <View style={styles.content}>
@@ -56,15 +56,15 @@ export default function dealmenu() {
         </Text>
         <View style={styles.buttonContainer}>
           <CustomButton
-            title="Your deals"
+            title="Your Deals"
             onPress={() => {
-              router.push("/deals/yourdeals");
+              router.push("/deals/searchdeal");
             }}
             icon="car-sport"
             style={{ flex: 1 }}
           />
           <CustomButton
-            title="weels deals"
+            title="weels Deals"
             onPress={() => {
               router.push("/deals/weelsdeal");
             }}
