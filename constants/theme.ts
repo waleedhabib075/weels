@@ -55,7 +55,7 @@ const theme = {
   typography: {
     // Font families
     fontFamily: {
-      primary: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+      primary: 'Utendo-Regular, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       secondary: 'System', // Fallback font
     },
     

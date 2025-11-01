@@ -27,17 +27,17 @@ type CustomButtonProps = {
 
 /**
  * CustomButton Component
- * 
+ *
  * A reusable button component that can display text and an optional icon.
  * Uses Ionicons for icons and supports custom styling.
- * 
+ *
  * @component
  * @param {CustomButtonProps} props - The component props
  * @returns {JSX.Element} The rendered button component
- * 
+ *
  * @example
  * // Basic usage
- * <CustomButton 
+ * <CustomButton
  *   title="Click me"
  *   onPress={() => console.log('Button pressed')}
  *   icon="add"
@@ -53,11 +53,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
 }) => {
   return (
     <TouchableOpacity
-      style={[
-        styles.button, 
-        style, 
-        disabled && styles.disabledButton
-      ]}
+      style={[styles.button, style, disabled && styles.disabledButton]}
       onPress={onPress}
       activeOpacity={0.7}
       disabled={disabled}
@@ -81,13 +77,13 @@ const CustomButton: React.FC<CustomButtonProps> = ({
  */
 const styles = StyleSheet.create({
   button: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 8,
-    backgroundColor: '#2C4EEE',
+    backgroundColor: "#2C4EEE",
   },
   disabledButton: {
     opacity: 0.6,

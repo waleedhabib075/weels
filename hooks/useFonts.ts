@@ -15,6 +15,8 @@ export default function useFonts() {
           'Montserrat-Medium': require('../assets/fonts/Montserrat-Medium.ttf'),
           'Montserrat-SemiBold': require('../assets/fonts/Montserrat-SemiBold.ttf'),
           'Montserrat-Bold': require('../assets/fonts/Montserrat-Bold.ttf'),
+          'Utendo-Regular': require('../assets/fonts/Utendo-Regular.ttf'),
+          'Utendo-Bold': require('../assets/fonts/Utendo-Bold.ttf'),
           // Add more font variants as needed
         });
         setFontsLoaded(true);

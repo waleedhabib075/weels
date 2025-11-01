@@ -54,7 +54,7 @@ export default function CarSearch() {
         <View style={styles.buttonContainer}>
           <CustomButton
             title="Filter"
-            onPress={() => router.push("/(tabs)/search/filter")}
+            onPress={() => router.push("/(tabs)/search/searchmenu")}
             icon="funnel"
             style={{ flex: 1 }}
           />

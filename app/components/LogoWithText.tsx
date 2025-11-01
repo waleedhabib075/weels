@@ -1,23 +1,23 @@
 import React from "react";
-import { View, Image, Text, StyleSheet, Platform } from "react-native";
+import { Image, Platform, StyleSheet, View } from "react-native";
 
 interface LogoProps {
   scale?: number; // optional scale, default to match 40x40 logo size
 }
 
-export default function Logo({ scale = 40 / 60 }: LogoProps) {
-  // 60 is original base size, scale to make logo 40 (40/60 = 0.666...)
-  const logoSize = 60 * scale; // will be 40 by default
-  const fontSize = 30 * scale; // scale font proportionally
+export default function Logo({ scale = 1 }: LogoProps) {
+  // Base size increased for better visibility
+  const logoSize = 120 * scale; // will be 120 by default
+  const fontSize = 32 * scale; // scale font proportionally
 
   return (
     <View style={styles.container}>
       <Image
-        source={require("../../assets/images/weelzLogo.png")}
-        style={[styles.logo, { width: logoSize, height: logoSize }]}
+        source={require("../../assets/images/weels_official.png")}
+        style={[styles.logo, { height: logoSize, width: logoSize * 1.2 }]}
         resizeMode="contain"
       />
-      <Text style={[styles.text, { fontSize }]}>weels</Text>
+      {/* <Text style={[styles.text, { fontSize }]}>weels</Text> */}
     </View>
   );
 }
@@ -28,6 +28,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "flex-start",
     paddingLeft: 10,
+    top: 35,
   },
   logo: {
     resizeMode: "contain",
@@ -35,11 +36,13 @@ const styles = StyleSheet.create({
   },
   text: {
     fontFamily:
-      Platform.OS === "web" ? '"Poppins", sans-serif' : "Poppins-Regular",
+      Platform.OS === "web" ? '"Utendo", sans-serif' : "Utendo-Regular",
     fontWeight: Platform.OS === "web" ? "400" : "normal",
     letterSpacing: 0.1,
     color: "#000000",
     includeFontPadding: false,
     textAlignVertical: "center",
+    paddingLeft: 5,
+    fontSize: 25,
   },
 });

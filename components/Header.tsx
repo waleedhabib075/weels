@@ -126,7 +126,7 @@ export default function Header() {
         <View style={[styles.sideContainer, { maxWidth: logoWidth + 10 }]}>
           <Pressable onPress={navigateHome}>
             <Image
-              source={require("../assets/images/weels_logo.png")}
+              source={require("../assets/images/weels_official.png")}
               style={{
                 width: logoWidth,
                 height: logoHeight,
@@ -164,7 +164,7 @@ export default function Header() {
       <View style={styles.logoSection}>
         <Pressable onPress={navigateHome}>
           <Image
-            source={require("../assets/images/weels_logo.png")}
+            source={require("../assets/images/weels_official.png")}
             style={{
               width: logoWidth,
               height: logoHeight,

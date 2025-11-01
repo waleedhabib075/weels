@@ -51,7 +51,7 @@ export default function Footer() {
         {/* Logo Section */}
         <View style={styles.logoContainer}>
           <Image
-            source={require("../assets/images/weels_logo.png")}
+            source={require("../assets/images/weels_official.png")}
             style={styles.logoImage}
             accessibilityLabel="Weels logo"
           />

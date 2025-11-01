@@ -36,7 +36,7 @@ export default function WebLayout({ children }: { children: React.ReactNode }) {
       <View style={styles.header}>
         <View style={styles.logoContainer}>
           <Image
-            source={require("../assets/images/weels_logo.png")}
+            source={require("../assets/images/weels_official.png")}
             style={[
               styles.logo,
               width < 400 ? { width: 100, height: 40 } : {}, // Smaller on very small devices

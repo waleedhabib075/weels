@@ -27,7 +27,7 @@ SplashScreen.preventAutoHideAsync();
 
 /**
  * RootLayout Component
- * 
+ *
  * The root layout component that wraps the entire application.
  * Handles:
  * - Font loading
@@ -35,7 +35,7 @@ SplashScreen.preventAutoHideAsync();
  * - Authentication state
  * - Global theming
  * - Navigation setup
- * 
+ *
  * @component
  * @returns {JSX.Element} The root layout component
  */
@@ -68,6 +68,9 @@ export default function RootLayout() {
     "Poppins-SemiBold": require("../assets/fonts/Poppins-SemiBold.ttf"),
     "Poppins-Bold": require("../assets/fonts/Poppins-Bold.ttf"),
     Manrope: require("../assets/fonts/Manrope-Regular.ttf"),
+    Utendo: require("../assets/fonts/Utendo-Regular.ttf"),
+    "Utendo-Regular": require("../assets/fonts/Utendo-Regular.ttf"),
+    "Utendo-Bold": require("../assets/fonts/Utendo-Bold.ttf"),
   });
 
   // Animation values
@@ -211,7 +214,7 @@ export default function RootLayout() {
       >
         <View style={styles.logoContainer}>
           <Animated.Image
-            source={require("../assets/images/icon.png")}
+            source={require("../assets/images/ring.png")}
             style={[styles.logo, { opacity: logoOpacity }]}
             resizeMode="center"
           />
@@ -237,7 +240,7 @@ export default function RootLayout() {
             headerTintColor: theme.colors.text.primary,
             headerTitleStyle: {
               fontFamily:
-                Platform.OS === "ios" ? "Montserrat" : "Montserrat-SemiBold",
+                Platform.OS === "ios" ? "Utendo-Regular" : "Utendo-Regular",
               fontWeight:
                 Platform.OS === "ios"
                   ? theme.typography.fontWeight.semiBold
@@ -303,7 +306,7 @@ const styles = StyleSheet.create({
   },
   logoContainer: {
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "flex-end",
     justifyContent: "center",
     gap: 5,
   },
@@ -313,13 +316,15 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
   },
   typewriterText: {
-    fontFamily:
-      Platform.OS === "web" ? '"Poppins", sans-serif' : "Poppins-Bold",
-    fontWeight: Platform.OS === "web" ? "500" : "bold",
+    fontFamily: Platform.OS === "web" ? '"Utendo", sans-serif' : "Utendo",
+    fontWeight: Platform.OS === "web" ? "400" : "normal",
     letterSpacing: 0.1,
     color: "#000000",
     fontSize: 30,
     includeFontPadding: false,
-    textAlignVertical: "center",
+    textAlignVertical: "bottom",
+    textTransform: "lowercase",
+    marginTop: 20,
+    paddingBottom: 10,
   },
 });
