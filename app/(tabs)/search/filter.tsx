@@ -237,17 +237,19 @@ export default function FilterScreen() {
         {/* Fixed Footer */}
         <View style={styles.footer}>
           <TouchableOpacity
-            style={[
-              styles.saveButton,
-              !filterName && styles.saveButtonDisabled,
-            ]}
+            style={styles.saveButton}
             onPress={() => {
               handleSave();
               router.push("/(tabs)/search/search");
             }}
-            disabled={!filterName}
           >
-            <Text style={styles.saveButtonText}>SAVE FILTER</Text>
+            <Ionicons
+              name="save-outline"
+              size={20}
+              color="#fff"
+              style={styles.buttonIcon}
+            />
+            <Text style={styles.saveButtonText}>Save</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -369,16 +371,20 @@ const getThemedStyles = (theme: any) =>
       zIndex: 10,
     },
     saveButton: {
+      flexDirection: "row",
       backgroundColor: theme.colors.primary,
       borderRadius: 8,
-      paddingVertical: 8,
-      paddingHorizontal: 8,
-      height: 40,
+      paddingVertical: 12,
+      paddingHorizontal: 24,
       width: "50%",
       alignSelf: "center",
       alignItems: "center",
       justifyContent: "center",
       marginBottom: Platform.OS === "ios" ? 20 : 0,
+    },
+    buttonIcon: {
+      marginRight: 8,
+      alignSelf: "center",
     },
     saveButtonDisabled: {
       backgroundColor: theme.colors.disabled,
@@ -386,8 +392,10 @@ const getThemedStyles = (theme: any) =>
     },
     saveButtonText: {
       color: theme.colors.text.inverse,
-      fontSize: 14,
-      fontWeight: "600",
+      fontSize: 16,
+      fontWeight: "500",
+      textAlignVertical: "center",
+      includeFontPadding: false,
       lineHeight: 20,
     },
   });

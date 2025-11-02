@@ -18,6 +18,7 @@ import {
 } from "react-native";
 import BackButton from "./components/BackButton";
 import CustomBottomNavigation from "./components/customBottomNavigation";
+import CustomButton from "./components/custombutton";
 
 interface NewCarsScreenProps {
   route: RouteProp<{ params: { carNumber: number } }, "params">;
@@ -219,16 +220,19 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
             </View>
           )}
 
-          <TouchableOpacity style={styles.addButton} onPress={pickImage}>
-            <Ionicons name="camera" size={24} color="#fff" />
-            <Text style={styles.addButtonText}>Add Photo</Text>
-          </TouchableOpacity>
+          <CustomButton
+            title="Add Photo"
+            onPress={pickImage}
+            icon="camera"
+            style={{ width: "50%", alignSelf: "center" }}
+          />
         </View>
 
         {/* Car Details Form */}
         <View style={styles.formContainer}>
-          <TouchableOpacity
-            style={styles.saveButton}
+          <CustomButton
+            title="Save"
+            style={{ marginTop: 10, width: "50%", alignSelf: "center" }}
             onPress={async () => {
               if (!make || !model || !year || !vin || !mileage || !asOfDate) {
                 Alert.alert(
@@ -283,9 +287,8 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
                 Alert.alert("Error", "Failed to save car details");
               }
             }}
-          >
-            <Text style={styles.saveButtonText}>Save Car Details</Text>
-          </TouchableOpacity>
+            icon="save-outline"
+          />
         </View>
       </ScrollView>
       <CustomBottomNavigation />
@@ -378,19 +381,6 @@ const useStyles = createThemedStyles((theme) =>
       marginTop: 10,
       color: theme.colors.textSecondary,
     },
-    addButton: {
-      flexDirection: "row",
-      justifyContent: "center",
-      alignItems: "center",
-      backgroundColor: theme.colors.primary,
-      padding: 12,
-      borderRadius: 8,
-    },
-    addButtonText: {
-      color: "#fff",
-      marginLeft: 10,
-      fontWeight: "600",
-    },
     formContainer: {
       backgroundColor: theme.colors.card,
       borderRadius: 12,
@@ -444,18 +434,6 @@ const useStyles = createThemedStyles((theme) =>
       position: "absolute",
       right: 12,
       top: 12,
-    },
-    saveButton: {
-      backgroundColor: theme.colors.primary,
-      padding: 16,
-      borderRadius: 8,
-      alignItems: "center",
-      marginTop: 10,
-    },
-    saveButtonText: {
-      color: "#fff",
-      fontSize: 16,
-      fontWeight: "600",
     },
   })
 );

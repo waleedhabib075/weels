@@ -2,9 +2,10 @@ import { createThemedStyles, useTheme } from "@/hooks/useTheme";
 import { Car as CarType, getCars } from "@/utils/carStorage";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect, useRouter } from "expo-router";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Dimensions,
+  Image,
   Platform,
   RefreshControl,
   SafeAreaView,
@@ -29,6 +30,8 @@ export default function MyCars() {
   const [cars, setCars] = useState<Car[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [currentCarIndex, setCurrentCarIndex] = useState(0);
+  const scrollViewRef = useRef<ScrollView>(null);
 
   const loadCars = useCallback(async () => {
     try {
@@ -36,6 +39,7 @@ export default function MyCars() {
       const savedCars = await getCars();
       console.log("Loaded cars:", savedCars); // Debug log
       setCars(savedCars);
+      setCurrentCarIndex(0); // Reset to first car when loading
     } catch (error) {
       console.error("Error loading cars:", error);
     } finally {
@@ -102,28 +106,40 @@ export default function MyCars() {
       carDisplayText = "Car Details";
     }
 
+    console.log("carDisplayText:", carDisplayText); // Debug log
+
     return (
-      <TouchableOpacity
-        key={car.id}
-        style={styles.carSlide}
-        onPress={() => handleCarPress(car)}
-        activeOpacity={0.9}
-      >
-        <View style={styles.carTextContainer}>
-          <View style={styles.carInfoRow}>
-            <Text style={styles.carText} numberOfLines={2} ellipsizeMode="tail">
-              {carDisplayText}
-            </Text>
-            <TouchableOpacity
-              style={styles.repairButton}
-              onPress={() => handleRepairPress(car)}
-            >
-              <Ionicons name="build" size={18} color="#fff" />
-              <Text style={styles.repairButtonText}>Repair</Text>
-            </TouchableOpacity>
-          </View>
+      <View key={car.id} style={styles.carSlideWrapper}>
+        {/* Car Make/Model/Year above image */}
+        <View style={styles.carTitleWrapper}>
+          <Text
+            style={styles.carTitleText}
+            numberOfLines={2}
+            ellipsizeMode="tail"
+          >
+            {carDisplayText || "Car Details"}
+          </Text>
         </View>
-      </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.carSlide}
+          onPress={() => handleCarPress(car)}
+          activeOpacity={0.9}
+        >
+          {/* Car Image Background */}
+          {car.images && car.images.length > 0 ? (
+            <Image
+              source={{ uri: car.images[0].uri }}
+              style={styles.carImageBackground}
+              resizeMode="contain"
+            />
+          ) : (
+            <View style={styles.imagePlaceholder}>
+              <Ionicons name="car-sport" size={60} color="#2C4EEE" />
+            </View>
+          )}
+        </TouchableOpacity>
+      </View>
     );
   };
 
@@ -161,7 +177,7 @@ export default function MyCars() {
             <CustomButton
               title="Add Car"
               onPress={handleAddNewCar}
-              icon="add"
+              icon="add-circle"
               style={{ width: "60%", alignSelf: "center", minHeight: 50 }}
             />
           </View>
@@ -173,16 +189,47 @@ export default function MyCars() {
                 Click on the Repair button to see recommended and past repairs
               </Text>
               <Text style={styles.carsDescription}>
-                Swipe to browse your cars ({cars.length} cars)
+                Swipe to browse your cars ({cars.length}{" "}
+                {cars.length === 1 ? "car" : "cars"})
               </Text>
             </View>
 
+            {/* Pagination Dots */}
+            {cars.length > 1 && (
+              <View style={styles.paginationContainer}>
+                {cars.map((_, index) => (
+                  <TouchableOpacity
+                    key={index}
+                    style={[
+                      styles.paginationDot,
+                      index === currentCarIndex && styles.paginationDotActive,
+                    ]}
+                    onPress={() => {
+                      const scrollView = scrollViewRef.current;
+                      if (scrollView) {
+                        scrollView.scrollTo({
+                          x: index * width * 0.9,
+                          animated: true,
+                        });
+                      }
+                    }}
+                  />
+                ))}
+              </View>
+            )}
+
             <ScrollView
+              ref={scrollViewRef}
               horizontal
               pagingEnabled
               showsHorizontalScrollIndicator={false}
               style={styles.carsSlider}
               contentContainerStyle={styles.carsSliderContent}
+              onMomentumScrollEnd={(event) => {
+                const contentOffsetX = event.nativeEvent.contentOffset.x;
+                const index = Math.round(contentOffsetX / (width * 0.9));
+                setCurrentCarIndex(index);
+              }}
               refreshControl={
                 <RefreshControl
                   refreshing={refreshing}
@@ -196,11 +243,22 @@ export default function MyCars() {
             </ScrollView>
 
             <View style={styles.bottomButtonsContainer}>
+              {cars.length > 0 && cars[currentCarIndex] && (
+                <CustomButton
+                  title="Repairs"
+                  onPress={() => handleRepairPress(cars[currentCarIndex])}
+                  icon="build"
+                  style={{ width: "45%", marginRight: 10 }}
+                />
+              )}
               <CustomButton
                 title="Add Car"
                 onPress={handleAddNewCar}
-                icon="add"
-                style={{ width: "60%", alignSelf: "center" }}
+                icon="add-circle"
+                style={{
+                  width: cars.length > 0 ? "45%" : "60%",
+                  alignSelf: "center",
+                }}
               />
             </View>
           </>
@@ -227,16 +285,19 @@ const useStyles = createThemedStyles((theme) =>
       justifyContent: "flex-start",
     },
     header: {
-      paddingTop: Platform.OS === "ios" ? 100 : 90,
+      paddingTop: Platform.OS === "ios" ? 60 : 50,
       paddingBottom: 20,
       alignItems: "center",
+      justifyContent: "center",
     },
     pageTitle: {
       fontSize: 28,
       fontWeight: "bold",
       color: "#2C4EEE",
       textAlign: "center",
-      marginBottom: 10,
+      justifyContent: "center",
+      alignItems: "center",
+      marginBottom: 8,
     },
     content: {
       flex: 1,
@@ -279,12 +340,12 @@ const useStyles = createThemedStyles((theme) =>
       color: "#1a1a1a",
       marginTop: 0, // Remove extra margin to match other screens
       marginBottom: 20, // Match the spacing between header and title (10 from header + 10 from title)
-      textAlign: "center",
+      textAlign: "left",
     },
     emptyStateDescription: {
       fontSize: 16,
       color: "#4a4a4a",
-      textAlign: "center",
+      textAlign: "left",
       lineHeight: 24,
       paddingHorizontal: 20,
       paddingBottom: 0, // Remove extra padding to let space-evenly handle spacing
@@ -292,7 +353,7 @@ const useStyles = createThemedStyles((theme) =>
     carsHeader: {
       alignItems: "center",
       marginBottom: 30,
-      marginTop: 20,
+      marginTop: 0,
     },
     carsTitle: {
       fontSize: 22,
@@ -304,73 +365,88 @@ const useStyles = createThemedStyles((theme) =>
     carsInstruction: {
       fontSize: 16,
       color: "#4a4a4a",
-      textAlign: "center",
+      textAlign: "left",
       lineHeight: 24,
       marginBottom: 12,
     },
     carsDescription: {
       fontSize: 16,
       color: "#4a4a4a",
-      textAlign: "center",
+      textAlign: "left",
       lineHeight: 24,
     },
     carsSlider: {
       width: width * 0.9,
-      height: height * 0.35,
+      height: height * 0.6,
       marginBottom: 40,
       alignSelf: "center",
     },
     carsSliderContent: {
-      alignItems: "center",
+      alignItems: "flex-start",
+      paddingVertical: 5,
+      height: "100%",
+    },
+    carSlideWrapper: {
+      width: width * 0.9,
+      alignItems: "stretch",
+      marginHorizontal: 0,
+      justifyContent: "flex-start",
+      paddingVertical: 0,
+      height: "100%",
     },
     carSlide: {
       width: width * 0.9,
-      height: height * 0.35,
+      flex: 1,
+      minHeight: height * 0.3,
       justifyContent: "center",
       alignItems: "center",
       position: "relative",
       marginHorizontal: 0,
+      borderRadius: 16,
+      backgroundColor: "#ffffff",
+      padding: 10,
     },
-    carTextContainer: {
+    carImageBackground: {
       width: "100%",
       height: "100%",
+      backgroundColor: "#ffffff",
+    },
+    imagePlaceholder: {
+      position: "absolute",
+      width: "100%",
+      height: "100%",
+      top: 0,
+      left: 0,
+      backgroundColor: "#f0f0f0",
       justifyContent: "center",
       alignItems: "center",
-      backgroundColor: "transparent",
-      borderRadius: 16,
-      padding: 24,
-      borderWidth: 0,
     },
-    carInfoRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
+    imageOverlay: {
+      position: "absolute",
       width: "100%",
-      paddingHorizontal: 16,
-      gap: 20,
+      height: "100%",
+      top: 0,
+      left: 0,
+      backgroundColor: "rgba(0, 0, 0, 0.2)",
     },
-    carText: {
-      fontSize: 18,
-      fontWeight: "normal",
-      color: "#1a1a1a",
+    carTitleWrapper: {
+      width: "100%",
+      backgroundColor: "#ffffff",
+      paddingVertical: 10,
+      paddingHorizontal: 20,
+      marginBottom: 8,
+      borderBottomWidth: 2,
+      borderBottomColor: "#e0e0e0",
+      minHeight: 55,
+      maxHeight: 75,
+      justifyContent: "center",
+    },
+    carTitleText: {
+      fontSize: 22,
+      fontWeight: "700",
+      color: "#000000",
       textAlign: "left",
-      flex: 1,
-      textShadowColor: "rgba(255, 255, 255, 0.8)",
-      textShadowOffset: { width: 1, height: 1 },
-      textShadowRadius: 2,
-    },
-    repairButton: {
-      flexDirection: "row",
-      alignItems: "center",
-      backgroundColor: "#2C4EEE",
-      paddingHorizontal: 16,
-      paddingVertical: 8,
-      borderRadius: 8,
-      shadowColor: "#000",
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.3,
-      shadowRadius: 4,
-      elevation: 5,
+      width: "100%",
     },
     repairButtonText: {
       color: "#ffffff",
@@ -380,11 +456,30 @@ const useStyles = createThemedStyles((theme) =>
     },
     bottomButtonsContainer: {
       paddingTop: 20,
-      width: "80%",
-      maxWidth: 300,
+      width: "90%",
+      flexDirection: "row",
       alignItems: "center",
+      justifyContent: "center",
       alignSelf: "center",
       marginBottom: 20,
+      gap: 10,
+    },
+    paginationContainer: {
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      marginBottom: 15,
+      gap: 8,
+    },
+    paginationDot: {
+      width: 8,
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: "#d0d0d0",
+    },
+    paginationDotActive: {
+      width: 24,
+      backgroundColor: "#2C4EEE",
     },
   })
 );

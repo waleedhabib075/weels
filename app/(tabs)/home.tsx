@@ -71,7 +71,7 @@ export default function HomeScreen() {
         {/* Logo and Text in bottom left corner */}
         <View style={styles.bottomLeftContainer}>
           <View style={styles.logoAndTextContainer}>
-            <LogoWithText />
+            <LogoWithText scale={0.65} />
           </View>
         </View>
       </KeyboardAvoidingView>
@@ -96,6 +96,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-start",
     paddingLeft: 20,
     width: "100%",
+    bottom: 20,
   },
   logo: {
     width: 40,
