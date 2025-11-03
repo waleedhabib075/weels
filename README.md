@@ -11,23 +11,27 @@ Weels is a cross-platform mobile and web application designed to revolutionize c
 ## ✨ Key Features
 
 ### 🚀 Core Features
+
 - **Cross-platform** - Single codebase for Web, iOS, and Android
 - **Car Search & Discovery** - Find your perfect vehicle with advanced filters
 - **Maintenance Tracking** - Keep your car in top condition with service reminders
 - **Expert Support** - 24/7 access to certified technicians
 
 ### 🔒 Security & Integration
+
 - **Secure Authentication** - Microsoft Graph API integration
 - **Real-time Chat** - Web-based Microsoft Teams integration
 - **Email Support** - Direct communication with support team
 - **Data Encryption** - End-to-end data protection
 
 ### 🌐 Web-Specific Features
+
 - **Progressive Web App (PWA)** - Installable on any device
 - **Offline Support** - Access key features without internet
 - **Responsive Design** - Optimized for all screen sizes
 
 ### 📱 Mobile-Specific Features
+
 - **Push Notifications** - Stay updated on maintenance and offers
 - **Camera Integration** - Upload photos of your vehicle
 - **Offline Mode** - Access important information without internet
@@ -35,6 +39,7 @@ Weels is a cross-platform mobile and web application designed to revolutionize c
 ## 🛠 Tech Stack
 
 ### Frontend
+
 - **Framework**: React Native with Expo
 - **Language**: TypeScript
 - **UI Components**: React Native Elements, NativeWind
@@ -42,22 +47,26 @@ Weels is a cross-platform mobile and web application designed to revolutionize c
 - **Navigation**: React Navigation
 
 ### Backend
+
 - **Authentication**: Microsoft Graph API
 - **Database**: Supabase
 - **Email Service**: Azure Functions
 - **Real-time Chat**: Microsoft Teams
 
 ### DevOps
+
 - **CI/CD**: GitHub Actions
 - **Hosting**: Vercel (Web), Expo Application Services (Mobile)
 - **Monitoring**: Application Insights
 
 ## 📱 Supported Platforms
+
 - **Web**: Chrome, Firefox, Safari, Edge (latest versions)
 - **Android**: 10.0 (API 29) and above
 - **iOS**: 13.0 and above (when available)
 
 ## 📊 Performance Metrics
+
 - **App Size**: < 30MB (Android APK)
 - **Load Time**: < 2s (Web, 4G)
 - **Time to Interactive**: < 3s
@@ -76,12 +85,14 @@ Weels is a cross-platform mobile and web application designed to revolutionize c
 ### 🛠 Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/yourusername/weels.git
    cd weels
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    # or
@@ -90,23 +101,23 @@ Weels is a cross-platform mobile and web application designed to revolutionize c
 
 3. **Set up environment variables**
    Create a `.env.local` file in the root directory with the following variables:
-   
+
    ```env
    # API Configuration
    EXPO_PUBLIC_API_ENDPOINT=https://weels-app-email.azurewebsites.net/api/app_email
-   
+
    # Azure AD Configuration
    AZURE_CLIENT_ID=your-client-id
    AZURE_TENANT_ID=your-tenant-id
    AZURE_CLIENT_SECRET=your-client-secret
-   
+
    # Supabase Configuration
    NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
    NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-key
-   
+
    # Email Configuration
    SUPPORT_EMAIL=support@weels.ai
-   
+
    # Optional: Enable debug mode
    DEBUG=true
    ```
@@ -149,9 +160,163 @@ weels/
 └── .github/               # GitHub workflows and templates
 ```
 
+## 📂 Folder-by-Folder Code Guide
+
+### app/
+
+- **Purpose**: Main application source (Expo Router). Screens map to routes, and subfolders group related screens.
+- **Key files**:
+  - `app/_layout.tsx`: Top-level layout and navigation shell.
+  - `app/index.tsx` and `app/index.web.tsx`: Landing route for native/web.
+  - `app/WebLayout.tsx`: Web layout wrapper.
+
+#### app/(tabs)/
+
+- **Purpose**: Bottom tab navigation screens.
+- **Important screens**:
+  - `home.tsx`: Home tab UI.
+  - `mycar.tsx`: Entry to personal car management.
+  - `cars.tsx`: Shows saved cars in a horizontally scrolling carousel using `react-native-snap-carousel`. It:
+    - Loads cars from `utils/carStorage.ts` on focus and mount.
+    - Renders each car slide with title and main image.
+    - Provides pagination dots that call `snapToItem(index)`.
+    - Navigates to `savedCarDetails` on slide press and to `repair` for the selected car via the bottom button.
+  - `carsearch.tsx`, `search/`: Search flows for cars.
+  - `deals.tsx` and `deals/`: Deals discovery and details.
+  - `help.tsx`, `profile.tsx`, `paymentMethods.tsx`, `subscriptionspage.tsx`: Account and support related views.
+  - `repair.tsx`: Repair-related tab entry.
+  - `_layout.tsx`: Tabs layout configuration.
+
+#### app/components/
+
+- **Purpose**: Reusable UI components used across screens.
+- **Notable components**:
+  - `BackButton.tsx`: Consistent back navigation button.
+  - `customBottomNavigation.tsx`: Bottom navigation actions used on multiple screens.
+  - `custombutton.tsx` / `subbutton.tsx` / `paymentbutton.tsx`: Button variants.
+  - `priceInput.tsx`: Price input with formatting/validation helpers.
+  - `EmbeddedChatbox.tsx`: Embedded support/chat widget.
+  - `LogoWithText.tsx`, `splashScreen.tsx`, `SectionNavigator.tsx`: Branding and navigation helpers.
+
+#### app/ (top-level screens)
+
+- `about.tsx`, `aboutWeels.tsx`: About pages (with `about.web.tsx` for web)
+- `blog.tsx`, `blog.web.tsx`, `(tabs)/blogs/*`: Blog list/details/search for web and native
+- `carDetails.tsx`, `savedCarDetails.tsx`: Car detail views (selected car info and history)
+- `carsSwipers.tsx`, `carSwipe.tsx`: Alternative swipe UIs for cars
+- `contactInformation.tsx`, `support.tsx`, `support.web.tsx`: Support/contact pages
+- `filters.tsx`: Filter UI for searches
+- `forgotpass.tsx`, `join.tsx`, `join.web.tsx`: Auth-related flows
+- `newcars.tsx`, `newCarDetails.tsx`: Add new car flows
+- `premiumPlan.tsx`, `subscriptions.tsx`: Subscription purchase/management
+- `questionaire.tsx`, `questions.tsx`: Questionnaires for user/car profiling
+- `RecommendedShops.tsx`, `RepairServices.tsx`, `repairDetails.tsx`: Repair recommendations and details
+- `search.tsx`, `search.web.tsx`: Entry points to search
+
+### components/
+
+- **Purpose**: Shared UI primitives and layout used by both app and web routes.
+- **Highlights**:
+  - `ClientLayout.tsx`, `layout.tsx`: Layout containers
+  - `Header.tsx`, `FooterNavigation.tsx`, `footer.tsx`: Site chrome
+  - `ParallaxScrollView.tsx`, `Collapsible.tsx`: Advanced UI effects
+  - `ThemedText.tsx`, `ThemedView.tsx`: Theme-aware primitives
+  - `ServiceStats.tsx`, `SubscriptionCard.tsx`: Feature-specific widgets
+  - `ui/`: Smaller UI building blocks
+  - `web/`: Web-only components
+
+### hooks/
+
+- `useTheme.tsx`, `useThemeColor.ts`, `useColorScheme(.web).ts`, `useFonts.ts`: Theme, color, and font loading hooks consumed by screens and components.
+
+### utils/
+
+- `carStorage.ts`: Async storage helpers for saving/reading cars. Consumed by `app/(tabs)/cars.tsx` and related detail screens.
+- `serviceStorage.ts`: Storage for services/repairs selection.
+- `carFilterUtils.ts`: Utility functions for car filtering.
+- `send-email.ts`: Client-side email send helper to backend endpoint.
+- `socialIntents.ts`: Social/chat integration helpers.
+- `fontHelper.ts`: Font-related helpers.
+- `route.js`: Route utilities.
+
+### constants/
+
+- `Cars.ts`, `Colors.ts`, `theme.ts`: Static data, color palette, and theme tokens shared across the app.
+
+### context/
+
+- `preferencesContext.tsx`: React Context for user/app preferences (e.g., theme, settings), used by UI to persist choices.
+
+### config/
+
+- `supabase.ts`: Supabase client configuration used wherever backend reads/writes are performed.
+
+### assets/
+
+- `fonts/`: Custom fonts loaded via `hooks/useFonts.ts`.
+- `images/`: Static images and SVGs consumed by UI components and screens.
+
+### android/ (and iOS if present)
+
+- Native project scaffolding for building Android (and iOS). Adjust permissions, Gradle settings, and native modules here when needed.
+
+### dist/, web/, dist.zip
+
+- Static export/build outputs for the web distribution.
+
+### scripts/
+
+- `reset-project.js`: Utility script to reset local project state.
+
+### types/
+
+- Global TypeScript declarations for external libs and ambient types.
+
+### Root configuration
+
+- `app.json`, `babel.config.js`, `tailwind.config.ts`, `tsconfig.json`, `vercel.json`, `netlify.toml`: Tooling and platform configs.
+
+## 🔍 Notable Flows
+
+- **Car carousel (app/(tabs)/cars.tsx)**: Loads cars from storage, displays with `react-native-snap-carousel`, keeps index state in `currentCarIndex`, and navigates to details/repair based on the selected slide.
+- **Support email**: UI screens (`support.tsx`/web) invoke `utils/send-email.ts` → Azure Function endpoint (see environment variables) → Microsoft Graph to send email.
+
+## 🌐 Web-specific Code and Behavior
+
+### Platform-specific routes and components
+
+- `app/index.web.tsx`: Web landing route override (web-specific layout/SEO friendly content).
+- `app/about.web.tsx`, `app/blog.web.tsx`, `app/support.web.tsx`: Web-optimized versions of screens (e.g., larger layouts, different navigation blocks).
+- `components/web/*`: Components used only on web (e.g., social links, web-only wrappers).
+- `components/ClientLayout.tsx`, `components/layout.tsx`, `app/WebLayout.tsx`: Layout primitives used to compose web pages with header/footer and main content areas.
+- `global.css`: Global styles applied on web build for base typography/resets.
+
+### How web selection works
+
+- React Native + Expo Router prefers files with `.web.tsx` when running on web. If a `.web.tsx` file exists next to a platform-neutral file, the web version is used automatically.
+- Shared logic stays in platform-neutral modules (e.g., hooks, utils), while view/layout differences are implemented in `.web.tsx` siblings.
+
+### Web assets and build output
+
+- `web/`: Static HTML entry points used for serverless/static hosting.
+- `dist/`: Production web build output (static export). Deployed to Netlify/Vercel or any static host.
+- `webpack.config.js`: Customizations for the web bundling pipeline.
+
+### Deployment configuration
+
+- `vercel.json`: Vercel routing/headers/static config for web deploys.
+- `netlify.toml`: Netlify redirects and headers for SPA/static export.
+
+### Notable web-only UX and features
+
+- Larger page layouts with persistent header/footer (`Header.tsx`, `FooterNavigation.tsx`, `footer.tsx`).
+- Parallax/scroll behaviors via `ParallaxScrollView.tsx` and `Collapsible.tsx` adapted for desktop.
+- Blog pages under `app/(tabs)/blogs/*` are linkable as traditional web pages with search (`SearchBlog.tsx`).
+
 ## 🚦 Running the Application
 
 ### Web Development
+
 ```bash
 # Start the development server
 npm run web
@@ -160,6 +325,7 @@ yarn web
 ```
 
 ### Android Development
+
 ```bash
 # Start the development server
 npm run android
@@ -168,6 +334,7 @@ yarn android
 ```
 
 ### iOS Development (macOS only)
+
 ```bash
 # Install iOS dependencies
 cd ios && pod install && cd ..
@@ -182,20 +349,21 @@ yarn ios
 
 ### Environment Variables
 
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `EXPO_PUBLIC_API_ENDPOINT` | Base URL for API endpoints | Yes |
-| `AZURE_CLIENT_ID` | Azure AD Application ID | Yes |
-| `AZURE_TENANT_ID` | Azure AD Tenant ID | Yes |
-| `AZURE_CLIENT_SECRET` | Azure AD Client Secret | Yes |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project URL | Yes |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase Anon Key | Yes |
-| `SUPPORT_EMAIL` | Support email address | No |
-| `DEBUG` | Enable debug mode | No |
+| Variable                        | Description                | Required |
+| ------------------------------- | -------------------------- | -------- |
+| `EXPO_PUBLIC_API_ENDPOINT`      | Base URL for API endpoints | Yes      |
+| `AZURE_CLIENT_ID`               | Azure AD Application ID    | Yes      |
+| `AZURE_TENANT_ID`               | Azure AD Tenant ID         | Yes      |
+| `AZURE_CLIENT_SECRET`           | Azure AD Client Secret     | Yes      |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Supabase Project URL       | Yes      |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase Anon Key          | Yes      |
+| `SUPPORT_EMAIL`                 | Support email address      | No       |
+| `DEBUG`                         | Enable debug mode          | No       |
 
 ### App Configuration
 
 Edit `app.json` to configure:
+
 - App name and display name
 - Version and build numbers
 - Icons and splash screen
@@ -205,6 +373,7 @@ Edit `app.json` to configure:
 ## 📦 Building for Production
 
 ### Android APK
+
 ```bash
 # Build the Android APK
 expo build:android -t apk
@@ -214,6 +383,7 @@ expo build:android -t app-bundle
 ```
 
 ### Web Build
+
 ```bash
 # Create a production build for web
 npm run build
@@ -260,7 +430,9 @@ The app uses Azure Functions with Microsoft Graph API for sending emails. See th
 ### Common Issues
 
 #### App Stuck on Splash Screen
+
 If the app gets stuck on the splash screen after building the APK:
+
 1. Check the device logs:
    ```bash
    adb logcat *:E
@@ -275,6 +447,7 @@ If the app gets stuck on the splash screen after building the APK:
    - Check for native module compatibility
 
 #### Android Build Issues
+
 ```bash
 # Clean build
 cd android && ./gradlew clean && cd ..
@@ -284,6 +457,7 @@ expo start -c
 ```
 
 #### iOS Build Issues
+
 ```bash
 # Clean build
 cd ios && pod deintegrate && pod install && cd ..
@@ -303,6 +477,7 @@ We welcome contributions! Please follow these steps:
 5. Open a Pull Request
 
 ### Code Style
+
 - Follow the [React Native Style Guide](https://github.com/airbnb/javascript/tree/master/react)
 - Use TypeScript types and interfaces
 - Write meaningful commit messages
@@ -328,12 +503,14 @@ For support, email support@weels.ai or open an issue on GitHub.
 ## 📱 Platform-Specific Setup
 
 ### Android Setup
+
 1. Install Android Studio
 2. Install Android SDK Platform 33 or later
 3. Set up Android Emulator or connect a physical device
 4. Enable USB debugging on your device
 
 ### iOS Setup (macOS only)
+
 1. Install Xcode from the Mac App Store
 2. Install Xcode Command Line Tools
 3. Install CocoaPods
@@ -360,6 +537,7 @@ weels/
 ## Building for Production
 
 ### Android APK
+
 ```bash
 # Build the Android APK
 expo build:android -t apk
@@ -369,6 +547,7 @@ expo build:android -t app-bundle
 ```
 
 ### Web Build
+
 ```bash
 # Create a production build for web
 npm run build
@@ -511,6 +690,7 @@ The support email feature uses Azure Functions with Microsoft Graph API to send 
 #### Step 2: Copy Credentials
 
 From the **Overview** page, copy:
+
 - **Application (client) ID** → Your `AZURE_CLIENT_ID`
 - **Directory (tenant) ID** → Your `AZURE_TENANT_ID`
 
@@ -555,13 +735,13 @@ From the **Overview** page, copy:
 2. Navigate to **Configuration** (under Settings)
 3. Click **+ New application setting** for each:
 
-| Name | Value |
-|------|-------|
-| `AZURE_CLIENT_ID` | Your app client ID from Step 2 |
+| Name                  | Value                          |
+| --------------------- | ------------------------------ |
+| `AZURE_CLIENT_ID`     | Your app client ID from Step 2 |
 | `AZURE_CLIENT_SECRET` | Your client secret from Step 3 |
-| `AZURE_TENANT_ID` | Your tenant ID from Step 2 |
-| `SENDER_EMAIL` | `hello@weels.ai` |
-| `RECIPIENT_EMAIL` | `hello@weels.ai` |
+| `AZURE_TENANT_ID`     | Your tenant ID from Step 2     |
+| `SENDER_EMAIL`        | `hello@weels.ai`               |
+| `RECIPIENT_EMAIL`     | `hello@weels.ai`               |
 
 4. Click **Save** at the top
 5. Click **Continue** when prompted about restart
@@ -612,6 +792,7 @@ Azure will automatically install dependencies.
 2. Click **Code + Test**
 3. Click **Test/Run**
 4. Body:
+
 ```json
 {
   "name": "Test User",
@@ -619,6 +800,7 @@ Azure will automatically install dependencies.
   "message": "This is a test"
 }
 ```
+
 5. Click **Run**
 
 #### Test with cURL
@@ -630,6 +812,7 @@ curl -X POST https://weels-app-email.azurewebsites.net/api/app_email \
 ```
 
 Expected response:
+
 ```json
 {
   "success": true,
@@ -658,22 +841,27 @@ Expected response:
 ## Troubleshooting
 
 ### Error: "Failed to get access token"
+
 - Verify `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TENANT_ID` in Function App Configuration
 - Check client secret hasn't expired
 
 ### Error: "Insufficient privileges"
+
 - Ensure `Mail.Send` permission has admin consent granted
 - Wait 5-10 minutes for permissions to propagate
 
 ### Error: "Invalid recipient"
+
 - Verify `SENDER_EMAIL` is a valid mailbox in your Office 365 organization
 - Account must have Exchange Online license
 
 ### CORS errors
+
 - Add your frontend URL to CORS settings in Function App
 - For local dev, add `http://localhost:8081`
 
 ### Emails not arriving
+
 - Check spam/junk folder
 - Verify `RECIPIENT_EMAIL` is correct
 - Check Azure Function logs: **Functions** → **app_email** → **Monitor**
@@ -683,10 +871,12 @@ Expected response:
 ## Learn More
 
 ### Expo Resources
+
 - [Expo documentation](https://docs.expo.dev/)
 - [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/)
 
 ### Azure Resources
+
 - [Azure Functions documentation](https://docs.microsoft.com/azure/azure-functions/)
 - [Microsoft Graph API](https://docs.microsoft.com/graph/)
 
@@ -712,6 +902,7 @@ Expected response:
 ## Cost Estimate
 
 **Azure Function (Consumption Plan):**
+
 - First 1 million executions/month: FREE
 - Estimated cost for 1,000 support emails/month: ~$0.00
 
@@ -722,6 +913,7 @@ Expected response:
 ## Support
 
 For issues or questions:
+
 1. Check Azure Function logs in Azure Portal
 2. Verify all environment variables are set correctly
 3. Ensure API permissions are granted with admin consent

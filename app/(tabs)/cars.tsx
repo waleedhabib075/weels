@@ -5,9 +5,9 @@ import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Dimensions,
+  FlatList,
   Image,
   Platform,
-  RefreshControl,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -29,13 +29,13 @@ export default function MyCars() {
   const styles = useStyles();
   const [cars, setCars] = useState<Car[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [currentCarIndex, setCurrentCarIndex] = useState(0);
+  const flatListRef = useRef<FlatList<any>>(null);
   const scrollViewRef = useRef<ScrollView>(null);
+  const [instructionHeight, setInstructionHeight] = useState(0);
 
   const loadCars = useCallback(async () => {
     try {
-      setRefreshing(true);
       const savedCars = await getCars();
       console.log("Loaded cars:", savedCars); // Debug log
       setCars(savedCars);
@@ -43,7 +43,6 @@ export default function MyCars() {
     } catch (error) {
       console.error("Error loading cars:", error);
     } finally {
-      setRefreshing(false);
       setIsLoading(false);
     }
   }, []);
@@ -183,15 +182,30 @@ export default function MyCars() {
           </View>
         ) : (
           <>
+            <Text style={styles.carsTitle}>Tracking Repairs</Text>
             <View style={styles.carsHeader}>
-              <Text style={styles.carsTitle}>Tracking Repairs</Text>
-              <Text style={styles.carsInstruction}>
-                Click on the Repair button to see recommended and past repairs
-              </Text>
-              <Text style={styles.carsDescription}>
-                Swipe to browse your cars ({cars.length}{" "}
-                {cars.length === 1 ? "car" : "cars"})
-              </Text>
+              <View style={styles.carsHeaderBetween}>
+                {/* Spacer equal to instruction height to center the title */}
+                <View style={{ height: instructionHeight }} />
+                <Text
+                  style={styles.carsInstruction}
+                  onLayout={(e) =>
+                    setInstructionHeight(e.nativeEvent.layout.height)
+                  }
+                >
+                  Click on the Repair button to see recommended and past repairs
+                </Text>
+              </View>
+              <View style={styles.carsDescriptionRow}>
+                <Text style={styles.carsDescription}>
+                  <Text style={{ color: "#2C4EEE", fontWeight: "700" }}>
+                    Swipe
+                  </Text>{" "}
+                  to browse your cars ({cars.length}{" "}
+                  {cars.length === 1 ? "car" : "cars"})
+                </Text>
+                <Ionicons name="arrow-forward" size={20} color="#2C4EEE" />
+              </View>
             </View>
 
             {/* Pagination Dots */}
@@ -205,12 +219,19 @@ export default function MyCars() {
                       index === currentCarIndex && styles.paginationDotActive,
                     ]}
                     onPress={() => {
-                      const scrollView = scrollViewRef.current;
-                      if (scrollView) {
-                        scrollView.scrollTo({
-                          x: index * width * 0.9,
-                          animated: true,
-                        });
+                      if (Platform.OS === "web") {
+                        const sv = scrollViewRef.current as any;
+                        if (sv && typeof sv.scrollTo === "function") {
+                          sv.scrollTo({
+                            x: index * width * 0.9,
+                            animated: true,
+                          });
+                        }
+                        return;
+                      }
+                      const fl = flatListRef.current as any;
+                      if (fl && typeof fl.scrollToIndex === "function") {
+                        fl.scrollToIndex({ index, animated: true });
                       }
                     }}
                   />
@@ -218,29 +239,47 @@ export default function MyCars() {
               </View>
             )}
 
-            <ScrollView
-              ref={scrollViewRef}
-              horizontal
-              pagingEnabled
-              showsHorizontalScrollIndicator={false}
-              style={styles.carsSlider}
-              contentContainerStyle={styles.carsSliderContent}
-              onMomentumScrollEnd={(event) => {
-                const contentOffsetX = event.nativeEvent.contentOffset.x;
-                const index = Math.round(contentOffsetX / (width * 0.9));
-                setCurrentCarIndex(index);
-              }}
-              refreshControl={
-                <RefreshControl
-                  refreshing={refreshing}
-                  onRefresh={loadCars}
-                  colors={["#2C4EEE"]}
-                  tintColor="#2C4EEE"
-                />
-              }
-            >
-              {cars.map((car, index) => renderCarSlide(car, index))}
-            </ScrollView>
+            {Platform.OS === "web" ? (
+              <ScrollView
+                ref={scrollViewRef}
+                horizontal
+                pagingEnabled
+                showsHorizontalScrollIndicator={false}
+                style={styles.carsSlider}
+                contentContainerStyle={styles.carsSliderContent}
+                onMomentumScrollEnd={(event) => {
+                  const contentOffsetX = event.nativeEvent.contentOffset.x;
+                  const index = Math.round(contentOffsetX / (width * 0.9));
+                  setCurrentCarIndex(index);
+                }}
+              >
+                {cars.map((car, index) => renderCarSlide(car, index))}
+              </ScrollView>
+            ) : (
+              <FlatList
+                ref={flatListRef}
+                data={cars}
+                horizontal
+                pagingEnabled
+                keyExtractor={(item: Car) => item.id}
+                showsHorizontalScrollIndicator={false}
+                style={styles.carsSlider}
+                contentContainerStyle={styles.carsSliderContent}
+                renderItem={({ item, index }) =>
+                  renderCarSlide(item as Car, index)
+                }
+                onMomentumScrollEnd={(event) => {
+                  const contentOffsetX = event.nativeEvent.contentOffset.x;
+                  const index = Math.round(contentOffsetX / (width * 0.9));
+                  setCurrentCarIndex(index);
+                }}
+                getItemLayout={(data, index) => ({
+                  length: width * 0.9,
+                  offset: width * 0.9 * index,
+                  index,
+                })}
+              />
+            )}
 
             <View style={styles.bottomButtonsContainer}>
               {cars.length > 0 && cars[currentCarIndex] && (
@@ -286,18 +325,16 @@ const useStyles = createThemedStyles((theme) =>
     },
     header: {
       paddingTop: Platform.OS === "ios" ? 60 : 50,
-      paddingBottom: 20,
       alignItems: "center",
       justifyContent: "center",
+      marginBottom: 10, // tighter spacing below "MY CARS"
     },
     pageTitle: {
       fontSize: 28,
       fontWeight: "bold",
       color: "#2C4EEE",
       textAlign: "center",
-      justifyContent: "center",
-      alignItems: "center",
-      marginBottom: 8,
+      marginBottom: -10,
     },
     content: {
       flex: 1,
@@ -352,15 +389,22 @@ const useStyles = createThemedStyles((theme) =>
     },
     carsHeader: {
       alignItems: "center",
-      marginBottom: 30,
-      marginTop: 0,
+      justifyContent: "center",
+      marginBottom: 25,
+      marginTop: 10, // positions "Tracking Repairs" closer to MY CARS
+    },
+    carsHeaderBetween: {
+      width: "100%",
+      alignItems: "center",
+      justifyContent: "space-between",
     },
     carsTitle: {
       fontSize: 22,
-      fontWeight: "600",
+      fontWeight: "700",
       color: "#1a1a1a",
-      marginBottom: 12,
       textAlign: "center",
+      paddingHorizontal: 20,
+      marginVertical: 12, // balanced vertical space above and below
     },
     carsInstruction: {
       fontSize: 16,
@@ -374,6 +418,12 @@ const useStyles = createThemedStyles((theme) =>
       color: "#4a4a4a",
       textAlign: "left",
       lineHeight: 24,
+    },
+    carsDescriptionRow: {
+      width: "100%",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
     },
     carsSlider: {
       width: width * 0.9,
