@@ -313,6 +313,210 @@ weels/
 - Parallax/scroll behaviors via `ParallaxScrollView.tsx` and `Collapsible.tsx` adapted for desktop.
 - Blog pages under `app/(tabs)/blogs/*` are linkable as traditional web pages with search (`SearchBlog.tsx`).
 
+## 📘 Folder-by-Folder File Reference (Detailed)
+
+### app/(tabs)/
+
+- `_layout.tsx`: Tab navigator layout.
+- `home.tsx`: Home tab content.
+- `mycar.tsx`: Entry to user’s cars hub.
+- `cars.tsx`: Horizontal car slider with pagination and actions.
+- `carsearch.tsx`: Car search inside tabs.
+- `deals.tsx`: Deals hub index.
+- `deals/dealmenu.tsx`: Deals categories.
+- `deals/resultdeals.tsx`: Deal results.
+- `deals/searchdeal.tsx`: Deal search.
+- `deals/weelsdeal.tsx`: Featured Weels deals.
+- `deals/yourdeals.tsx`: User’s saved deals.
+- `help.tsx`: Help center.
+- `paymentMethods.tsx`: Payment methods.
+- `profile.tsx`: Profile/settings.
+- `repair.tsx`: Repairs entry.
+- `subscriptionspage.tsx`: Subscriptions summary.
+- `search/ existing.tsx | filter.tsx | search.tsx | searchmenu.tsx`: In-tab search flow.
+- `blogs/blog.tsx | blogs/SearchBlog.tsx`: Blogs list and search.
+
+### app/ (top-level screens)
+
+- `_layout.tsx`: Root layout.
+- `index.tsx`, `index.web.tsx`: Root route (native/web).
+- `about.tsx`, `about.web.tsx`, `aboutWeels.tsx`: About pages.
+- `blog.tsx`, `blog.web.tsx`, `blogpage.tsx`: Blog pages.
+- `carDetails.tsx`, `savedCarDetails.tsx`: Car details.
+- `carsSwipers.tsx`, `carSwipe.tsx`: Alternate swipe UIs.
+- `contactInformation.tsx`: Contact form.
+- `filters.tsx`: Filters UI.
+- `forgotpass.tsx`: Password recovery.
+- `help.tsx`: Help (top-level).
+- `join.tsx`, `join.web.tsx`: Join/Sign-up.
+- `mschat.tsx`: Microsoft chat embed.
+- `newcars.tsx`, `newCarDetails.tsx`: Add car flow.
+- `premiumPlan.tsx`: Premium plan.
+- `questionaire.tsx`, `questions.tsx`: Questionnaires.
+- `RecommendedShops.tsx`: Shop recommendations.
+- `RepairServices.tsx`, `repair.tsx`, `repairDetails.tsx`: Repair flows.
+- `search.tsx`, `search.web.tsx`: Search entry (native/web).
+- `subscriptions.tsx`: Subscription management.
+- `support.tsx`, `support.web.tsx`: Support pages (native/web).
+- `WebLayout.tsx`: Web layout wrapper.
+
+### app/components/
+
+- `BackButton.tsx`: Back navigation.
+- `customBottomNavigation.tsx`: Bottom actions.
+- `custombutton.tsx`, `subbutton.tsx`, `paymentbutton.tsx`: Button variants.
+- `EmbeddedChatbox.tsx`: Chat widget.
+- `LogoWithText.tsx`: Brand logo + text.
+- `priceInput.tsx`: Price input helpers.
+- `SectionNavigator.tsx`: Section navigation.
+- `splashScreen.tsx`: Splash/loader UI.
+- `CreditCardBrand.tsx`: Card brand detection.
+
+### components/ (shared)
+
+- `ClientLayout.tsx`, `layout.tsx`: Layout shells.
+- `Header.tsx`, `footer.tsx`, `FooterNavigation.tsx`: Header/footer.
+- `ParallaxScrollView.tsx`, `Collapsible.tsx`: UI effects.
+- `ThemedText.tsx`, `ThemedView.tsx`: Theme primitives.
+- `ServiceStats.tsx`, `SubscriptionCard.tsx`: Feature widgets.
+- `HapticTab.tsx`, `HelloWave.tsx`, `ExternalLink.tsx`: Utilities & UX.
+- `ui/*`: Small primitives.
+- `web/*`: Web-only components.
+- `__tests__/*`: Tests & snapshots.
+
+### hooks/
+
+- `useTheme.tsx`, `useThemeColor.ts`: Theme helpers.
+- `useColorScheme.ts`, `useColorScheme.web.ts`: Color scheme detection.
+- `useFonts.ts`: Font loader.
+
+### utils/
+
+- `carStorage.ts`: Car storage (CRUD) helpers.
+- `serviceStorage.ts`: Service/repair storage.
+- `carFilterUtils.ts`: List filtering helpers.
+- `send-email.ts`: Calls email backend.
+- `socialIntents.ts`: Social/chat integration.
+- `fontHelper.ts`: Font helpers.
+- `route.js`: Route utilities.
+
+### constants/
+
+- `cars.ts`: Sample car data.
+- `Colors.ts`: Color palette.
+- `theme.ts`: Theme tokens.
+
+### context/
+
+- `preferencesContext.tsx`: Preferences provider.
+
+### config/
+
+- `supabase.ts`: Supabase client config.
+
+### assets/
+
+- `fonts/*`: Custom fonts.
+- `images/*`: App images & SVGs.
+
+### scripts/
+
+- `reset-project.js`: Reset caches and state.
+
+### types/
+
+- `global.d.ts`, `social-intents.d.ts`: Ambient types.
+
+### Root
+
+- `app.json`, `babel.config.js`, `tailwind.config.ts`, `tsconfig.json`: App/tooling configs.
+- `vercel.json`, `netlify.toml`: Web deployment config.
+- `webpack.config.js`: Web bundler overrides.
+
+## 🧭 Architecture Overview
+
+- Routing: Expo Router (`app/` maps to routes; `_layout.tsx` defines nested layouts/tabs)
+- State: Local state + Context (`context/preferencesContext.tsx`)
+- Theming: `hooks/useTheme.tsx`, `constants/Colors.ts`, `constants/theme.ts`
+- Storage: Async storage helpers in `utils/*Storage.ts`
+- Networking: `config/supabase.ts` for DB; `utils/send-email.ts` for Azure email
+- Platform-specific: `.web.tsx` files override UI for web where needed
+
+## 🔄 Navigation & Data Flow
+
+- Enter app via `app/index(.web).tsx` → tabs (`app/(tabs)/_layout.tsx`) → screens like `cars.tsx`
+- `cars.tsx` loads cars (`utils/carStorage.ts`) on mount/focus, tracks `currentCarIndex`, and routes to details/repairs using route params
+- Support flows call `utils/send-email.ts` → Azure Function → Microsoft Graph
+
+## 🧱 Data Models (Core)
+
+- Car:
+  - `id: string`
+  - `make?: string`, `model?: string`, `year?: string | number`, `vin?: string`
+  - `images?: { uri: string }[]` (first image displayed on slide)
+
+## 💾 Storage Keys
+
+- Cars: managed in `utils/carStorage.ts` (internal key, normalized I/O)
+- Services: `utils/serviceStorage.ts` stores user-selected services/repairs
+
+## 🖼 Screen Details (Key Files)
+
+### app/(tabs)/cars.tsx
+
+- Purpose: Show saved cars as slides with actions and pagination
+- Loads cars on mount/focus; uses ScrollView on web and FlatList on native for horizontal paging
+- Maintains `currentCarIndex`; updates on scroll end; dots call `scrollTo`/`scrollToIndex`
+- Press slide → `savedCarDetails` with `carId`; Press Repairs → `repair` with `carId` and computed name
+- Title centering: spacer equals instruction height ensures “Tracking Repairs” is vertically centered between page header and instruction
+
+### app/savedCarDetails.tsx
+
+- Display full car info by `carId`, including specs and images
+
+### app/(tabs)/repair.tsx, app/repairDetails.tsx
+
+- Repair index and detail; read params from navigation; show recommendations/history
+
+### app/newcars.tsx, app/newCarDetails.tsx
+
+- Add car flow; persist via `carStorage.ts` then navigate back
+
+### app/(tabs)/deals/\*
+
+- Deal discovery/search/result screens grouped by function
+
+### app/(tabs)/search/\* and app/search(.web).tsx
+
+- Search flows and result UIs; filters in `filter.tsx`
+
+### app/support(.web).tsx + utils/send-email.ts
+
+- Support form → POST to Azure Function (`EXPO_PUBLIC_API_ENDPOINT`); basic error handling in util
+
+## 🧩 Component Details (Selected)
+
+- app/components/customBottomNavigation.tsx: bottom action bar used across screens
+- app/components/custombutton.tsx, subbutton.tsx, paymentbutton.tsx: styled button variants
+- app/components/BackButton.tsx: consistent back navigation
+- components/Header.tsx, footer.tsx, FooterNavigation.tsx: site chrome
+- components/ParallaxScrollView.tsx, Collapsible.tsx: advanced scroll/UX wrappers
+
+## 🎨 Theming
+
+- Use `useTheme()` and tokens from `constants/Colors.ts`, `constants/theme.ts`; avoid hard-coded colors where feasible
+
+## ⚙️ Utilities (Contracts)
+
+- utils/carStorage.ts: `getCars(): Promise<Car[]>` and CRUD; returns normalized arrays
+- utils/serviceStorage.ts: persist user-selected services/repairs
+- utils/send-email.ts: `sendSupportEmail(payload) → Promise<{ success: boolean }>`
+
+## 🌍 Web Differences
+
+- `.web.tsx` overrides for screens; shared logic in hooks/utils
+- `global.css` applies base web styles
+
 ## 🚦 Running the Application
 
 ### Web Development
