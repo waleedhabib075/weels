@@ -5,7 +5,7 @@
  * @version 1.0.0
  */
 
-import { Ionicons } from "@expo/vector-icons";
+import { IconSymbol } from "@/components/ui/IconSymbol";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, ViewStyle } from "react-native";
 
@@ -14,13 +14,13 @@ import { StyleSheet, Text, TouchableOpacity, ViewStyle } from "react-native";
  * @typedef {Object} CustomButtonProps
  * @property {string} title - The text to display on the button
  * @property {() => void} onPress - Function to call when the button is pressed
- * @property {keyof typeof Ionicons.glyphMap} [icon] - Optional Ionicons icon name
+ * @property {string} [icon] - Optional icon name (supports IconSymbol names)
  * @property {ViewStyle} [style] - Additional styles to apply to the button
  */
 type CustomButtonProps = {
   title: string;
   onPress: () => void;
-  icon?: keyof typeof Ionicons.glyphMap;
+  icon?: string;
   style?: ViewStyle;
   disabled?: boolean;
 };
@@ -59,8 +59,8 @@ const CustomButton: React.FC<CustomButtonProps> = ({
       disabled={disabled}
     >
       {icon && (
-        <Ionicons
-          name={icon}
+        <IconSymbol
+          name={icon as any}
           size={20}
           color="#fff"
           style={styles.buttonIcon}
@@ -84,21 +84,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderRadius: 8,
     backgroundColor: "#2C4EEE",
-  },
-  disabledButton: {
-    opacity: 0.6,
+    gap: 10, // ✅ easy spacing between icon and text
   },
   buttonIcon: {
-    marginRight: 8,
-    alignSelf: "center", // makes sure the icon aligns with text middle
+    alignSelf: "center",
+    textAlign: "center",
   },
   buttonText: {
     color: "#fff",
     fontSize: 16,
     fontWeight: "500",
-    textAlignVertical: "center", // fixes Android text vertical alignment
-    includeFontPadding: false, // removes extra padding
-    lineHeight: 20, // helps balance text height with icon
+    textAlignVertical: "center",
+    includeFontPadding: false,
+    lineHeight: 20,
+  },
+  disabledButton: {
+    opacity: 0.6,
   },
 });
 

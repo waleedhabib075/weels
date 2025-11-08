@@ -134,7 +134,7 @@ export default function RootLayout() {
    */
   useEffect(() => {
     if (Platform.OS === "web" && typeof document !== "undefined") {
-      document.title = "Weels";
+      document.title = "weels";
 
       const link = document.createElement("link");
       link.rel = "stylesheet";
@@ -273,6 +273,7 @@ export default function RootLayout() {
           <Stack.Screen name="newCarDetails" options={{ headerShown: false }} />
           <Stack.Screen name="carsearch" options={{ headerShown: false }} />
           <Stack.Screen name="blogpage" options={{ headerShown: false }} />
+          <Stack.Screen name="forumpage" options={{ headerShown: false }} />
           <Stack.Screen name="subscriptions" options={{ headerShown: false }} />
           <Stack.Screen name="repair" options={{ headerShown: false }} />
           <Stack.Screen name="help" options={{ headerShown: false }} />

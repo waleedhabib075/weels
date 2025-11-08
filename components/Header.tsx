@@ -212,6 +212,25 @@ export default function Header() {
         </Pressable>
 
         <Pressable
+          style={[styles.navItem, pathname === "/forum" && styles.activeNavItem]}
+          onPress={() => router.replace("/forum")}
+        >
+          <MaterialIcons
+            name="forum"
+            size={24}
+            color={pathname === "/forum" ? "#2C4EEE" : "#555555"}
+          />
+          <Text
+            style={[
+              styles.navText,
+              pathname === "/forum" && styles.activeNavText,
+            ]}
+          >
+            Forum
+          </Text>
+        </Pressable>
+
+        <Pressable
           style={[
             styles.navItem,
             pathname === "/search" && styles.activeNavItem,

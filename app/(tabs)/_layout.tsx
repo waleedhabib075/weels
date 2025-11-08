@@ -93,6 +93,12 @@ export default function TabLayout() {
             }}
           />
           <Tabs.Screen
+            name="forum"
+            options={{
+              title: "Forum",
+            }}
+          />
+          <Tabs.Screen
             name="mycar"
             options={{
               title: "My Car",

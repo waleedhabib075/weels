@@ -4,7 +4,7 @@
     "slug": "weels",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "Weels",
+    "scheme": "weels",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "icon": "./assets/images/adaptive-foreground.png",

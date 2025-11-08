@@ -8,6 +8,7 @@
  */
 
 import Layout from "@/components/layout";
+import Constants from "expo-constants";
 import { usePathname } from "expo-router";
 import { useState } from "react";
 import {
@@ -20,13 +21,9 @@ import {
   Text,
   TextInput,
   View,
-  StyleProp,
-  ViewStyle,
-  TextStyle,
 } from "react-native";
 import Footer from "../components/footer";
 import CustomButton from "./components/custombutton";
-import Constants from 'expo-constants';
 
 /**
  * Navigation options for the Support screen.
@@ -51,8 +48,9 @@ export const options = {
  * @property {string} [chatEndpoint] - The base URL for the live chat API (if applicable).
  */
 const API_CONFIG = {
-  endpoint: Constants.expoConfig?.extra?.apiEndpoint || 
-            'https://weels-app-email-bbfdf6fdbzfjfybu.centralus-01.azurewebsites.net/api/app_email',
+  endpoint:
+    Constants.expoConfig?.extra?.apiEndpoint ||
+    "https://weels-app-email-bbfdf6fdbzfjfybu.centralus-01.azurewebsites.net/api/app_email",
 };
 
 /**
@@ -84,7 +82,7 @@ const scalePadding = (size: number): number => {
 /**
  * Support page component that renders a contact form for user support requests.
  * Handles form validation, submission, and feedback to the user.
- * 
+ *
  * @component
  * @returns {JSX.Element} The rendered Support component
  */
@@ -166,9 +164,9 @@ export default function Support() {
   const sendEmailViaBackend = async (): Promise<void> => {
     // Send the support request to the backend API
     const response = await fetch(API_CONFIG.endpoint, {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
         // Add any authentication headers if required
         // 'Authorization': `Bearer ${userToken}`
       },
@@ -178,19 +176,19 @@ export default function Support() {
         message: formData.message,
         // Include any additional metadata
         timestamp: new Date().toISOString(),
-        source: 'weels-web-app',
+        source: "weels-web-app",
       }),
     });
 
     // Handle API response
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      console.error('API Error:', {
+      console.error("API Error:", {
         status: response.status,
         statusText: response.statusText,
-        error: errorData
+        error: errorData,
       });
-      throw new Error(errorData.message || 'Failed to send message');
+      throw new Error(errorData.message || "Failed to send message");
     }
 
     return response.json();
@@ -199,18 +197,18 @@ export default function Support() {
   /**
    * Handles form submission for the support request.
    * Validates the form data and sends an email via the backend API.
-   * 
+   *
    * @async
    * @function handleSubmit
    * @param {React.FormEvent} e - The form submission event
    * @returns {Promise<void>}
-   * 
+   *
    * @example
    * // In JSX
    * <form onSubmit={handleSubmit}>
    *   {/* form fields *\/}
    * </form>
-   * 
+   *
    * @throws {Error} If the email sending fails or validation errors occur
    * @see API_CONFIG.endpoint - The API endpoint used for sending emails
    */
@@ -235,37 +233,37 @@ export default function Support() {
 
     try {
       await sendEmailViaBackend();
-      
+
       showAlert(
         "Success",
         "✅ Support request sent successfully! We'll get back to you soon."
       );
-      
+
       // Reset form and show success message
-      setFormData({ 
-        name: '', 
-        email: '', 
-        message: '' 
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
       });
-      
+
       // Show success message with platform-appropriate buttons
       const alertButtons = [
         {
           text: "OK",
-          onPress: () => console.log("User acknowledged the success message")
-        }
+          onPress: () => console.log("User acknowledged the success message"),
+        },
       ];
 
       // Add chat button only on web
-      if (Platform.OS === 'web') {
+      if (Platform.OS === "web") {
         alertButtons.push({
           text: "Chat Now",
-          onPress: handleChatPress
+          onPress: handleChatPress,
         });
       }
 
       Alert.alert(
-        "Message Sent", 
+        "Message Sent",
         "Thank you for contacting our support team. We'll get back to you shortly.",
         alertButtons
       );
@@ -278,17 +276,14 @@ export default function Support() {
     }
   };
 
-
-  
-
   /**
    * Handles the chat button press event.
    * Opens a Microsoft Teams chat window for customer support on web platforms.
    * On mobile, shows an informational alert as the chat feature is not available.
-   * 
+   *
    * @function handleChatPress
    * @returns {void}
-   * 
+   *
    * @example
    * // In JSX
    * <Button onPress={handleChatPress} title="Chat with Support" />
@@ -297,14 +292,14 @@ export default function Support() {
    * Handles the chat button press event.
    * Opens a Microsoft Teams chat window for customer support on web platforms.
    * On mobile, shows an informational alert as the chat feature is not available.
-   * 
+   *
    * @function handleChatPress
    * @returns {void}
-   * 
+   *
    * @example
    * // In JSX
    * <Button onPress={handleChatPress} title="Chat with Support" />
-   * 
+   *
    * @remarks
    * This function checks the platform and either opens a chat window (web)
    * or shows an alert (mobile) with instructions for contacting support.
@@ -313,7 +308,8 @@ export default function Support() {
   const handleChatPress = () => {
     // Only handle chat on web platform
     if (Platform.OS === "web") {
-      const baseUrl = "https://customerconnect.teams.usercontent.microsoft.com/customer-service-chatbot";
+      const baseUrl =
+        "https://customerconnect.teams.usercontent.microsoft.com/customer-service-chatbot";
       const userId = `weels-${Date.now()}`; // Generate unique user ID
       const displayName = "Customer Web User";
 
@@ -335,21 +331,24 @@ export default function Support() {
 
       // Configure popup window features
       const features = [
-        'width=500',
-        'height=700',
-        'scrollbars=yes',
-        'resizable=yes',
-        'toolbar=no',
-        'menubar=no',
-        'location=no',
-        'status=no'
-      ].join(',');
+        "width=500",
+        "height=700",
+        "scrollbars=yes",
+        "resizable=yes",
+        "toolbar=no",
+        "menubar=no",
+        "location=no",
+        "status=no",
+      ].join(",");
 
       // Open chat in a new window with specified dimensions and features
       window.open(chatUrl, "_blank", features);
     } else {
       // Show info message for mobile users
-      showAlert("Info", "Chat feature is currently only available on web browsers. Please contact support via email for assistance.");
+      showAlert(
+        "Info",
+        "Chat feature is currently only available on web browsers. Please contact support via email for assistance."
+      );
     }
   };
 
@@ -376,13 +375,11 @@ export default function Support() {
             <View style={styles.content}>
               {!showForm ? (
                 <>
-                  <View style={styles.titleContainer}>
-                    <Text style={styles.title}>How may we help you?</Text>
-                    <Text style={styles.description}>
-                      Our team is here to help you with any questions or issues
-                      you may have.
-                    </Text>
-                  </View>
+                  <Text style={styles.title}>How may we help you?</Text>
+                  <Text style={styles.description}>
+                    Our team is here to help you with any questions or issues
+                    you may have.
+                  </Text>
 
                   {/* Initial buttons */}
                   <View style={styles.buttonContainer}>
@@ -455,7 +452,7 @@ export default function Support() {
                       icon="mail"
                       style={
                         !isFormValid() || isSubmitting
-                          ? [styles.submitButton, styles.disabledButton]
+                          ? { ...styles.submitButton, ...styles.disabledButton }
                           : styles.submitButton
                       }
                       disabled={!isFormValid() || isSubmitting}
@@ -568,7 +565,7 @@ export default function Support() {
 
                 {/* Single Submit Button */}
                 <View style={styles.singleButtonContainer}>
-<CustomButton
+                  <CustomButton
                     title={isSubmitting ? "Sending..." : "Submit"}
                     onPress={handleSubmit}
                     icon="mail"
@@ -602,44 +599,50 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#f8f9fa",
     justifyContent: "flex-start",
+    paddingTop: Platform.OS === "web" && SCREEN_WIDTH < 768 ? 120 : 0,
   },
   header: {
-    paddingTop: Platform.OS === "ios" ? 120 : 110,
-    paddingBottom: 32,
+    paddingTop:
+      Platform.OS === "web" && SCREEN_WIDTH < 768
+        ? 20
+        : Platform.OS === "ios"
+          ? 120
+          : 110,
+    paddingBottom: 20,
     alignItems: "center",
+    marginTop: Platform.OS === "web" && SCREEN_WIDTH < 768 ? 0 : 0,
   },
   pageTitle: {
     fontSize: 28,
     fontWeight: "bold",
     color: "#2C4EEE",
     textAlign: "center",
+    marginBottom: 10,
+    includeFontPadding: false,
+    textAlignVertical: "center",
   },
   content: {
     flex: 1,
-    justifyContent: "center",
+    justifyContent: "space-evenly",
     alignItems: "center",
     paddingHorizontal: 32,
-    paddingVertical: 40,
+    paddingVertical: 100,
     marginBottom: 70,
-    marginTop: 40,
-  },
-  titleContainer: {
-    marginBottom: 60,
+    marginTop: -120,
   },
   title: {
     fontSize: 22,
     fontWeight: "600",
     color: "#1a1a1a",
-    textAlign: "center",
+    textAlign: "left",
     lineHeight: 28,
   },
   description: {
     fontSize: 16,
     color: "#4a4a4a",
-    textAlign: "center",
+    textAlign: "left",
     lineHeight: 24,
     paddingHorizontal: 20,
-    marginBottom: 24,
   },
   formStartPosition: {
     width: "100%",
@@ -700,7 +703,7 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   supportButton: {
-    width: '100%',
+    width: "100%",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",

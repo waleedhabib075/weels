@@ -41,6 +41,7 @@ export default function FooterNavigation() {
   const routes: { path: Route; icon: string; label: string }[] = [
     { path: "/", icon: "home", label: "Home" },
     { path: "/blog", icon: "article", label: "Blog" },
+    { path: "/forum", icon: "forum", label: "Forum" },
     { path: "/search", icon: "search", label: "Search" },
     { path: "/support", icon: "chatbubble-ellipses", label: "Support" },
   ];
