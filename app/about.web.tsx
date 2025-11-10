@@ -53,7 +53,7 @@ export default function AboutScreen() {
     sectionHeading: {
       fontSize: isSmallMobile ? 20 : isMobile ? 22 : 30,
       ...getFontStyle("Montserrat", "700"),
-      color: "#2C4EEE",
+      color: "#11ac3f",
       marginBottom: isSmallMobile ? 10 : isMobile ? 12 : 18,
       textAlign: "center",
     },

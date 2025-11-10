@@ -67,13 +67,13 @@ export default function FooterNavigation() {
               <IconSymbol
                 name={icon as any}
                 size={isSmall ? 22 : 24}
-                color={pathname === path ? "#2C4EEE" : "#555555"}
+                color={pathname === path ? "#11ac3f" : "#555555"}
               />
               <Text
                 style={[
                   styles.footerText,
                   {
-                    color: pathname === path ? "#2C4EEE" : "#555555",
+                    color: pathname === path ? "#11ac3f" : "#555555",
                     fontSize: isSmall ? 9 : 10,
                     fontWeight: pathname === path ? "600" : "normal",
                   },

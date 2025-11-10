@@ -1,10 +1,10 @@
 "use client";
 
 import Layout from "@/components/layout";
-import Footer from "../components/footer";
 import { useEffect, useState } from "react";
 import { Dimensions, Platform, StyleSheet, View } from "react-native";
 import WebView from "react-native-webview";
+import Footer from "../components/footer";
 
 export const options = {
   headerShown: false,
@@ -13,31 +13,35 @@ export const options = {
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
 export default function blog() {
-    // State to force iframe/WebView reload by changing the URI
+  // State to force iframe/WebView reload by changing the URI
   const [nocache, setNocache] = useState(Date.now());
 
   useEffect(() => {
     // Update nocache to a new timestamp to prevent caching issues
     setNocache(Date.now()); // set once when page loads
     console.log("Blog page loaded");
-    
+
     // Set initial title
-    document.title = 'Blog | Weels';
-    
+    document.title = "Blog | weels";
+
     // Function to handle messages from iframe
     const handleMessage = (event: MessageEvent) => {
-      if (event.data && typeof event.data === 'object' && event.data.type === 'TITLE_UPDATE') {
-        document.title = `${event.data.title} | Weels Blog`;
+      if (
+        event.data &&
+        typeof event.data === "object" &&
+        event.data.type === "TITLE_UPDATE"
+      ) {
+        document.title = `${event.data.title} | weels Blog`;
       }
     };
-    
+
     // Add event listener for messages from iframe
-    window.addEventListener('message', handleMessage);
-    
+    window.addEventListener("message", handleMessage);
+
     // Clean up
     return () => {
-      window.removeEventListener('message', handleMessage);
-      document.title = 'Weels';
+      window.removeEventListener("message", handleMessage);
+      document.title = "weels";
     };
   }, []);
 
@@ -56,7 +60,7 @@ export default function blog() {
               frameBorder="0"
               onLoad={(e) => {
                 // Set a default title in case the iframe doesn't send a title update
-                document.title = 'Blog | Weels';
+                document.title = "Blog | weels";
               }}
             />
           </View>
@@ -85,7 +89,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-  top :100
+    top: 100,
   },
   webviewContainer: {
     flex: 1,

@@ -42,7 +42,7 @@ export default function WebLayout({ children }: { children: React.ReactNode }) {
               width < 400 ? { width: 100, height: 40 } : {}, // Smaller on very small devices
             ]}
             resizeMode="contain"
-            accessibilityLabel="Weels logo"
+            accessibilityLabel="weels logo"
           />
         </View>
 

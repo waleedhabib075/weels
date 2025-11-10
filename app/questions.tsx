@@ -624,6 +624,7 @@ const useStyles = createThemedStyles(
         fontWeight: theme.typography.fontWeight.medium,
         fontFamily: theme.typography.fontFamily.primary,
         color: theme.colors.primary,
+        textTransform: "uppercase",
       },
       arrowIcon: {
         fontSize: 20,
@@ -649,6 +650,7 @@ const useStyles = createThemedStyles(
         fontSize: theme.typography.fontSize.lg,
         fontWeight: theme.typography.fontWeight.medium,
         fontFamily: theme.typography.fontFamily.primary,
+        textTransform: "uppercase",
       },
       optionsContainer: {
         flexDirection: "row",
@@ -812,7 +814,7 @@ const useStyles = createThemedStyles(
         color: theme.colors.text.inverse,
         fontSize: theme.typography.fontSize.lg,
         fontWeight: theme.typography.fontWeight.semiBold,
-        fontFamily: theme.typography.fontFamily.primary,
+        textTransform: "uppercase",
       },
     })
 );

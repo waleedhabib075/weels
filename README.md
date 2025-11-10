@@ -1,4 +1,4 @@
-# 🚗 Weels - Car Ownership Revolutionized
+# 🚗 weels - Car Ownership Revolutionized
 
 [![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev/)
 [![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
@@ -6,7 +6,7 @@
 [![Azure](https://img.shields.io/badge/Azure-0089D6?style=for-the-badge&logo=microsoft-azure&logoColor=white)](https://azure.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Weels is a cross-platform mobile and web application designed to revolutionize car ownership by providing a comprehensive platform for finding, maintaining, and managing vehicles. Built with React Native and Expo, it offers a seamless experience across web, iOS, and Android platforms.
+weels is a cross-platform mobile and web application designed to revolutionize car ownership by providing a comprehensive platform for finding, maintaining, and managing vehicles. Built with React Native and Expo, it offers a seamless experience across web, iOS, and Android platforms.
 
 ## ✨ Key Features
 
@@ -200,7 +200,7 @@ weels/
 
 #### app/ (top-level screens)
 
-- `about.tsx`, `aboutWeels.tsx`: About pages (with `about.web.tsx` for web)
+- `about.tsx`, `aboutweels.tsx`: About pages (with `about.web.tsx` for web)
 - `blog.tsx`, `blog.web.tsx`, `(tabs)/blogs/*`: Blog list/details/search for web and native
 - `carDetails.tsx`, `savedCarDetails.tsx`: Car detail views (selected car info and history)
 - `carsSwipers.tsx`, `carSwipe.tsx`: Alternative swipe UIs for cars
@@ -326,7 +326,7 @@ weels/
 - `deals/dealmenu.tsx`: Deals categories.
 - `deals/resultdeals.tsx`: Deal results.
 - `deals/searchdeal.tsx`: Deal search.
-- `deals/weelsdeal.tsx`: Featured Weels deals.
+- `deals/weelsdeal.tsx`: Featured weels deals.
 - `deals/yourdeals.tsx`: User’s saved deals.
 - `help.tsx`: Help center.
 - `paymentMethods.tsx`: Payment methods.
@@ -340,7 +340,7 @@ weels/
 
 - `_layout.tsx`: Root layout.
 - `index.tsx`, `index.web.tsx`: Root route (native/web).
-- `about.tsx`, `about.web.tsx`, `aboutWeels.tsx`: About pages.
+- `about.tsx`, `about.web.tsx`, `aboutweels.tsx`: About pages.
 - `blog.tsx`, `blog.web.tsx`, `blogpage.tsx`: Blog pages.
 - `carDetails.tsx`, `savedCarDetails.tsx`: Car details.
 - `carsSwipers.tsx`, `carSwipe.tsx`: Alternate swipe UIs.
@@ -886,7 +886,7 @@ The support email feature uses Azure Functions with Microsoft Graph API to send 
 2. Navigate to **Azure Active Directory** → **App registrations**
 3. Click **+ New registration**
 4. Fill in:
-   - **Name**: `Weels Support Email Service`
+   - **Name**: `weels Support Email Service`
    - **Supported account types**: `Accounts in this organizational directory only`
    - **Redirect URI**: Leave blank
 5. Click **Register**
@@ -1127,4 +1127,4 @@ For issues or questions:
 
 ## License
 
-This project is part of Weels.
+This project is part of weels.

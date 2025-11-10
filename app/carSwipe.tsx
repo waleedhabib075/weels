@@ -516,7 +516,7 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   restartButton: {
-    backgroundColor: "#2C4EEE",
+    backgroundColor: "#11ac3f",
     paddingHorizontal: 30,
     paddingVertical: 15,
     borderRadius: 25,

@@ -15,7 +15,7 @@ import {
 const screenWidth = Dimensions.get("window").width;
 const NAVIGATION_BAR_WIDTH = Math.min(screenWidth * 0.98, 500);
 const NAVIGATION_BAR_MARGIN = (screenWidth - NAVIGATION_BAR_WIDTH) / 2;
-const HIGHLIGHT_COLOR = "#2C4EEE";
+const HIGHLIGHT_COLOR = "#11ac3f";
 
 type NavItem = {
   name: string;

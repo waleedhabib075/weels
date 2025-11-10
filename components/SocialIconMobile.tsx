@@ -5,7 +5,6 @@ import {
   FontAwesome6,
   MaterialCommunityIcons,
 } from "@expo/vector-icons";
-import { Divider } from '@rneui/themed';
 import React from "react";
 import {
   Linking,
@@ -13,9 +12,6 @@ import {
   StyleSheet,
   View,
   useWindowDimensions,
-  Image,
-  Text,
-  
 } from "react-native";
 
 export default function SocialIcons() {
@@ -82,18 +78,16 @@ export default function SocialIcons() {
             color="red"
           />
         </Pressable>
-        
       </View>
-{/* <Divider width={1.3} color="black"/>
+      {/* <Divider width={1.3} color="black"/>
         <View style={styles.logoAndTextContainer}>
                     <Image 
                       source={require("../assets/images/weelzLogo.png")} 
                       style={styles.logo}
                       resizeMode="contain"
                     />
-                    <Text style={styles.weelsText}>Weels</Text>
+                    <Text style={styles.weelsText}>weels</Text>
                   </View> */}
-      
     </View>
   );
 }
@@ -116,9 +110,9 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   logoAndTextContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     marginVertical: 0,
   },
   logo: {
@@ -129,8 +123,8 @@ const styles = StyleSheet.create({
   },
   weelsText: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: 'black',
+    fontWeight: "bold",
+    color: "black",
     marginVertical: 5,
   },
 });

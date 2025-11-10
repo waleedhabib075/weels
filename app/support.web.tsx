@@ -2,7 +2,7 @@
 
 /**
  * @file support.web.tsx
- * @description Support page component for the Weels application (web version).
+ * @description Support page component for the weels application (web version).
  * Handles user support requests with a contact form that sends emails via a backend API.
  * @version 1.0.0
  */
@@ -615,7 +615,7 @@ const styles = StyleSheet.create({
   pageTitle: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#2C4EEE",
+    color: "#11ac3f",
     textAlign: "center",
     marginBottom: 10,
     includeFontPadding: false,
@@ -710,7 +710,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
-    backgroundColor: "#2C4EEE",
+    backgroundColor: "#11ac3f",
     minHeight: 48,
   },
   submitButton: {
@@ -721,7 +721,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
-    backgroundColor: "#2C4EEE",
+    backgroundColor: "#11ac3f",
     minHeight: 48,
   },
   disabledButton: {

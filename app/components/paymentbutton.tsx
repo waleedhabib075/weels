@@ -25,7 +25,7 @@ const PaymentButton: React.FC<CustomButtonProps> = ({
           style={styles.buttonIcon}
         />
       )}
-      <Text style={styles.buttonText}>{title}</Text>
+      <Text style={styles.buttonText}>{title.toUpperCase()}</Text>
     </TouchableOpacity>
   );
 };
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center", // vertical alignment
     justifyContent: "center", // horizontal centering
-    backgroundColor: "#2C4EEE",
+    backgroundColor: "#11ac3f",
     paddingHorizontal: 16,
     borderRadius: 8,
     minHeight: 45,
@@ -55,6 +55,7 @@ const styles = StyleSheet.create({
     fontWeight: "500",
     textAlign: "center", // centers text within its container
     flexShrink: 0, // prevents text from shrinking
+    textTransform: "uppercase",
   },
   // ... existing code ...
 });

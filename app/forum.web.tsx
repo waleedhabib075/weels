@@ -28,7 +28,7 @@ export default function forum() {
     console.log("Forum page loaded");
 
     if (typeof document !== "undefined") {
-      document.title = "Forum | Weels";
+      document.title = "Forum | weels";
     }
   }, []);
 
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   pageTitle: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#2C4EEE",
+    color: "#11ac3f",
     textAlign: "center",
     marginBottom: 10,
     includeFontPadding: false,

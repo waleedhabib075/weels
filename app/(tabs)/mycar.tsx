@@ -16,7 +16,7 @@ const theme = {
     lg: 12,
   },
   colors: {
-    primary: "#2C4EEE",
+    primary: "#11ac3f",
     secondary: "#6c757d",
   },
 };
@@ -27,7 +27,7 @@ export default function HelpScreen() {
     // Open default email client
     const email = "support@weels.ai";
     const subject = "Support Request";
-    const body = "Hello Weels Support Team,\n\nI need assistance with:";
+    const body = "Hello weels Support Team,\n\nI need assistance with:";
     const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
@@ -153,5 +153,6 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontSize: 16,
     fontWeight: "600",
+    textTransform: "uppercase",
   },
 });

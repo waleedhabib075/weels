@@ -25,7 +25,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
           style={styles.buttonIcon}
         />
       )}
-      <Text style={styles.buttonText}>{title}</Text>
+      <Text style={styles.buttonText}>{title.toUpperCase()}</Text>
     </TouchableOpacity>
   );
 };
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center", // ensures icon + text align vertically
     justifyContent: "center", // center both in the button
-    backgroundColor: "#2C4EEE",
+    backgroundColor: "#11ac3f",
     paddingHorizontal: 16,
     borderRadius: 8,
     minHeight: 45,
@@ -51,6 +51,7 @@ const styles = StyleSheet.create({
     textAlignVertical: "center", // fixes Android text vertical alignment
     includeFontPadding: false, // removes extra padding
     lineHeight: 20, // helps balance text height with icon
+    textTransform: "uppercase",
   },
 });
 

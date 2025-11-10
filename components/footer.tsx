@@ -53,7 +53,7 @@ export default function Footer() {
           <Image
             source={require("../assets/images/weels_official.png")}
             style={styles.logoImage}
-            accessibilityLabel="Weels logo"
+            accessibilityLabel="weels logo"
           />
         </View>
 

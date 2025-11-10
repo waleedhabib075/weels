@@ -4,7 +4,7 @@ import { Image, SafeAreaView, StyleSheet, Text, View } from "react-native";
 import BackButton from "./components/BackButton";
 import CustomBottomNavigation from "./components/customBottomNavigation";
 
-export default function AboutWeels() {
+export default function Aboutweels() {
   const router = useRouter();
 
   return (
@@ -45,7 +45,8 @@ export default function AboutWeels() {
             </Text>
           </View>
           <Text style={styles.paragraph}>
-            Join our Mailing List to see how we're revolutionizing car ownership.
+            Join our Mailing List to see how we're revolutionizing car
+            ownership.
           </Text>
         </View>
       </View>

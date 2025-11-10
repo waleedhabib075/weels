@@ -183,7 +183,7 @@ export default function Header() {
           <MaterialIcons
             name="home"
             size={24}
-            color={pathname === "/" ? "#2C4EEE" : "#555555"}
+            color={pathname === "/" ? "#11ac3f" : "#555555"}
           />
           <Text
             style={[styles.navText, pathname === "/" && styles.activeNavText]}
@@ -199,7 +199,7 @@ export default function Header() {
           <MaterialIcons
             name="article"
             size={24}
-            color={pathname === "/blog" ? "#2C4EEE" : "#555555"}
+            color={pathname === "/blog" ? "#11ac3f" : "#555555"}
           />
           <Text
             style={[
@@ -212,13 +212,16 @@ export default function Header() {
         </Pressable>
 
         <Pressable
-          style={[styles.navItem, pathname === "/forum" && styles.activeNavItem]}
+          style={[
+            styles.navItem,
+            pathname === "/forum" && styles.activeNavItem,
+          ]}
           onPress={() => router.replace("/forum")}
         >
           <MaterialIcons
             name="forum"
             size={24}
-            color={pathname === "/forum" ? "#2C4EEE" : "#555555"}
+            color={pathname === "/forum" ? "#11ac3f" : "#555555"}
           />
           <Text
             style={[
@@ -240,7 +243,7 @@ export default function Header() {
           <MaterialIcons
             name="search"
             size={24}
-            color={pathname === "/search" ? "#2C4EEE" : "#555555"}
+            color={pathname === "/search" ? "#11ac3f" : "#555555"}
           />
           <Text
             style={[
@@ -262,7 +265,7 @@ export default function Header() {
           <Ionicons
             name="chatbubble-ellipses"
             size={24}
-            color={pathname === "/support" ? "#2C4EEE" : "#555555"}
+            color={pathname === "/support" ? "#11ac3f" : "#555555"}
           />
           <Text
             style={[
@@ -417,7 +420,7 @@ const styles = StyleSheet.create({
     minWidth: 50,
   },
   activeNavItem: {
-    backgroundColor: "rgba(44, 78, 238, 0.1)",
+    backgroundColor: "rgba(17, 172, 63, 0.12)",
   },
   navText: {
     fontSize: 9,
@@ -427,7 +430,7 @@ const styles = StyleSheet.create({
     includeFontPadding: false,
   },
   activeNavText: {
-    color: "#2C4EEE",
+    color: "#11ac3f",
     fontWeight: "600",
   },
 

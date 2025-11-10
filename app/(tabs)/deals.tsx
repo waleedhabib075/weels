@@ -307,6 +307,7 @@ const useStyles = createThemedStyles((theme) =>
     buttonText: {
       ...getFontStyle("Montserrat", "600"),
       color: "#fff",
+      textTransform: "uppercase",
     },
   })
 );

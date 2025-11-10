@@ -2,7 +2,7 @@
 
 /**
  * @file _layout.tsx
- * @description Root layout component for the Weels application.
+ * @description Root layout component for the weels application.
  * Handles app initialization, theming, and global navigation setup.
  * Manages splash screen, font loading, and authentication state.
  * @version 1.0.0
@@ -283,7 +283,7 @@ export default function RootLayout() {
             options={{ headerShown: false }}
           />
           <Stack.Screen name="+not-found" />
-          <Stack.Screen name="aboutWeels" options={{ headerShown: false }} />
+          <Stack.Screen name="aboutweels" options={{ headerShown: false }} />
           <Stack.Screen
             name="RepairServices"
             options={{ headerShown: false }}

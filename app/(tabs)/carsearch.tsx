@@ -1,6 +1,6 @@
 /**
  * @file carsearch.tsx
- * @description Car search landing page component for the Weels application.
+ * @description Car search landing page component for the weels application.
  * Provides navigation to filter cars and view special deals.
  * @version 1.0.0
  */

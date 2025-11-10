@@ -1,23 +1,23 @@
 /**
  * @file help.tsx
- * @description Help and support screen component for the Weels application.
+ * @description Help and support screen component for the weels application.
  * Provides users with options to contact support via chat or email.
  * @version 1.0.0
  */
 
 /**
  * @file help.tsx
- * @description Help and support screen component for the Weels application.
+ * @description Help and support screen component for the weels application.
  * Provides users with options to contact support via chat or email.
  * @version 1.0.0
  */
 
+import Constants from "expo-constants";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
   ActivityIndicator,
   Alert,
-  Linking,
   Platform,
   StyleSheet,
   Text,
@@ -26,7 +26,6 @@ import {
   ViewStyle,
 } from "react-native";
 import CustomButton from "../components/custombutton";
-import Constants from 'expo-constants';
 
 /**
  * Theme configuration for the Help screen.
@@ -46,7 +45,7 @@ const theme = {
     lg: 12,
   },
   colors: {
-    primary: "#2C4EEE",
+    primary: "#11ac3f",
     secondary: "#6c757d",
   },
 };
@@ -57,19 +56,20 @@ const theme = {
  * @property {string} endpoint - The base URL for the support email API endpoint.
  */
 const API_CONFIG = {
-  endpoint: Constants.expoConfig?.extra?.apiEndpoint || 
-            'https://weels-app-email-bbfdf6fdbzfjfybu.centralus-01.azurewebsites.net/api/app_email',
+  endpoint:
+    Constants.expoConfig?.extra?.apiEndpoint ||
+    "https://weels-app-email-bbfdf6fdbzfjfybu.centralus-01.azurewebsites.net/api/app_email",
 };
 
 /**
  * HelpScreen Component
- * 
+ *
  * Main component for the Help and Support screen.
  * Provides users with options to contact support via chat or email form.
- * 
+ *
  * @component
  * @returns {JSX.Element} Rendered help and support screen
- * 
+ *
  * @example
  * // Basic usage
  * <HelpScreen />
@@ -87,7 +87,7 @@ export default function HelpScreen() {
   /**
    * Handles the chat button press event.
    * Opens a chat interface or shows an alert based on platform.
-   * 
+   *
    * @function handleChatPress
    * @returns {void}
    */
@@ -174,7 +174,7 @@ export default function HelpScreen() {
   /**
    * Handles the email button press event.
    * Shows the email contact form.
-   * 
+   *
    * @function handleEmailPress
    * @returns {void}
    */
@@ -185,7 +185,7 @@ export default function HelpScreen() {
   /**
    * Handles form submission for the support request.
    * Validates the form and sends the support email.
-   * 
+   *
    * @async
    * @function handleSubmit
    * @returns {Promise<void>}
@@ -201,12 +201,12 @@ export default function HelpScreen() {
 
     try {
       await sendEmailViaBackend();
-      
+
       showAlert(
         "Success",
         "✅ Support request sent successfully! We'll get back to you soon."
       );
-      
+
       // Clear form and go back to initial view
       setFormData({ name: "", email: "", message: "" });
       setShowForm(false);
@@ -222,9 +222,7 @@ export default function HelpScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.pageTitle}>
-          {showForm ? "EMAIL" : "SUPPORT"}
-        </Text>
+        <Text style={styles.pageTitle}>{showForm ? "EMAIL" : "SUPPORT"}</Text>
       </View>
 
       <View style={styles.content}>
@@ -479,5 +477,6 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontSize: 16,
     fontWeight: "600",
+    textTransform: "uppercase",
   },
 });

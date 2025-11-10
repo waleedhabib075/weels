@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   pageTitle: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#2C4EEE",
+    color: "#11ac3f",
     textAlign: "center",
     marginBottom: 10,
   },

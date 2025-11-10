@@ -251,6 +251,7 @@ const useStyles = createThemedStyles((theme) =>
       fontSize: 16,
       fontWeight: "600",
       marginHorizontal: 8,
+      textTransform: "uppercase",
     },
   })
 );

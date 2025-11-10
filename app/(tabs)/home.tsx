@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     marginBottom: screenHeight * 0.15, // Add margin from bottom
   },
   button: {
-    backgroundColor: "#007bff",
+    backgroundColor: "#11ac3f",
     borderRadius: 10, // Rounded corners
     padding: screenHeight * 0.02, // 2% of screen height
     width: "40%",
@@ -206,6 +206,7 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontSize: screenWidth * 0.045, // 4.5% of screen width
     fontWeight: "bold",
+    textTransform: "uppercase",
   },
   featuredCarsContainer: {
     width: "100%",

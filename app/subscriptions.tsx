@@ -214,7 +214,7 @@ const useStyles = createThemedStyles((theme) =>
       position: "absolute",
       top: -10,
       left: -10,
-      backgroundColor: "#2C4EEE", // bright blue to match theme
+      backgroundColor: "#11ac3f", // primary green
       paddingHorizontal: 10,
       paddingVertical: 4,
       borderTopLeftRadius: 8,

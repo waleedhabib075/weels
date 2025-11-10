@@ -969,7 +969,7 @@ const useStyles = createThemedStyles((theme) =>
       backgroundColor: "#f5f5f5",
     },
     applyButton: {
-      backgroundColor: "#2C4EEE",
+      backgroundColor: "#11ac3f",
       paddingVertical: theme.spacing.md,
       borderRadius: theme.borderRadius.md,
       alignItems: "center",
@@ -1089,8 +1089,8 @@ const useStyles = createThemedStyles((theme) =>
       backgroundColor: theme.colors.background,
     },
     selectedOptionChip: {
-      backgroundColor: "#2C4EEE",
-      borderColor: "#2C4EEE",
+      backgroundColor: "#11ac3f",
+      borderColor: "#11ac3f",
     },
     optionChipText: {
       fontSize: theme.typography.fontSize.sm,
