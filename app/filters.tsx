@@ -813,7 +813,8 @@ const useStyles = createThemedStyles((theme) =>
     showCarsButtonText: {
       color: theme.colors.text.inverse,
       fontSize: theme.typography.fontSize.md,
-      ...getFontStyle("Montserrat", "600"),
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
     },
     dropdownEditor: {
       backgroundColor: theme.colors.card,
@@ -961,15 +962,16 @@ const useStyles = createThemedStyles((theme) =>
     },
     levelCardText: {
       fontSize: theme.typography.fontSize.lg,
-      ...getFontStyle("Montserrat", "600"),
+      ...getFontStyle("Montserrat", "700"),
       color: theme.colors.text.primary,
+      textTransform: "uppercase",
     },
     applyButtonContainer: {
       padding: theme.spacing.lg,
       backgroundColor: "#f5f5f5",
     },
     applyButton: {
-      backgroundColor: "#11ac3f",
+      backgroundColor: "#0f9336",
       paddingVertical: theme.spacing.md,
       borderRadius: theme.borderRadius.md,
       alignItems: "center",
@@ -979,7 +981,8 @@ const useStyles = createThemedStyles((theme) =>
     applyButtonText: {
       color: "white",
       fontSize: theme.typography.fontSize.md,
-      ...getFontStyle("Montserrat", "600"),
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
     },
     filterBackHeader: {
       flexDirection: "row",
@@ -1002,7 +1005,8 @@ const useStyles = createThemedStyles((theme) =>
       marginLeft: theme.spacing.sm,
       fontSize: theme.typography.fontSize.md,
       color: "#2C4EEE",
-      ...getFontStyle("Montserrat", "500"),
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
     },
     specificFilterTitle: {
       fontSize: theme.typography.fontSize.lg,
@@ -1089,8 +1093,8 @@ const useStyles = createThemedStyles((theme) =>
       backgroundColor: theme.colors.background,
     },
     selectedOptionChip: {
-      backgroundColor: "#11ac3f",
-      borderColor: "#11ac3f",
+      backgroundColor: "#0f9336",
+      borderColor: "#0f9336",
     },
     optionChipText: {
       fontSize: theme.typography.fontSize.sm,

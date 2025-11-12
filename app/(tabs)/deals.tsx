@@ -305,7 +305,7 @@ const useStyles = createThemedStyles((theme) =>
       minWidth: 0,
     },
     buttonText: {
-      ...getFontStyle("Montserrat", "600"),
+      ...getFontStyle("Montserrat", "700"),
       color: "#fff",
       textTransform: "uppercase",
     },

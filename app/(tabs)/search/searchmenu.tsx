@@ -16,7 +16,7 @@ const theme = {
     lg: 12,
   },
   colors: {
-    primary: "#11ac3f",
+    primary: "#0f9336",
     secondary: "#6c757d",
   },
 };

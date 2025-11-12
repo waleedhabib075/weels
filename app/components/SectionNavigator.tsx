@@ -269,12 +269,13 @@ const styles = StyleSheet.create<{
   navButtonLabel: {
     fontSize: isDesktop ? 10 : 9,
     color: "#fff",
-    fontWeight: "600",
+    fontWeight: "700",
     textAlign: "center",
     marginTop: -1,
     textShadowColor: "rgba(0, 0, 0, 0.3)",
     textShadowOffset: { width: 0.5, height: 0.5 },
     textShadowRadius: 1,
+    textTransform: "uppercase",
   } as TextStyle,
 
   activeNavButtonLabel: {

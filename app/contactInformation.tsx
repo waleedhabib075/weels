@@ -359,7 +359,8 @@ const useStyles = createThemedStyles((theme) =>
     nextButtonText: {
       color: theme.colors.text.inverse,
       fontSize: theme.typography.fontSize.md,
-      ...getFontStyle("Montserrat", "600"),
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
     },
   })
 );

@@ -173,6 +173,7 @@ const defaultStyles = StyleSheet.create({
     marginLeft: 8,
     fontSize: 16,
     color: "#2C4EEE",
-    fontWeight: "500" as const
+    fontWeight: "700" as const,
+    textTransform: "uppercase" as const
   }
 });

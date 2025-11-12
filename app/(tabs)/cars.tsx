@@ -529,7 +529,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     paginationDotActive: {
       width: 24,
-      backgroundColor: "#11ac3f",
+      backgroundColor: "#0f9336",
     },
   })
 );

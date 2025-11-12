@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: 8,
     left: 8,
-    backgroundColor: "#11ac3f",
+    backgroundColor: "#0f9336",
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,

@@ -805,6 +805,8 @@ const useStyles = createThemedStyles((theme) => ({
     ...getFontStyle("button"),
     marginLeft: 4,
     fontSize: 14,
+    fontWeight: "700",
+    textTransform: "uppercase",
   },
   serviceName: {
     ...getFontStyle("subtitle1"),
@@ -828,6 +830,8 @@ const useStyles = createThemedStyles((theme) => ({
     ...getFontStyle("button"),
     color: theme.colors.primary,
     marginLeft: 4,
+    fontWeight: "700",
+    textTransform: "uppercase",
   },
   emptySubtext: {
     ...getFontStyle("body2"),
@@ -850,7 +854,8 @@ const useStyles = createThemedStyles((theme) => ({
     color: theme.colors.primary,
     marginLeft: 8,
     fontSize: 16,
-    fontWeight: "500" as const,
+    fontWeight: "700" as const,
+    textTransform: "uppercase" as const,
   },
   carModel: {
     color: theme.colors.text.inverse,

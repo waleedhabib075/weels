@@ -393,9 +393,10 @@ const getThemedStyles = (theme: any) =>
     saveButtonText: {
       color: theme.colors.text.inverse,
       fontSize: 16,
-      fontWeight: "500",
+    fontWeight: "700",
       textAlignVertical: "center",
       includeFontPadding: false,
       lineHeight: 20,
+    textTransform: "uppercase",
     },
   });

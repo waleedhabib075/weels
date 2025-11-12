@@ -621,7 +621,7 @@ const useStyles = createThemedStyles(
       },
       buttonText: {
         fontSize: theme.typography.fontSize.md,
-        fontWeight: theme.typography.fontWeight.medium,
+        fontWeight: theme.typography.fontWeight.bold,
         fontFamily: theme.typography.fontFamily.primary,
         color: theme.colors.primary,
         textTransform: "uppercase",
@@ -648,7 +648,7 @@ const useStyles = createThemedStyles(
       submitButtonText: {
         color: theme.colors.text.inverse,
         fontSize: theme.typography.fontSize.lg,
-        fontWeight: theme.typography.fontWeight.medium,
+        fontWeight: theme.typography.fontWeight.bold,
         fontFamily: theme.typography.fontFamily.primary,
         textTransform: "uppercase",
       },
@@ -813,7 +813,7 @@ const useStyles = createThemedStyles(
       finishbuttonText: {
         color: theme.colors.text.inverse,
         fontSize: theme.typography.fontSize.lg,
-        fontWeight: theme.typography.fontWeight.semiBold,
+        fontWeight: theme.typography.fontWeight.bold,
         textTransform: "uppercase",
       },
     })

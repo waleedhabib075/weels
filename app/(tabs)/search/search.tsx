@@ -552,8 +552,9 @@ const useStyles = createThemedStyles((theme) => {
     dealsButtonText: {
       fontSize: theme.typography.fontSize.md,
       color: "white",
-      ...getFontStyle("Montserrat", "500"),
+      ...getFontStyle("Montserrat", "700"),
       marginLeft: theme.spacing.sm,
+      textTransform: "uppercase",
     },
     searchContainer: {
       flexDirection: "row",
@@ -899,7 +900,8 @@ const useStyles = createThemedStyles((theme) => {
     clearFiltersText: {
       color: "white",
       fontSize: 10,
-      ...getFontStyle("Montserrat", "500"),
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
     },
   });
 

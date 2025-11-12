@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     marginBottom: screenHeight * 0.15, // Add margin from bottom
   },
   button: {
-    backgroundColor: "#11ac3f",
+    backgroundColor: "#0f9336",
     borderRadius: 10, // Rounded corners
     padding: screenHeight * 0.02, // 2% of screen height
     width: "40%",

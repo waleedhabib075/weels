@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center", // ensures icon + text align vertically
     justifyContent: "center", // center both in the button
-    backgroundColor: "#11ac3f",
+    backgroundColor: "#0f9336",
     paddingHorizontal: 16,
     borderRadius: 8,
     minHeight: 45,
@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#fff",
     fontSize: 16,
-    fontWeight: "500",
+    fontWeight: "700",
     textAlignVertical: "center", // fixes Android text vertical alignment
     includeFontPadding: false, // removes extra padding
     lineHeight: 20, // helps balance text height with icon

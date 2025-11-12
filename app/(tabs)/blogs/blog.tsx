@@ -88,9 +88,10 @@ const useStyles = createThemedStyles((theme) =>
     },
     searchButtonText: {
       color: "white",
-      ...getFontStyle("Montserrat", "500"),
+      ...getFontStyle("Montserrat", "700"),
       fontSize: theme.typography.fontSize.sm,
       marginRight: 6,
+      textTransform: "uppercase",
     },
     contentContainer: {
       padding: 16,

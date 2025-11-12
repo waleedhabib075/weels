@@ -82,7 +82,7 @@ export default function HomeScreen() {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#11ac3f",
+        backgroundColor: "#0f9336",
         paddingHorizontal: 19.2,
         borderRadius: 6.4,
         height: 38.4,
@@ -134,7 +134,7 @@ export default function HomeScreen() {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#11ac3f",
+        backgroundColor: "#0f9336",
         paddingHorizontal: 28.8,
         borderRadius: 9.6,
         height: 44.8,
@@ -218,6 +218,11 @@ export default function HomeScreen() {
                       Finding and maintaining your perfect used car
                     </Text>
 
+                    <Image
+                      source={require("../assets/images/homecar.png")}
+                      style={styles.desktopImage}
+                    />
+
                     <View style={styles.desktopButtonsRow}>
                       <TouchableOpacity
                         style={styles.desktopButton}
@@ -239,11 +244,6 @@ export default function HomeScreen() {
                         <Text style={styles.buttonText}>About</Text>
                       </TouchableOpacity>
                     </View>
-
-                    <Image
-                      source={require("../assets/images/homecar.png")}
-                      style={styles.desktopImage}
-                    />
                   </View>
                 </View>
               )}

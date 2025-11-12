@@ -350,7 +350,8 @@ const useStyles = createThemedStyles((theme) =>
     detailsButtonText: {
       color: theme.colors.text.inverse,
       fontSize: theme.typography.fontSize.md,
-      ...getFontStyle("Montserrat", "600"),
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
     },
     emptyStateContainer: {
       flex: 1,
@@ -374,10 +375,11 @@ const useStyles = createThemedStyles((theme) =>
       justifyContent: "center",
     },
     adjustFiltersButtonText: {
-      ...getFontStyle("Montserrat", "600"),
+      ...getFontStyle("Montserrat", "700"),
       color: theme.colors.text.inverse,
       fontSize: theme.typography.fontSize.md,
-      fontWeight: theme.typography.fontWeight.medium,
+      fontWeight: theme.typography.fontWeight.bold,
+      textTransform: "uppercase",
     },
   })
 );

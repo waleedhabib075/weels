@@ -157,6 +157,13 @@ export default function Support() {
   };
 
   /**
+   * Handles the Email button press to show the email form.
+   */
+  const handleEmailPress = (): void => {
+    setShowForm(true);
+  };
+
+  /**
    * Sends the support request via the backend API.
    * Handles the API call, loading states, and success/error feedback.
    * @returns {Promise<void>}
@@ -391,7 +398,7 @@ export default function Support() {
                     /> */}
                     <CustomButton
                       title="Email"
-                      onPress={() => {}} // TODO: Implement email press handler
+                      onPress={handleEmailPress}
                       icon="mail"
                       style={styles.supportButton}
                     />

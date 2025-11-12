@@ -285,6 +285,8 @@ const useStyles = createThemedStyles((theme) => ({
   saveButtonText: {
     ...getFontStyle("button"),
     color: theme.colors.text.inverse,
+    fontWeight: "700",
+    textTransform: "uppercase",
   },
 }));
 

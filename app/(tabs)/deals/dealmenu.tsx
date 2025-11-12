@@ -16,7 +16,7 @@ const theme = {
     lg: 12,
   },
   colors: {
-    primary: "#11ac3f",
+    primary: "#0f9336",
     secondary: "#6c757d",
   },
 };
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   pageTitle: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#11ac3f",
+    color: "#0f9336",
     textAlign: "center",
     marginBottom: 10,
   },
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#fff",
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: "700",
     textTransform: "uppercase",
   },
 });

@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center", // vertical alignment
     justifyContent: "center", // horizontal centering
-    backgroundColor: "#11ac3f",
+    backgroundColor: "#0f9336",
     paddingHorizontal: 16,
     borderRadius: 8,
     minHeight: 45,
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#fff",
     fontSize: 16,
-    fontWeight: "500",
+    fontWeight: "700",
     textAlign: "center", // centers text within its container
     flexShrink: 0, // prevents text from shrinking
     textTransform: "uppercase",

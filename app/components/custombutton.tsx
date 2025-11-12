@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 8,
-    backgroundColor: "#11ac3f",
+    backgroundColor: "#0f9336",
     gap: 10, // ✅ easy spacing between icon and text
   },
   buttonIcon: {
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#fff",
     fontSize: 16,
-    fontWeight: "500",
+    fontWeight: "700",
     textAlignVertical: "center",
     includeFontPadding: false,
     lineHeight: 20,

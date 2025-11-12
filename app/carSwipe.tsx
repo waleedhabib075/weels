@@ -516,7 +516,7 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   restartButton: {
-    backgroundColor: "#11ac3f",
+    backgroundColor: "#0f9336",
     paddingHorizontal: 30,
     paddingVertical: 15,
     borderRadius: 25,
@@ -524,6 +524,7 @@ const styles = StyleSheet.create({
   restartButtonText: {
     color: "#fff",
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: "700",
+    textTransform: "uppercase",
   },
 });

@@ -20,16 +20,28 @@ const MAPPING = {
   chat: "chat", // mapped to MaterialIcons' "help"
   blog: "library-books", // maps to blog-style icon
   article: "article", // fallback
+  mail: "mail",
+  email: "email",
   forum: "forum", // forum icon
   // "chatbubbles": "forum", // alternative forum icon name
   "local-offer": "local-offer",
   "car-wrench": "car-repair", // updated if using Material
+  funnel: "filter-list",
 } as Partial<
   Record<
     import("expo-symbols").SymbolViewProps["name"],
     React.ComponentProps<typeof MaterialIcons>["name"]
   >
 >;
+
+const IONICON_FALLBACK: Partial<
+  Record<IconSymbolName, keyof typeof Ionicons.glyphMap>
+> = {
+  "car-sport": "car-sport",
+  "add-circle": "add-circle",
+  "information-circle": "information-circle",
+  notifications: "notifications-outline",
+};
 
 export type IconSymbolName = keyof typeof MAPPING | string; // Allow string for dev safety
 
@@ -86,8 +98,25 @@ export function IconSymbol({
     );
   }
 
+  const ioniconName =
+    IONICON_FALLBACK[name as keyof typeof IONICON_FALLBACK] ||
+    (Ionicons.glyphMap[name as keyof typeof Ionicons.glyphMap]
+      ? (name as keyof typeof Ionicons.glyphMap)
+      : undefined);
+
+  if (!iconName && ioniconName) {
+    return (
+      <Ionicons
+        name={ioniconName}
+        size={size}
+        color={color as string}
+        style={style as any}
+      />
+    );
+  }
+
   if (!iconName) {
-    iconName = "directions-car"; // Default to car icon for unknowns
+    iconName = "directions-car"; // Default fallback
   }
   return <MaterialIcons color={color} size={size} name={iconName as any} />;
 }

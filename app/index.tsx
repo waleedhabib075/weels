@@ -315,7 +315,8 @@ const useStyles = createThemedStyles((theme) =>
       color: "#000000", // Change all other text to full black
       fontSize: theme.typography.fontSize.sm,
       textDecorationLine: "underline",
-      ...getFontStyle("Montserrat", "500"),
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
     },
 
     forgotPasswordButton: {
@@ -325,7 +326,8 @@ const useStyles = createThemedStyles((theme) =>
     forgotPasswordText: {
       color: "#000000", // Change all other text to full black
       fontSize: theme.typography.fontSize.xs,
-      ...getFontStyle("Montserrat", "400"),
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
     },
     buttonsContainer: {
       flexDirection: "row",
@@ -344,7 +346,8 @@ const useStyles = createThemedStyles((theme) =>
     loginButtonText: {
       color: "#fff", // Changed to white for contrast on blue button
       fontSize: theme.typography.fontSize.md,
-      ...getFontStyle("Montserrat", "600"),
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
     },
     signupButton: {
       flex: 1,
@@ -358,7 +361,8 @@ const useStyles = createThemedStyles((theme) =>
     signupButtonText: {
       fontSize: theme.typography.fontSize.md,
       color: "#000000", // Change all other text to full black
-      ...getFontStyle("Montserrat", "600"),
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
     },
     socialIconsContainer: {
       position: "absolute",

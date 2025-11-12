@@ -467,8 +467,9 @@ const styles = StyleSheet.create({
   submitButtonText: {
     color: "#FFFFFF",
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: "700",
     fontFamily: "Montserrat",
+    textTransform: "uppercase",
   },
   noMoreCards: {
     justifyContent: "center",

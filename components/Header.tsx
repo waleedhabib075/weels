@@ -183,7 +183,7 @@ export default function Header() {
           <MaterialIcons
             name="home"
             size={24}
-            color={pathname === "/" ? "#11ac3f" : "#555555"}
+            color={pathname === "/" ? "#0f9336" : "#555555"}
           />
           <Text
             style={[styles.navText, pathname === "/" && styles.activeNavText]}
@@ -199,7 +199,7 @@ export default function Header() {
           <MaterialIcons
             name="article"
             size={24}
-            color={pathname === "/blog" ? "#11ac3f" : "#555555"}
+            color={pathname === "/blog" ? "#0f9336" : "#555555"}
           />
           <Text
             style={[
@@ -221,7 +221,7 @@ export default function Header() {
           <MaterialIcons
             name="forum"
             size={24}
-            color={pathname === "/forum" ? "#11ac3f" : "#555555"}
+            color={pathname === "/forum" ? "#0f9336" : "#555555"}
           />
           <Text
             style={[
@@ -243,7 +243,7 @@ export default function Header() {
           <MaterialIcons
             name="search"
             size={24}
-            color={pathname === "/search" ? "#11ac3f" : "#555555"}
+            color={pathname === "/search" ? "#0f9336" : "#555555"}
           />
           <Text
             style={[
@@ -265,7 +265,7 @@ export default function Header() {
           <Ionicons
             name="chatbubble-ellipses"
             size={24}
-            color={pathname === "/support" ? "#11ac3f" : "#555555"}
+            color={pathname === "/support" ? "#0f9336" : "#555555"}
           />
           <Text
             style={[
@@ -430,7 +430,7 @@ const styles = StyleSheet.create({
     includeFontPadding: false,
   },
   activeNavText: {
-    color: "#11ac3f",
+    color: "#0f9336",
     fontWeight: "600",
   },
 

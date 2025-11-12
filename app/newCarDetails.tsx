@@ -249,7 +249,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     buttonText: {
       fontSize: 16,
-      fontWeight: "600",
+      fontWeight: "700",
       marginHorizontal: 8,
       textTransform: "uppercase",
     },
