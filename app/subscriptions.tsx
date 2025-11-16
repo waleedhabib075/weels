@@ -162,7 +162,7 @@ const useStyles = createThemedStyles((theme) =>
     pageTitle: {
       fontSize: 28,
       fontWeight: "bold",
-      color: "#2C4EEE",
+      color: "#0f9336",
       textAlign: "center",
       marginBottom: 10,
     },
@@ -195,14 +195,14 @@ const useStyles = createThemedStyles((theme) =>
     },
     buttonContainer: {
       width: "100%",
-      maxWidth: 200,
+      maxWidth: 250,
       marginTop: 20,
       alignSelf: "center",
       alignItems: "center",
       justifyContent: "center",
     },
     continueButton: {
-      width: "60%",
+      width: "100%",
     },
     disabledButton: {
       backgroundColor: "#ccc",

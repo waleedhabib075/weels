@@ -5,22 +5,21 @@
  * @version 1.0.0
  */
 
-import React, { useState, useRef, useEffect } from 'react';
+import { Ionicons } from "@expo/vector-icons";
+import React, { useEffect, useRef, useState } from "react";
 import {
-  View,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleProp,
+  StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
-  ScrollView,
-  StyleSheet,
-  Platform,
-  KeyboardAvoidingView,
-  StyleProp,
-  ViewStyle,
   TextStyle,
-  Keyboard,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from "react-native";
 
 /**
  * Represents a single chat message
@@ -32,7 +31,7 @@ import { Ionicons } from '@expo/vector-icons';
  */
 interface Message {
   id: number;
-  sender: 'bot' | 'user';
+  sender: "bot" | "user";
   text: string;
   time: string;
 }
@@ -58,49 +57,49 @@ interface ChatboxProps {
 
 /**
  * EmbeddedChatbox Component
- * 
+ *
  * A customizable chat interface that can be embedded in any screen.
  * Handles basic chat functionality including sending/receiving messages,
  * auto-scrolling to new messages, and keyboard handling.
- * 
+ *
  * @component
  * @param {ChatboxProps} props - Component properties
  * @returns {JSX.Element} Rendered chat interface
- * 
+ *
  * @example
  * // Basic usage
  * <EmbeddedChatbox />
- * 
+ *
  * @example
  * // With custom styles and close handler
- * <EmbeddedChatbox 
+ * <EmbeddedChatbox
  *   onClose={() => console.log('Chat closed')}
  *   style={{ height: 400 }}
  *   welcomeMessage="Hello! How can I assist you today?"
  * />
  */
-export default function EmbeddedChatbox({ 
-  onClose, 
-  style, 
+export default function EmbeddedChatbox({
+  onClose,
+  style,
   headerStyle,
   messageContainerStyle,
   messageTextStyle,
-  welcomeMessage = 'Hey there 👋 Thanks for reaching out. How can we help?'
+  welcomeMessage = "Hey there 👋 Thanks for reaching out. How can we help?",
 }: ChatboxProps) {
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
-  
+
   // Initialize with welcome message
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      sender: 'bot',
+      sender: "bot",
       text: welcomeMessage,
-      time: new Date().toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true
+      time: new Date().toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
       }),
     },
   ]);
@@ -114,30 +113,30 @@ export default function EmbeddedChatbox({
     if (message.trim()) {
       const newMessage: Message = {
         id: messages.length + 1,
-        sender: 'user',
+        sender: "user",
         text: message,
-        time: new Date().toLocaleTimeString('en-US', {
-          hour: 'numeric',
-          minute: '2-digit',
-          hour12: true
+        time: new Date().toLocaleTimeString("en-US", {
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
         }),
       };
       setMessages([...messages, newMessage]);
-      setMessage('');
+      setMessage("");
 
       // Simulate bot response after 1 second
       setTimeout(() => {
         const botResponse: Message = {
           id: messages.length + 2,
-          sender: 'bot',
-          text: 'Thank you for your message. Our team will respond shortly.',
-          time: new Date().toLocaleTimeString('en-US', {
-            hour: 'numeric',
-            minute: '2-digit',
-            hour12: true
+          sender: "bot",
+          text: "Thank you for your message. Our team will respond shortly.",
+          time: new Date().toLocaleTimeString("en-US", {
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
           }),
         };
-        setMessages(prev => [...prev, botResponse]);
+        setMessages((prev) => [...prev, botResponse]);
       }, 1000);
     }
   };
@@ -156,29 +155,24 @@ export default function EmbeddedChatbox({
    * @returns {JSX.Element} Rendered message component
    */
   const renderMessage = (msg: Message) => {
-    const isUser = msg.sender === 'user';
+    const isUser = msg.sender === "user";
     return (
       <View key={msg.id} style={styles.messageWrapper}>
         <View style={styles.messageRow}>
-          <View
-            style={[
-              styles.messageAvatar,
-              isUser && styles.userAvatar,
-            ]}
-          >
-            <Text style={styles.messageAvatarText}>
-              {isUser ? 'U' : 'W'}
-            </Text>
+          <View style={[styles.messageAvatar, isUser && styles.userAvatar]}>
+            <Text style={styles.messageAvatarText}>{isUser ? "U" : "W"}</Text>
           </View>
           <View style={styles.messageContent}>
             <View style={styles.messageHeader}>
               <Text style={styles.messageSender}>
-                {isUser ? 'You' : 'weels'}
+                {isUser ? "You" : "weels"}
               </Text>
               <Text style={styles.messageTime}>{msg.time}</Text>
             </View>
             <View style={styles.messageBubble}>
-              <Text style={[styles.messageText, messageTextStyle]}>{msg.text}</Text>
+              <Text style={[styles.messageText, messageTextStyle]}>
+                {msg.text}
+              </Text>
             </View>
           </View>
         </View>
@@ -188,7 +182,7 @@ export default function EmbeddedChatbox({
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={styles.container}
     >
       {/* Header */}
@@ -224,17 +218,17 @@ export default function EmbeddedChatbox({
               <View
                 style={[
                   styles.messageAvatar,
-                  msg.sender === 'user' && styles.userAvatar,
+                  msg.sender === "user" && styles.userAvatar,
                 ]}
               >
                 <Text style={styles.messageAvatarText}>
-                  {msg.sender === 'bot' ? 'W' : 'U'}
+                  {msg.sender === "bot" ? "W" : "U"}
                 </Text>
               </View>
               <View style={styles.messageContent}>
                 <View style={styles.messageHeader}>
                   <Text style={styles.messageSender}>
-                    {msg.sender === 'bot' ? 'weels' : 'You'}
+                    {msg.sender === "bot" ? "weels" : "You"}
                   </Text>
                   <Text style={styles.messageTime}>{msg.time}</Text>
                 </View>
@@ -269,7 +263,7 @@ export default function EmbeddedChatbox({
           <Ionicons
             name="send"
             size={20}
-            color={message.trim() ? '#fff' : '#ccc'}
+            color={message.trim() ? "#fff" : "#ccc"}
           />
         </TouchableOpacity>
       </View>
@@ -284,55 +278,55 @@ export default function EmbeddedChatbox({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#fff',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: "#fff",
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0',
+    borderBottomColor: "#e0e0e0",
   },
   headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 12,
   },
   avatar: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#0d9488',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#0d9488",
+    justifyContent: "center",
+    alignItems: "center",
   },
   avatarText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
   },
   closeButton: {
     padding: 4,
   },
   infoBanner: {
-    backgroundColor: '#fff9e6',
+    backgroundColor: "#fff9e6",
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0',
+    borderBottomColor: "#e0e0e0",
   },
   infoText: {
     fontSize: 12,
-    color: '#666',
-    textAlign: 'center',
+    color: "#666",
+    textAlign: "center",
   },
   messagesContainer: {
     flex: 1,
@@ -344,86 +338,86 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   messageRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    alignItems: "flex-start",
     gap: 12,
   },
   messageAvatar: {
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#0d9488',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#0d9488",
+    justifyContent: "center",
+    alignItems: "center",
   },
   userAvatar: {
-    backgroundColor: '#2C4EEE',
+    backgroundColor: "#0f9336",
   },
   messageAvatarText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   messageContent: {
     flex: 1,
   },
   messageHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginBottom: 4,
   },
   messageSender: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
+    fontWeight: "600",
+    color: "#333",
   },
   messageTime: {
     fontSize: 12,
-    color: '#999',
+    color: "#999",
   },
   messageBubble: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 12,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: "#e0e0e0",
   },
   messageText: {
     fontSize: 14,
-    color: '#333',
+    color: "#333",
     lineHeight: 20,
   },
   inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    backgroundColor: '#fff',
+    flexDirection: "row",
+    alignItems: "flex-end",
+    backgroundColor: "#fff",
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderTopWidth: 1,
-    borderTopColor: '#e0e0e0',
+    borderTopColor: "#e0e0e0",
     gap: 12,
   },
   input: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 10,
     fontSize: 14,
     maxHeight: 100,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: "#e0e0e0",
   },
   sendButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#0d9488',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#0d9488",
+    justifyContent: "center",
+    alignItems: "center",
   },
   sendButtonDisabled: {
-    backgroundColor: '#e0e0e0',
+    backgroundColor: "#e0e0e0",
   },
 });

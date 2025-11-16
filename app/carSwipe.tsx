@@ -244,7 +244,7 @@ export default function CarSwipeScreen() {
             <Text style={styles.pageTitle}>CAR SWIPE</Text>
           </View>
           <View style={styles.completedContainer}>
-            <Ionicons name="checkmark-circle" size={80} color="#2C4EEE" />
+            <Ionicons name="checkmark-circle" size={80} color="#0f9336" />
             <Text style={styles.completedTitle}>All Done!</Text>
             <Text style={styles.completedText}>
               You've reviewed all available cars.{"\n"}
@@ -303,7 +303,7 @@ export default function CarSwipeScreen() {
                 ]}
               >
                 <View style={styles.cardImage}>
-                  <Ionicons name="car" size={120} color="#2C4EEE" />
+                  <Ionicons name="car" size={120} color="#0f9336" />
                 </View>
 
                 <View style={styles.cardContent}>

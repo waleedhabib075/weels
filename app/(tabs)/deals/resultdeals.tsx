@@ -109,7 +109,7 @@ const useStyles = createThemedStyles((theme) =>
     headerText: {
       ...getFontStyle("Montserrat", "600"),
       fontSize: 28,
-      color: "#2C4EEE",
+      color: "#0f9336",
       fontWeight: "bold",
       textAlign: "center",
     },
@@ -131,7 +131,7 @@ const useStyles = createThemedStyles((theme) =>
     instructionTitle: {
       fontSize: 18,
       fontWeight: "600",
-      color: "#2C4EEE",
+      color: "#0f9336",
       textAlign: "center",
       lineHeight: 26,
       marginBottom: theme.spacing.xxl * 1.5,

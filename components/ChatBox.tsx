@@ -1,9 +1,27 @@
-import React, { useState, useCallback, useEffect } from 'react';
-import { View, StyleSheet, TouchableOpacity, Text, Modal, Platform } from 'react-native';
-import { GiftedChat, IMessage, Bubble, Send, InputToolbar } from 'react-native-gifted-chat';
-import { getSupabaseClient } from '../config/supabase';
-import { Ionicons, MaterialIcons, MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
-import { socialIntents } from '../utils/socialIntents';
+import {
+  FontAwesome5,
+  Ionicons,
+  MaterialCommunityIcons,
+  MaterialIcons,
+} from "@expo/vector-icons";
+import React, { useCallback, useEffect, useState } from "react";
+import {
+  Modal,
+  Platform,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import {
+  Bubble,
+  GiftedChat,
+  IMessage,
+  InputToolbar,
+  Send,
+} from "react-native-gifted-chat";
+import { getSupabaseClient } from "../config/supabase";
+import { socialIntents } from "../utils/socialIntents";
 
 type ChatBoxProps = {
   visible: boolean;
@@ -13,13 +31,15 @@ type ChatBoxProps = {
 const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
   const [messages, setMessages] = useState<IMessage[]>([]);
   const [isTyping, setIsTyping] = useState(false);
-  const [userId] = useState<string>('user-' + Math.random().toString(36).substr(2, 9));
-  const supportUserId = 'support-user';
-  const [inputText, setInputText] = useState('');
+  const [userId] = useState<string>(
+    "user-" + Math.random().toString(36).substr(2, 9)
+  );
+  const supportUserId = "support-user";
+  const [inputText, setInputText] = useState("");
 
   // Initialize Social Intents on component mount (web only)
   useEffect(() => {
-    if (Platform.OS === 'web') {
+    if (Platform.OS === "web") {
       socialIntents.initialize();
     }
   }, []);
@@ -28,48 +48,48 @@ const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
   useEffect(() => {
     const loadMessages = async () => {
       const supabase = getSupabaseClient();
-      console.log('Loading messages from Supabase...');
-      
+      console.log("Loading messages from Supabase...");
+
       // Initial load of messages
       const { data, error } = await supabase
-        .from('chat_messages')
-        .select('*')
-        .order('created_at', { ascending: true });
-      
+        .from("chat_messages")
+        .select("*")
+        .order("created_at", { ascending: true });
+
       if (error) {
-        console.error('Error loading messages:', error);
+        console.error("Error loading messages:", error);
         return;
       }
 
-      console.log('Fetched messages:', data);
+      console.log("Fetched messages:", data);
 
       if (data && data.length > 0) {
-        const formattedMessages = data.map(msg => {
+        const formattedMessages = data.map((msg) => {
           const message = {
             _id: msg.id,
             text: msg.text,
             createdAt: new Date(msg.created_at),
             user: {
               _id: msg.user_id,
-              name: msg.user_id === supportUserId ? 'Support' : 'You',
-              avatar: 'https://placeimg.com/140/140/any',
+              name: msg.user_id === supportUserId ? "Support" : "You",
+              avatar: "https://placeimg.com/140/140/any",
             },
           };
-          console.log('Formatted message:', message);
+          console.log("Formatted message:", message);
           return message;
         });
-        console.log('Setting messages:', formattedMessages);
+        console.log("Setting messages:", formattedMessages);
         setMessages(formattedMessages);
       } else {
-        console.log('No messages found in the database');
+        console.log("No messages found in the database");
       }
 
       // Set up real-time subscription
       const subscription = supabase
-        .channel('chat_messages')
+        .channel("chat_messages")
         .on(
-          'postgres_changes',
-          { event: 'INSERT', schema: 'public', table: 'chat_messages' },
+          "postgres_changes",
+          { event: "INSERT", schema: "public", table: "chat_messages" },
           (payload) => {
             const newMessage = payload.new;
             const formattedMessage = {
@@ -78,11 +98,11 @@ const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
               createdAt: new Date(newMessage.created_at),
               user: {
                 _id: newMessage.user_id,
-                name: newMessage.user_id === supportUserId ? 'Support' : 'You',
-                avatar: 'https://placeimg.com/140/140/any',
+                name: newMessage.user_id === supportUserId ? "Support" : "You",
+                avatar: "https://placeimg.com/140/140/any",
               },
             };
-            setMessages(previousMessages => 
+            setMessages((previousMessages) =>
               GiftedChat.append(previousMessages, [formattedMessage])
             );
           }
@@ -97,91 +117,94 @@ const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
     loadMessages();
   }, []);
 
-  const onSend = useCallback(async (newMessages: IMessage[] = []) => {
-    if (newMessages.length === 0) return;
-    
-    console.log('Sending new message:', newMessages[0]);
-    
-    // Optimistically add the message to the UI
-    const tempId = Date.now();
-    const userMessage = {
-      ...newMessages[0],
-      _id: tempId,
-      user: {
-        _id: userId,
-        name: 'You',
-        avatar: 'https://placeimg.com/140/140/any',
-      },
-    };
+  const onSend = useCallback(
+    async (newMessages: IMessage[] = []) => {
+      if (newMessages.length === 0) return;
 
-    // Send message to Social Intents (web only)
-    if (Platform.OS === 'web' && newMessages[0].text) {
-      socialIntents.sendMessage(
-        newMessages[0].text,
-        userId,
-        'You' // User name
+      console.log("Sending new message:", newMessages[0]);
+
+      // Optimistically add the message to the UI
+      const tempId = Date.now();
+      const userMessage = {
+        ...newMessages[0],
+        _id: tempId,
+        user: {
+          _id: userId,
+          name: "You",
+          avatar: "https://placeimg.com/140/140/any",
+        },
+      };
+
+      // Send message to Social Intents (web only)
+      if (Platform.OS === "web" && newMessages[0].text) {
+        socialIntents.sendMessage(
+          newMessages[0].text,
+          userId,
+          "You" // User name
+        );
+      }
+
+      setMessages((previousMessages) =>
+        GiftedChat.append(previousMessages, [userMessage])
       );
-    }
-    
-    setMessages(previousMessages => GiftedChat.append(previousMessages, [userMessage]));
 
-    const supabase = getSupabaseClient();
-    const message = newMessages[0];
-    
-    try {
-      // Save user message to Supabase
-      const { data, error } = await supabase
-        .from('chat_messages')
-        .insert([
-          { 
-            text: message.text, 
-            user_id: userId,
-            created_at: new Date().toISOString()
-          },
-        ])
-        .select();
+      const supabase = getSupabaseClient();
+      const message = newMessages[0];
 
-      if (error) throw error;
-      
-      console.log('Message saved to Supabase:', data);
+      try {
+        // Save user message to Supabase
+        const { data, error } = await supabase
+          .from("chat_messages")
+          .insert([
+            {
+              text: message.text,
+              user_id: userId,
+              created_at: new Date().toISOString(),
+            },
+          ])
+          .select();
 
-      // Simulate support response after a short delay
-      setIsTyping(true);
-      setTimeout(async () => {
-        try {
-          const responseMessage = {
-            text: 'Thank you for your message! Our support team will get back to you soon.',
-            user_id: supportUserId,
-            created_at: new Date().toISOString()
-          };
+        if (error) throw error;
 
-          const { data: responseData, error: responseError } = await supabase
-            .from('chat_messages')
-            .insert([responseMessage])
-            .select();
+        console.log("Message saved to Supabase:", data);
 
-          if (responseError) throw responseError;
-          
-          console.log('Support response saved to Supabase:', responseData);
-        } catch (err) {
-          console.error('Error saving support response:', err);
-        } finally {
-          setIsTyping(false);
-        }
-      }, 1500);
-      
-    } catch (err) {
-      console.error('Error saving message:', err);
-      // Remove the optimistic update if there was an error
-      setMessages(previousMessages => 
-        previousMessages.filter(msg => msg._id !== tempId)
-      );
-    }
+        // Simulate support response after a short delay
+        setIsTyping(true);
+        setTimeout(async () => {
+          try {
+            const responseMessage = {
+              text: "Thank you for your message! Our support team will get back to you soon.",
+              user_id: supportUserId,
+              created_at: new Date().toISOString(),
+            };
 
-  }, [userId]);
+            const { data: responseData, error: responseError } = await supabase
+              .from("chat_messages")
+              .insert([responseMessage])
+              .select();
+
+            if (responseError) throw responseError;
+
+            console.log("Support response saved to Supabase:", responseData);
+          } catch (err) {
+            console.error("Error saving support response:", err);
+          } finally {
+            setIsTyping(false);
+          }
+        }, 1500);
+      } catch (err) {
+        console.error("Error saving message:", err);
+        // Remove the optimistic update if there was an error
+        setMessages((previousMessages) =>
+          previousMessages.filter((msg) => msg._id !== tempId)
+        );
+      }
+    },
+    [userId]
+  );
 
   if (!visible) return null;
-  
+
   const renderInputToolbar = (props: any) => (
     <View style={styles.inputToolbarContainer}>
       <View style={styles.inputIconsContainer}>
@@ -189,7 +212,11 @@ const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
           <MaterialIcons name="insert-emoticon" size={24} color="#666" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.iconButton}>
-          <MaterialCommunityIcons name="file-document-outline" size={24} color="#666" />
+          <MaterialCommunityIcons
+            name="file-document-outline"
+            size={24}
+            color="#666"
+          />
         </TouchableOpacity>
         <TouchableOpacity style={styles.iconButton}>
           <MaterialIcons name="camera-alt" size={24} color="#666" />
@@ -212,10 +239,12 @@ const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
       containerStyle={styles.sendContainer}
       disabled={!inputText.trim()}
     >
-      <View style={[
-        styles.sendButton,
-        !inputText.trim() && styles.sendButtonDisabled
-      ]}>
+      <View
+        style={[
+          styles.sendButton,
+          !inputText.trim() && styles.sendButtonDisabled,
+        ]}
+      >
         <FontAwesome5 name="telegram-plane" size={20} color="#fff" />
       </View>
     </Send>
@@ -247,7 +276,10 @@ const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
               <TouchableOpacity style={styles.headerIconButton}>
                 <Ionicons name="search" size={20} color="#666" />
               </TouchableOpacity>
-              <TouchableOpacity style={styles.headerIconButton} onPress={onClose}>
+              <TouchableOpacity
+                style={styles.headerIconButton}
+                onPress={onClose}
+              >
                 <Ionicons name="close" size={24} color="#666" />
               </TouchableOpacity>
             </View>
@@ -255,10 +287,10 @@ const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
           <View style={styles.chatContent}>
             <GiftedChat
               messages={messages}
-              onSend={messages => onSend(messages as IMessage[])}
+              onSend={(messages) => onSend(messages as IMessage[])}
               user={{
                 _id: userId,
-                name: 'You',
+                name: "You",
               }}
               isTyping={isTyping}
               placeholder="Type a message..."
@@ -267,12 +299,12 @@ const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
               renderUsernameOnMessage
               scrollToBottomComponent={() => (
                 <View style={styles.scrollToBottomContainer}>
-                  <Ionicons name="chevron-down" size={20} color="#2C4EEE" />
+                  <Ionicons name="chevron-down" size={20} color="#0f9336" />
                 </View>
               )}
               timeTextStyle={{
-                left: { color: '#777', fontSize: 10 },
-                right: { color: 'rgba(255, 255, 255, 0.7)', fontSize: 10 }
+                left: { color: "#777", fontSize: 10 },
+                right: { color: "rgba(255, 255, 255, 0.7)", fontSize: 10 },
               }}
               dateFormat="MMM D, YYYY"
               timeFormat="h:mm A"
@@ -291,10 +323,10 @@ const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
                   }}
                 />
               )}
-              onInputTextChanged={text => setInputText(text)}
+              onInputTextChanged={(text) => setInputText(text)}
               textInputProps={{
                 style: styles.messageInput,
-                placeholderTextColor: '#999',
+                placeholderTextColor: "#999",
                 multiline: true,
               }}
             />
@@ -307,22 +339,22 @@ const ChatBox = ({ visible, onClose }: ChatBoxProps) => {
 
 const styles = StyleSheet.create({
   modalOverlay: {
-    position: 'fixed' as const,
+    position: "fixed" as const,
     top: 0,
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end' as const,
-    alignItems: 'flex-end' as const,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "flex-end" as const,
+    alignItems: "flex-end" as const,
     padding: 0,
   },
   chatContent: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   chatButtonContainer: {
-    position: 'fixed' as const,
+    position: "fixed" as const,
     bottom: 30,
     right: 30,
     zIndex: 1000,
@@ -331,98 +363,98 @@ const styles = StyleSheet.create({
   chatContainer: {
     width: 380,
     height: 600,
-    maxHeight: '90%',
-    backgroundColor: '#fff',
+    maxHeight: "90%",
+    backgroundColor: "#fff",
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
-    overflow: 'hidden',
-    display: 'flex',
-    flexDirection: 'column',
-    shadowColor: '#000',
+    overflow: "hidden",
+    display: "flex",
+    flexDirection: "column",
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
     shadowRadius: 10,
     elevation: 5,
   },
   chatHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     padding: 12,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
   },
   chatHeaderContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     flex: 1,
   },
   avatar: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#2C4EEE',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "#0f9336",
+    justifyContent: "center",
+    alignItems: "center",
     marginRight: 12,
   },
   headerIcons: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
   },
   headerIconButton: {
     padding: 8,
     marginLeft: 8,
   },
   chatTitle: {
-    color: '#333',
+    color: "#333",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   chatStatus: {
-    color: '#666',
+    color: "#666",
     fontSize: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
   },
   statusIndicator: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#4CAF50',
+    backgroundColor: "#4CAF50",
     marginRight: 4,
   },
   closeButton: {
     padding: 5,
   },
   inputToolbarContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     padding: 8,
     borderTopWidth: 1,
-    borderTopColor: '#e0e0e0',
+    borderTopColor: "#e0e0e0",
   },
   inputIconsContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingHorizontal: 8,
     paddingBottom: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
   },
   iconButton: {
     padding: 8,
     marginRight: 8,
   },
   inputToolbar: {
-    backgroundColor: 'transparent',
+    backgroundColor: "transparent",
     padding: 0,
     margin: 0,
     borderTopWidth: 0,
   },
   inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    backgroundColor: '#f5f5f5',
+    flexDirection: "row",
+    alignItems: "flex-end",
+    backgroundColor: "#f5f5f5",
     borderRadius: 20,
     paddingHorizontal: 8,
     paddingVertical: 4,
@@ -431,7 +463,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: 8,
   },
-  
+
   inputPrimary: {
     minHeight: 40,
     maxHeight: 100,
@@ -439,33 +471,33 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   sendButtonContainer: {
-    justifyContent: 'flex-end',
+    justifyContent: "flex-end",
     paddingBottom: 4,
   },
   sendButton: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#2C4EEE',
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#0f9336",
     borderRadius: 20,
     width: 36,
     height: 36,
     marginLeft: 8,
   },
   sendButtonDisabled: {
-    backgroundColor: '#ccc',
+    backgroundColor: "#ccc",
   },
   inputText: {
-    color: '#000',
+    color: "#000",
     fontSize: 16,
   },
   scrollToBottomContainer: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: 'white',
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
+    backgroundColor: "white",
+    justifyContent: "center",
+    alignItems: "center",
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -473,59 +505,59 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   messageInput: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingTop: 10,
     paddingBottom: 10,
     marginRight: 8,
     fontSize: 15,
-    color: '#333',
+    color: "#333",
     maxHeight: 120,
   },
   bubbleLeft: {
-    backgroundColor: '#f0f0f0',
+    backgroundColor: "#f0f0f0",
     marginRight: 50,
     marginLeft: 10,
     borderRadius: 15,
     borderBottomLeftRadius: 5,
     padding: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 2,
     elevation: 1,
   },
   bubbleRight: {
-    backgroundColor: '#2C4EEE',
+    backgroundColor: "#0f9336",
     marginLeft: 50,
     marginRight: 10,
     borderRadius: 15,
     borderBottomRightRadius: 5,
     padding: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
     elevation: 1,
   },
   leftText: {
-    color: '#333',
+    color: "#333",
     fontSize: 14,
     lineHeight: 20,
-    textAlign: 'left',
+    textAlign: "left",
   },
   rightText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 14,
     lineHeight: 20,
-    textAlign: 'left',
+    textAlign: "left",
   },
 
   sendContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    alignSelf: 'center',
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
     marginRight: 10,
   },
 });

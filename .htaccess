@@ -1,5 +1,10 @@
 RewriteEngine On
 RewriteBase /
+
+# Allow direct access to robots.txt, sitemap.xml, and 404.html
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(robots\.txt|sitemap\.xml|404\.html)$ - [L]
+
 # If the request is not a file or directory, rewrite to index.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

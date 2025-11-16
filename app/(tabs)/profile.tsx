@@ -310,6 +310,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#f8f9fa",
     justifyContent: "flex-start",
+    top: 30,
   },
 
   stickyHeader: {
@@ -332,7 +333,7 @@ const styles = StyleSheet.create({
   pageTitle: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#2C4EEE",
+    color: "#0f9336",
     textAlign: "center",
     marginBottom: 10,
   },

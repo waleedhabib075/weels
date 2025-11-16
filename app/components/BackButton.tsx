@@ -85,7 +85,7 @@ export default function BackButton({
 
   return (
     <TouchableOpacity style={[buttonStyle, style]} onPress={handlePress}>
-      <Ionicons name="arrow-back" size={20} color="#2C4EEE" />
+      <Ionicons name="arrow-back" size={20} color="#0f9336" />
       <Text style={[defaultStyles.backButtonText, textStyle]}>{text}</Text>
     </TouchableOpacity>
   );
@@ -172,7 +172,7 @@ const defaultStyles = StyleSheet.create({
   backButtonText: {
     marginLeft: 8,
     fontSize: 16,
-    color: "#2C4EEE",
+    color: "#0f9336",
     fontWeight: "700" as const,
     textTransform: "uppercase" as const
   }

@@ -18,7 +18,6 @@ import {
   View,
 } from "react-native";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
-import BackButton from "../components/BackButton";
 import CreditCardBrand from "../components/CreditCardBrand";
 import CustomBottomNavigation from "../components/customBottomNavigation";
 import PaymentButton from "../components/paymentbutton";
@@ -525,12 +524,12 @@ export default function PaymentScreen() {
             </View>
           </View>
         </View>
-        <BackButton
+        {/* <BackButton
           text="Back"
           style={styles.backButton}
           position="bottom-left"
           onPress={() => router.push("/(tabs)/subscriptionspage")}
-        />
+        /> */}
       </View>
     );
   };
@@ -623,7 +622,7 @@ export default function PaymentScreen() {
               onPress={() => setTermsAccepted(!termsAccepted)}
             >
               {termsAccepted && (
-                <Ionicons name="checkmark" size={16} color="#2C4EEE" />
+                <Ionicons name="checkmark" size={16} color="#0f9336" />
               )}
             </Pressable>
             <Text style={styles.termsText}>I agree terms and conditions</Text>
@@ -686,7 +685,7 @@ export default function PaymentScreen() {
               onPress={() => setTermsAccepted(!termsAccepted)}
             >
               {termsAccepted && (
-                <Ionicons name="checkmark" size={16} color="#2C4EEE" />
+                <Ionicons name="checkmark" size={16} color="#0f9336" />
               )}
             </Pressable>
             <Text style={styles.termsText}>I agree terms and conditions</Text>
@@ -776,7 +775,7 @@ export default function PaymentScreen() {
               onPress={() => setTermsAccepted(!termsAccepted)}
             >
               {termsAccepted && (
-                <Ionicons name="checkmark" size={16} color="#2C4EEE" />
+                <Ionicons name="checkmark" size={16} color="#0f9336" />
               )}
             </Pressable>
             <Text style={styles.termsText}>I agree terms and conditions</Text>
@@ -920,7 +919,7 @@ export default function PaymentScreen() {
               onPress={() => setTermsAccepted(!termsAccepted)}
             >
               {termsAccepted && (
-                <Ionicons name="checkmark" size={16} color="#2C4EEE" />
+                <Ionicons name="checkmark" size={16} color="#0f9336" />
               )}
             </Pressable>
             <Text style={styles.termsText}>I agree terms and conditions</Text>
@@ -958,12 +957,12 @@ export default function PaymentScreen() {
             ? selectedMethod === "card"
               ? "CREDIT CARD"
               : selectedMethod === "Bank Transfer"
-              ? "BANK ACCOUNT"
-              : selectedMethod === "paypal"
-              ? "PAYPAL"
-              : selectedMethod === "stripe"
-              ? "STRIPE"
-              : "PAYMENT METHODS"
+                ? "BANK ACCOUNT"
+                : selectedMethod === "paypal"
+                  ? "PAYPAL"
+                  : selectedMethod === "stripe"
+                    ? "STRIPE"
+                    : "PAYMENT METHODS"
             : "PAYMENT METHODS"}
         </Text>
         {currentScreen === "form" && selectedMethod === "card" && (
@@ -1012,11 +1011,11 @@ export default function PaymentScreen() {
               onPress={handleConfirmPayment}
               style={styles.submitButton}
             />
-            <BackButton
+            {/* <BackButton
               text="Back"
               onPress={() => setCurrentScreen("methods")}
               style={styles.backButton}
-            />
+            /> */}
           </View>
         )}
       <CustomBottomNavigation />
@@ -1045,7 +1044,7 @@ const useStyles = createThemedStyles((theme) =>
     pageTitle: {
       fontSize: 28,
       fontWeight: "bold",
-      color: "#2C4EEE",
+      color: "#0f9336",
       textAlign: "center",
       marginBottom: 10,
     },
@@ -1196,7 +1195,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     buttonContainer: {
       position: "absolute",
-      bottom: 100,
+      bottom: 80,
       left: 0,
       right: 0,
       zIndex: 999,

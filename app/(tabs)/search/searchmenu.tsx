@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   pageTitle: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#2C4EEE",
+    color: "#0f9336",
     textAlign: "center",
     marginBottom: 10,
   },
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     width: "100%",
-    maxWidth: 400,
+    maxWidth: 420,
     gap: 16,
   },
 });

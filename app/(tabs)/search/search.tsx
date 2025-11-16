@@ -334,7 +334,7 @@ export default function Search() {
             <Ionicons
               name="filter-outline"
               size={20}
-              color={hasActiveFilters ? "#FF6B35" : "#2C4EEE"}
+              color={hasActiveFilters ? "#FF6B35" : "#0f9336"}
             />
           </TouchableOpacity>
           {hasActiveFilters && (

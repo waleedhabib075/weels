@@ -307,7 +307,7 @@ export default function HelpScreen() {
               {isSubmitting && (
                 <ActivityIndicator
                   size="small"
-                  color="#2C4EEE"
+                  color="#0f9336"
                   style={styles.loader}
                 />
               )}
@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
   pageTitle: {
     fontSize: 28,
     fontWeight: "bold",
-    color: "#2C4EEE",
+    color: "#0f9336",
     textAlign: "center",
     marginBottom: 10,
   },

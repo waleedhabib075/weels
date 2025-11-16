@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import React from "react";
-import { Image, SafeAreaView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView, StyleSheet, Text, View } from "react-native";
 import BackButton from "./components/BackButton";
 import CustomBottomNavigation from "./components/customBottomNavigation";
 
@@ -15,14 +15,14 @@ export default function Aboutweels() {
         onPress={() => router.push("/(tabs)/home")}
       />
       <View style={styles.card}>
-        <Text style={styles.heading}>About weels</Text>
-        <View style={styles.imageContainer}>
+        <Text style={styles.heading}>OUR MISSION</Text>
+        {/* <View style={styles.imageContainer}>
           <Image
             source={require("../assets/images/car.png")}
             style={styles.aboutImage}
             resizeMode="contain"
           />
-        </View>
+        </View> */}
         <View style={styles.textContainer}>
           <Text style={styles.paragraph}>
             A car is your lifeline for work, school, and other activities.
@@ -65,22 +65,22 @@ const styles = StyleSheet.create({
     margin: 0,
   },
   card: {
-    backgroundColor: "#f5f5f5",
     borderRadius: 20,
     padding: 24,
     width: "90%",
     alignItems: "center",
     justifyContent: "center",
     flexGrow: 0,
-    marginBottom: 100,
+    marginBottom: 50,
   },
   heading: {
-    fontSize: 22,
+    fontSize: 28,
     fontWeight: "bold",
     marginBottom: 12,
     textAlign: "center",
-    color: "#222",
+    color: "#0f9336",
     zIndex: 2,
+    bottom: 50,
   },
   textContainer: {
     width: "100%",

@@ -18,8 +18,8 @@ import {
 import { z } from "zod";
 
 import SocialIcons from "@/components/SocialIcons";
-import { getFontStyle } from "@/utils/fontHelper";
 import { createThemedStyles, useTheme } from "@/hooks/useTheme";
+import { getFontStyle } from "@/utils/fontHelper";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -337,14 +337,13 @@ const useStyles = createThemedStyles((theme) =>
     loginButton: {
       flex: 1,
       height: 40,
-      backgroundColor: theme.colors.primary,
+      backgroundColor: "#0f9336",
       padding: theme.spacing.sm,
       borderRadius: theme.borderRadius.md,
       alignItems: "center",
       marginRight: theme.spacing.sm,
     },
     loginButtonText: {
-      color: "#fff", // Changed to white for contrast on blue button
       fontSize: theme.typography.fontSize.md,
       ...getFontStyle("Montserrat", "700"),
       textTransform: "uppercase",

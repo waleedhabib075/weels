@@ -133,14 +133,14 @@ export default function weelsdeal() {
 
           <View style={styles.instructionContainer}>
             <View style={styles.leftInstructionRow}>
-              <FontAwesome name="caret-left" size={20} color="#2C4EEE" />
+              <FontAwesome name="caret-left" size={20} color="#0f9336" />
               <Text style={styles.instructionText}>Reject</Text>
             </View>
             <Text style={{}}>Swipe</Text>
 
             <View style={styles.rightInstructionRow}>
               <Text style={styles.instructionText}>Accept</Text>
-              <FontAwesome name="caret-right" size={20} color="#2C4EEE" />
+              <FontAwesome name="caret-right" size={20} color="#0f9336" />
             </View>
           </View>
 
@@ -235,7 +235,7 @@ const useStyles = createThemedStyles((theme) =>
     headerText: {
       ...getFontStyle("Montserrat", "600"),
       fontSize: theme.typography.fontSize.lg,
-      color: "#2C4EEE",
+      color: "#0f9336",
       justifyContent: "center",
     },
     scrollView: {
@@ -258,7 +258,7 @@ const useStyles = createThemedStyles((theme) =>
     firstInstructionText: {
       fontSize: 22,
       fontWeight: "bold",
-      color: "#2C4EEE",
+      color: "#0f9336",
       textAlign: "center",
       lineHeight: 28,
     },
@@ -285,7 +285,7 @@ const useStyles = createThemedStyles((theme) =>
     instructionText: {
       fontSize: 16,
       fontWeight: "bold",
-      color: "#2C4EEE",
+      color: "#0f9336",
       textAlign: "center",
       lineHeight: 24,
       marginHorizontal: 8,
@@ -293,7 +293,7 @@ const useStyles = createThemedStyles((theme) =>
     arrowText: {
       fontSize: 20,
       fontWeight: "bold",
-      color: "#2C4EEE",
+      color: "#0f9336",
       marginHorizontal: 4,
     },
     swiperContainer: {

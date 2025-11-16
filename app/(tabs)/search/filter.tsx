@@ -286,12 +286,11 @@ const getThemedStyles = (theme: any) =>
       padding: 8,
     },
     title: {
-      fontSize: 18,
-      fontWeight: "600",
-      color: "#2C4EEE", // Using the app's tint color
+      fontSize: 24,
+      fontWeight: "bold",
+      color: "#0f9336", // Using the app's tint color
       textAlign: "center",
       flex: 1,
-      fontFamily: "Montserrat-SemiBold",
     },
     scrollView: {
       flex: 1,
@@ -393,10 +392,10 @@ const getThemedStyles = (theme: any) =>
     saveButtonText: {
       color: theme.colors.text.inverse,
       fontSize: 16,
-    fontWeight: "700",
+      fontWeight: "700",
       textAlignVertical: "center",
       includeFontPadding: false,
       lineHeight: 20,
-    textTransform: "uppercase",
+      textTransform: "uppercase",
     },
   });

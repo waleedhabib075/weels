@@ -42,8 +42,6 @@
 
 // export default function Help() {
 //   const [isChatVisible, setIsChatVisible] = useState(false);
-  
-  
 
 //   // Always show web layout if in browser, regardless of screen size
 //   if (typeof window !== "undefined" && Platform.OS === "web") {
@@ -52,20 +50,20 @@
 //         <Layout>
 //           <View style={styles.helpContainer}>
 //             <Text style={styles.helpHeading}>HELP & SUPPORT</Text>
-            
+
 //             <View style={styles.faqContainer}>
 //               <Text style={styles.sectionTitle}>Frequently Asked Questions</Text>
 //               {faqItems.map((item, index) => (
 //                 <View key={index} style={styles.faqItem}>
-//                   <TouchableOpacity 
-//                     style={styles.faqQuestion} 
+//                   <TouchableOpacity
+//                     style={styles.faqQuestion}
 //                     onPress={() => toggleFaq(index)}
 //                   >
 //                     <Text style={styles.faqQuestionText}>{item.question}</Text>
-//                     <Ionicons 
-//                       name={item.isOpen ? 'chevron-up' : 'chevron-down'} 
-//                       size={20} 
-//                       color="#2C4EEE" 
+//                     <Ionicons
+//                       name={item.isOpen ? 'chevron-up' : 'chevron-down'}
+//                       size={20}
+//                       color="#0f9336"
 //                     />
 //                   </TouchableOpacity>
 //                   {item.isOpen && (
@@ -84,11 +82,11 @@
 //               </Text>
 //               <View style={styles.contactInfo}>
 //                 <View style={styles.contactItem}>
-//                   <Ionicons name="mail" size={20} color="#2C4EEE" style={styles.contactIcon} />
+//                   <Ionicons name="mail" size={20} color="#0f9336" style={styles.contactIcon} />
 //                   <Text style={styles.contactDetail}>support@weels.ai</Text>
 //                 </View>
 //                 <View style={styles.contactItem}>
-//                   <Ionicons name="call" size={20} color="#2C4EEE" style={styles.contactIcon} />
+//                   <Ionicons name="call" size={20} color="#0f9336" style={styles.contactIcon} />
 //                   <Text style={styles.contactDetail}>(123) 456-7890</Text>
 //                 </View>
 //               </View>
@@ -107,20 +105,20 @@
 //       <ScrollView contentContainerStyle={styles.scrollContent}>
 //         <View style={styles.helpContainerMobile}>
 //           <Text style={styles.helpHeadingMobile}>HELP & SUPPORT</Text>
-          
+
 //           <View style={styles.faqContainerMobile}>
 //             <Text style={styles.sectionTitleMobile}>Frequently Asked Questions</Text>
 //             {faqItems.map((item, index) => (
 //               <View key={index} style={styles.faqItemMobile}>
-//                 <TouchableOpacity 
-//                   style={styles.faqQuestionMobile} 
+//                 <TouchableOpacity
+//                   style={styles.faqQuestionMobile}
 //                   onPress={() => toggleFaq(index)}
 //                 >
 //                   <Text style={styles.faqQuestionTextMobile}>{item.question}</Text>
-//                   <Ionicons 
-//                     name={item.isOpen ? 'chevron-up' : 'chevron-down'} 
-//                     size={20} 
-//                     color="#2C4EEE" 
+//                   <Ionicons
+//                     name={item.isOpen ? 'chevron-up' : 'chevron-down'}
+//                     size={20}
+//                     color="#0f9336"
 //                   />
 //                 </TouchableOpacity>
 //                 {item.isOpen && (
@@ -139,11 +137,11 @@
 //             </Text>
 //             <View style={styles.contactInfoMobile}>
 //               <View style={styles.contactItemMobile}>
-//                 <Ionicons name="mail" size={20} color="#2C4EEE" style={styles.contactIconMobile} />
+//                 <Ionicons name="mail" size={20} color="#0f9336" style={styles.contactIconMobile} />
 //                 <Text style={styles.contactDetailMobile}>support@weels.ai</Text>
 //               </View>
 //               <View style={styles.contactItemMobile}>
-//                 <Ionicons name="call" size={20} color="#2C4EEE" style={styles.contactIconMobile} />
+//                 <Ionicons name="call" size={20} color="#0f9336" style={styles.contactIconMobile} />
 //                 <Text style={styles.contactDetailMobile}>(123) 456-7890</Text>
 //               </View>
 //             </View>
@@ -170,7 +168,7 @@
 //   helpHeading: {
 //     fontSize: 32,
 //     fontWeight: 'bold',
-//     color: '#2C4EEE',
+//     color: '#0f9336',
 //     marginBottom: 32,
 //     textAlign: 'center',
 //   },
@@ -204,7 +202,7 @@
 //   faqQuestionText: {
 //     fontSize: 16,
 //     fontWeight: '600',
-//     color: '#2C4EEE',
+//     color: '#0f9336',
 //     flex: 1,
 //     marginRight: 16,
 //   },
@@ -228,7 +226,7 @@
 //   contactTitle: {
 //     fontSize: 22,
 //     fontWeight: '600',
-//     color: '#2C4EEE',
+//     color: '#0f9336',
 //     marginBottom: 16,
 //   },
 //   contactText: {
@@ -252,7 +250,7 @@
 //     color: '#333',
 //     fontWeight: '500',
 //   },
-  
+
 //   // Mobile styles
 //   helpContainerMobile: {
 //     padding: 20,
@@ -262,7 +260,7 @@
 //   helpHeadingMobile: {
 //     fontSize: 28,
 //     fontWeight: 'bold',
-//     color: '#2C4EEE',
+//     color: '#0f9336',
 //     marginBottom: 24,
 //     textAlign: 'center',
 //   },
@@ -296,7 +294,7 @@
 //   faqQuestionTextMobile: {
 //     fontSize: 15,
 //     fontWeight: '600',
-//     color: '#2C4EEE',
+//     color: '#0f9336',
 //     flex: 1,
 //     marginRight: 12,
 //   },
@@ -320,7 +318,7 @@
 //   contactTitleMobile: {
 //     fontSize: 20,
 //     fontWeight: '600',
-//     color: '#2C4EEE',
+//     color: '#0f9336',
 //     marginBottom: 12,
 //   },
 //   contactTextMobile: {

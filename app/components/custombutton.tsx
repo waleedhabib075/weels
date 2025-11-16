@@ -66,7 +66,9 @@ const CustomButton: React.FC<CustomButtonProps> = ({
           style={styles.buttonIcon}
         />
       )}
-      <Text style={styles.buttonText}>{title.toUpperCase()}</Text>
+      <Text style={styles.buttonText} numberOfLines={1}>
+        {title.toUpperCase()}
+      </Text>
     </TouchableOpacity>
   );
 };
@@ -81,7 +83,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: 12,
-    paddingHorizontal: 24,
+    paddingHorizontal: 12,
     borderRadius: 8,
     backgroundColor: "#0f9336",
     gap: 10, // ✅ easy spacing between icon and text
@@ -98,6 +100,7 @@ const styles = StyleSheet.create({
     includeFontPadding: false,
     lineHeight: 20,
     textTransform: "uppercase",
+    flexShrink: 1,
   },
   disabledButton: {
     opacity: 0.6,

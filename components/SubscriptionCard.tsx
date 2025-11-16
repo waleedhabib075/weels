@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   selectedCard: {
-    borderColor: "#2C4EEE",
+    borderColor: "#0f9336",
     borderWidth: 2,
   },
   title: {
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#2C4EEE",
+    color: "#0f9336",
     marginBottom: 6,
     textAlign: "center",
   },

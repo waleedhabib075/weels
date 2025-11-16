@@ -322,7 +322,7 @@ export default function FiltersScreen() {
           onPress={goBackToSearch}
           style={styles.backToSearchButton}
         >
-          <Ionicons name="arrow-back" size={24} color="#2C4EEE" />
+          <Ionicons name="arrow-back" size={24} color="#0f9336" />
           <Text style={styles.backToSearchText}>Back to Search</Text>
         </TouchableOpacity>
       </View>
@@ -487,7 +487,7 @@ export default function FiltersScreen() {
           }}
           style={styles.filterBackButton}
         >
-          <Ionicons name="arrow-back" size={24} color="#2C4EEE" />
+          <Ionicons name="arrow-back" size={24} color="#0f9336" />
           <Text style={styles.filterBackText}>Back</Text>
         </TouchableOpacity>
         <Text style={styles.specificFilterTitle}>
@@ -639,7 +639,7 @@ export default function FiltersScreen() {
           }}
           style={styles.filterBackButton}
         >
-          <Ionicons name="arrow-back" size={24} color="#2C4EEE" />
+          <Ionicons name="arrow-back" size={24} color="#0f9336" />
           <Text style={styles.filterBackText}>Back</Text>
         </TouchableOpacity>
         <Text style={styles.specificFilterTitle}>
@@ -901,7 +901,7 @@ const useStyles = createThemedStyles((theme) =>
     backToSearchText: {
       marginLeft: theme.spacing.sm,
       fontSize: theme.typography.fontSize.md,
-      color: "#2C4EEE",
+      color: "#0f9336",
       ...getFontStyle("Montserrat", "500"),
     },
     titleCard: {
@@ -1004,7 +1004,7 @@ const useStyles = createThemedStyles((theme) =>
     filterBackText: {
       marginLeft: theme.spacing.sm,
       fontSize: theme.typography.fontSize.md,
-      color: "#2C4EEE",
+      color: "#0f9336",
       ...getFontStyle("Montserrat", "700"),
       textTransform: "uppercase",
     },

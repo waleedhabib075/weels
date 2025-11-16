@@ -3,7 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>weels</title>
+    <title>weels - Your Trusted Car Ownership Advisor</title>
+    <meta name="description" content="weels helps you find reliable cars at affordable costs and maintain them through honest, expert technicians. Join our mailing list to see how we're revolutionizing car ownership." />
+    <meta name="keywords" content="car search, car purchase, car maintenance, car ownership, vehicle search, car advisor" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://weels.ai/" />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://weels.ai/" />
+    <meta property="og:title" content="weels - Your Trusted Car Ownership Advisor" />
+    <meta property="og:description" content="weels helps you find reliable cars at affordable costs and maintain them through honest, expert technicians." />
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://weels.ai/" />
+    <meta property="twitter:title" content="weels - Your Trusted Car Ownership Advisor" />
+    <meta property="twitter:description" content="weels helps you find reliable cars at affordable costs and maintain them through honest, expert technicians." />
     <!-- Fonts and styles -->
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
@@ -25,6 +39,36 @@
     <div id="root"></div>
     <!-- This script will be added to your bundled output -->
     <script>
+      // Update canonical tag dynamically for SEO
+      function updateCanonicalTag() {
+        const baseUrl = "https://weels.ai";
+        const path = window.location.pathname;
+        const fullUrl = baseUrl + (path === "/" ? "" : path);
+        
+        // Remove existing canonical tag if any
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+          canonical = document.createElement("link");
+          canonical.setAttribute("rel", "canonical");
+          document.head.appendChild(canonical);
+        }
+        canonical.setAttribute("href", fullUrl);
+      }
+      
+      // Update on page load
+      updateCanonicalTag();
+      
+      // Update on navigation (for SPAs)
+      if (window.history && window.history.pushState) {
+        const originalPushState = window.history.pushState;
+        window.history.pushState = function() {
+          originalPushState.apply(window.history, arguments);
+          updateCanonicalTag();
+        };
+        
+        window.addEventListener("popstate", updateCanonicalTag);
+      }
+      
       // Check if this is a refresh (not initial page load)
       if (
         window.performance &&

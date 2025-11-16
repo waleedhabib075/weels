@@ -12,7 +12,7 @@ const theme = {
   // Colors
   colors: {
     // Primary colors
-    primary: '#2C4EEE',
+    primary: '#0f9336',
     primaryLight: '#2D3640',
     primaryDark: '#0D1620',
     grey:'#D3D3D3',

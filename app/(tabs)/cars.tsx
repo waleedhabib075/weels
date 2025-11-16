@@ -134,7 +134,7 @@ export default function MyCars() {
             />
           ) : (
             <View style={styles.imagePlaceholder}>
-              <Ionicons name="car-sport" size={60} color="#2C4EEE" />
+              <Ionicons name="car-sport" size={60} color="#0f9336" />
             </View>
           )}
         </TouchableOpacity>
@@ -146,7 +146,7 @@ export default function MyCars() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <Ionicons name="car-outline" size={48} color="#2C4EEE" />
+          <Ionicons name="car-outline" size={48} color="#0f9336" />
           <Text style={styles.loadingText}>Loading your cars...</Text>
         </View>
       </SafeAreaView>
@@ -166,7 +166,7 @@ export default function MyCars() {
           <View style={styles.emptyState}>
             <View style={styles.emptyStateContent}>
               <View style={styles.emptyStateIcon}>
-                <Ionicons name="car-outline" size={80} color="#2C4EEE" />
+                <Ionicons name="car-outline" size={80} color="#0f9336" />
               </View>
               <Text style={styles.emptyStateTitle}>No cars added yet</Text>
               <Text style={styles.emptyStateDescription}>
@@ -198,13 +198,13 @@ export default function MyCars() {
               </View>
               <View style={styles.carsDescriptionRow}>
                 <Text style={styles.carsDescription}>
-                  <Text style={{ color: "#2C4EEE", fontWeight: "700" }}>
+                  <Text style={{ color: "#0f9336", fontWeight: "700" }}>
                     Swipe
                   </Text>{" "}
                   to browse your cars ({cars.length}{" "}
                   {cars.length === 1 ? "car" : "cars"})
                 </Text>
-                <Ionicons name="arrow-forward" size={20} color="#2C4EEE" />
+                <Ionicons name="arrow-forward" size={20} color="#0f9336" />
               </View>
             </View>
 
@@ -332,7 +332,7 @@ const useStyles = createThemedStyles((theme) =>
     pageTitle: {
       fontSize: 28,
       fontWeight: "bold",
-      color: "#2C4EEE",
+      color: "#0f9336",
       textAlign: "center",
       marginBottom: -10,
     },
