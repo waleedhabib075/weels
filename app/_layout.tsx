@@ -293,6 +293,7 @@ export default function RootLayout() {
             options={{ headerShown: false }}
           />
           <Stack.Screen name="addServices" options={{ headerShown: false }} />
+          <Stack.Screen name="mechanic" options={{ headerShown: false }} />
         </Stack>
       </CarSearchProvider>
     </ThemeProvider>

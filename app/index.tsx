@@ -206,6 +206,35 @@ export default function LoginScreen() {
                 <Text style={styles.signupButtonText}>Sign up</Text>
               </TouchableOpacity>
             </View>
+
+            <View style={styles.mechanicCard}>
+              <Text style={styles.mechanicTitle}>Mechanic Partners</Text>
+              <Text style={styles.mechanicSubtitle}>
+                Access the dedicated portal to manage repairs, quotes, and shop
+                visibility.
+              </Text>
+              <View style={styles.mechanicButtons}>
+                <TouchableOpacity
+                  style={[styles.mechanicButton, styles.mechanicButtonPrimary]}
+                  onPress={() => router.push("/mechanic/login")}
+                >
+                  <Text style={styles.mechanicButtonPrimaryText}>
+                    Mechanic Sign in
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[
+                    styles.mechanicButton,
+                    styles.mechanicButtonSecondary,
+                  ]}
+                  onPress={() => router.push("/mechanic/signup")}
+                >
+                  <Text style={styles.mechanicButtonSecondaryText}>
+                    Mechanic Sign up
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
           </View>
         </ScrollView>
       </LinearGradient>
@@ -372,6 +401,56 @@ const useStyles = createThemedStyles((theme) =>
       paddingTop: 10,
       backgroundColor: "#000", // Optional: to match the header bg
       alignItems: "center",
+    },
+    mechanicCard: {
+      marginTop: theme.spacing.lg,
+      padding: theme.spacing.lg,
+      borderRadius: theme.borderRadius.lg,
+      backgroundColor: "#101010",
+      borderWidth: 1,
+      borderColor: "rgba(255,255,255,0.12)",
+    },
+    mechanicTitle: {
+      color: "#fff",
+      fontSize: 18,
+      ...getFontStyle("Montserrat", "700"),
+      marginBottom: theme.spacing.xs,
+    },
+    mechanicSubtitle: {
+      color: "rgba(255,255,255,0.8)",
+      fontSize: 13,
+      ...getFontStyle("Montserrat", "400"),
+      marginBottom: theme.spacing.md,
+    },
+    mechanicButtons: {
+      flexDirection: "row",
+      gap: theme.spacing.sm,
+    },
+    mechanicButton: {
+      flex: 1,
+      paddingVertical: theme.spacing.sm,
+      borderRadius: theme.borderRadius.md,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    mechanicButtonPrimary: {
+      backgroundColor: "#0f9336",
+    },
+    mechanicButtonSecondary: {
+      borderWidth: 1,
+      borderColor: "rgba(255,255,255,0.3)",
+    },
+    mechanicButtonPrimaryText: {
+      color: "#fff",
+      fontSize: theme.typography.fontSize.sm,
+      ...getFontStyle("Montserrat", "700"),
+      textTransform: "uppercase",
+    },
+    mechanicButtonSecondaryText: {
+      color: "#fff",
+      fontSize: theme.typography.fontSize.sm,
+      ...getFontStyle("Montserrat", "600"),
+      textTransform: "uppercase",
     },
   })
 );
