@@ -2,6 +2,7 @@ import { createThemedStyles, useTheme } from "@/hooks/useTheme";
 import { saveCar } from "@/utils/carStorage";
 import { Ionicons } from "@expo/vector-icons";
 import { RouteProp, useNavigation } from "@react-navigation/native";
+import { ResizeMode, Video } from "expo-av";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import React, { useState } from "react";
@@ -24,10 +25,14 @@ interface NewCarsScreenProps {
   route: RouteProp<{ params: { carNumber: number } }, "params">;
 }
 
+const MAX_IMAGE_COUNT = 5;
+const MAX_VIDEO_COUNT = 1;
+
 interface CarImage {
   id: string;
   uri: string;
   description: string;
+  type?: "image" | "video";
 }
 
 export default function NewCarsScreen({ route }: NewCarsScreenProps) {
@@ -45,17 +50,134 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
   const [images, setImages] = useState<CarImage[]>([]);
   const [currentDescription, setCurrentDescription] = useState("");
 
-  const pickImage = async () => {
+  const getMediaCounts = () => {
+    const imageCount = images.filter((img) => img.type !== "video").length;
+    const videoCount = images.filter((img) => img.type === "video").length;
+    return { imageCount, videoCount };
+  };
+
+  const addMediaToGallery = (asset?: ImagePicker.ImagePickerAsset) => {
+    if (!asset?.uri) return;
+    setImages((prev) => {
+      const mediaType: "image" | "video" =
+        asset.type === "video" ? "video" : "image";
+      const description =
+        currentDescription ||
+        `${mediaType === "video" ? "Video" : "Image"} ${prev.length + 1}`;
+      const newMedia: CarImage = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        uri: asset.uri,
+        description,
+        type: mediaType,
+      };
+      const updated = [...prev, newMedia];
+      setCurrentImageIndex(updated.length - 1);
+      return updated;
+    });
+    setCurrentDescription("");
+  };
+
+  const handleMediaLibraryPermission = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== "granted") {
       Alert.alert(
         "Permission required",
-        "Sorry, we need camera roll permissions to select images."
+        "We need access to your media library to select photos or videos."
       );
+      return false;
+    }
+    return true;
+  };
+
+  const pickFromGallery = async () => {
+    const hasPermission = await handleMediaLibraryPermission();
+    if (!hasPermission) {
       return;
     }
 
     const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.All,
+      allowsEditing: true,
+      aspect: [4, 3],
+      quality: 1,
+    });
+
+    if (!result.canceled && result.assets && result.assets.length > 0) {
+      let { imageCount, videoCount } = getMediaCounts();
+      let limitReached = false;
+
+      result.assets.forEach((asset) => {
+        const mediaType: "image" | "video" =
+          asset.type === "video" ? "video" : "image";
+
+        if (mediaType === "video") {
+          if (videoCount >= MAX_VIDEO_COUNT) {
+            limitReached = true;
+            return;
+          }
+          videoCount += 1;
+        } else {
+          if (imageCount >= MAX_IMAGE_COUNT) {
+            limitReached = true;
+            return;
+          }
+          imageCount += 1;
+        }
+
+        addMediaToGallery(asset);
+      });
+
+      if (limitReached) {
+        Alert.alert(
+          "Media limit reached",
+          `You can add up to ${MAX_IMAGE_COUNT} photos and ${MAX_VIDEO_COUNT} video per car.`
+        );
+      }
+    }
+  };
+
+  const ensureSlotAvailable = (mediaType: "image" | "video") => {
+    const { imageCount, videoCount } = getMediaCounts();
+    if (mediaType === "video" && videoCount >= MAX_VIDEO_COUNT) {
+      Alert.alert(
+        "Video limit reached",
+        `Only ${MAX_VIDEO_COUNT} video can be attached per car.`
+      );
+      return false;
+    }
+
+    if (mediaType === "image" && imageCount >= MAX_IMAGE_COUNT) {
+      Alert.alert(
+        "Photo limit reached",
+        `You can add up to ${MAX_IMAGE_COUNT} photos per car.`
+      );
+      return false;
+    }
+
+    return true;
+  };
+
+  const ensureCameraPermission = async () => {
+    const { status } = await ImagePicker.requestCameraPermissionsAsync();
+    if (status !== "granted") {
+      Alert.alert(
+        "Permission required",
+        "Sorry, we need camera access to take photos or videos."
+      );
+      return false;
+    }
+    return true;
+  };
+
+  const capturePhoto = async () => {
+    if (!ensureSlotAvailable("image")) {
+      return;
+    }
+
+    const hasPermission = await ensureCameraPermission();
+    if (!hasPermission) return;
+
+    const result = await ImagePicker.launchCameraAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       allowsEditing: true,
       aspect: [4, 3],
@@ -63,18 +185,37 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
     });
 
     if (!result.canceled && result.assets && result.assets.length > 0) {
-      const newImage = {
-        id: Date.now().toString(),
-        uri: result.assets[0].uri,
-        description: currentDescription || `Image ${images.length + 1}`,
-      };
-      setImages([...images, newImage]);
-      setCurrentDescription("");
+      addMediaToGallery(result.assets[0]);
+    }
+  };
+
+  const recordVideo = async () => {
+    if (!ensureSlotAvailable("video")) {
+      return;
+    }
+
+    const cameraGranted = await ensureCameraPermission();
+    if (!cameraGranted) return;
+
+    const result = await ImagePicker.launchCameraAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Videos,
+      videoMaxDuration: 60,
+      quality: 1,
+    });
+
+    if (!result.canceled && result.assets && result.assets.length > 0) {
+      addMediaToGallery(result.assets[0]);
     }
   };
 
   const removeImage = (id: string) => {
-    setImages(images.filter((img) => img.id !== id));
+    setImages((prev) => {
+      const updated = prev.filter((img) => img.id !== id);
+      setCurrentImageIndex((prevIndex) =>
+        updated.length === 0 ? 0 : Math.min(prevIndex, updated.length - 1)
+      );
+      return updated;
+    });
   };
 
   const updateImageDescription = (id: string, description: string) => {
@@ -82,6 +223,8 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
       images.map((img) => (img.id === id ? { ...img, description } : img))
     );
   };
+
+  const { imageCount, videoCount } = getMediaCounts();
 
   return (
     <SafeAreaView style={styles.container}>
@@ -179,11 +322,22 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
         <View style={styles.carouselContainer}>
           {images.length > 0 ? (
             <View style={styles.imageContainer}>
-              <Image
-                source={{ uri: images[currentImageIndex].uri }}
-                style={styles.carImage}
-                resizeMode="cover"
-              />
+              {images[currentImageIndex]?.type === "video" ? (
+                <Video
+                  style={styles.carImage}
+                  source={{ uri: images[currentImageIndex].uri }}
+                  useNativeControls
+                  resizeMode={ResizeMode.COVER}
+                  shouldPlay={false}
+                  isLooping
+                />
+              ) : (
+                <Image
+                  source={{ uri: images[currentImageIndex].uri }}
+                  style={styles.carImage}
+                  resizeMode="cover"
+                />
+              )}
               <View style={styles.imageDescriptionContainer}>
                 <TextInput
                   style={styles.imageDescription}
@@ -202,12 +356,13 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
                 </TouchableOpacity>
               </View>
               <View style={styles.pagination}>
-                {images.map((_, index) => (
+                {images.map((media, index) => (
                   <View
                     key={index}
                     style={[
                       styles.paginationDot,
                       index === currentImageIndex && styles.paginationDotActive,
+                      media?.type === "video" && styles.paginationDotVideo,
                     ]}
                   />
                 ))}
@@ -216,16 +371,36 @@ export default function NewCarsScreen({ route }: NewCarsScreenProps) {
           ) : (
             <View style={styles.placeholderContainer}>
               <Ionicons name="car-sport-outline" size={60} color="#ccc" />
-              <Text style={styles.placeholderText}>No images added yet</Text>
+              <Text style={styles.placeholderText}>No media added yet</Text>
             </View>
           )}
 
-          <CustomButton
-            title="Add Photo"
-            onPress={pickImage}
-            icon="camera"
-            style={{ width: "50%", alignSelf: "center" }}
-          />
+          <View style={styles.mediaButtonsContainer}>
+            <CustomButton
+              title="Add from Gallery"
+              onPress={pickFromGallery}
+              icon="images-outline"
+              style={styles.mediaButton}
+            />
+            <CustomButton
+              title="Take Photo"
+              onPress={capturePhoto}
+              icon="camera-outline"
+              style={styles.mediaButton}
+            />
+            <CustomButton
+              title="Add Video"
+              onPress={recordVideo}
+              icon="videocam-outline"
+              style={styles.mediaButton}
+            />
+            <View style={styles.limitInfoContainer}>
+              <Text style={styles.limitInfoText}>
+                Photos {imageCount}/{MAX_IMAGE_COUNT} · Video {videoCount}/
+                {MAX_VIDEO_COUNT}
+              </Text>
+            </View>
+          </View>
         </View>
 
         {/* Car Details Form */}
@@ -366,6 +541,10 @@ const useStyles = createThemedStyles((theme) =>
     paginationDotActive: {
       backgroundColor: theme.colors.primary,
     },
+    paginationDotVideo: {
+      borderWidth: 1,
+      borderColor: theme.colors.primary,
+    },
     placeholderContainer: {
       height: 200,
       justifyContent: "center",
@@ -380,6 +559,23 @@ const useStyles = createThemedStyles((theme) =>
     placeholderText: {
       marginTop: 10,
       color: theme.colors.textSecondary,
+    },
+    mediaButtonsContainer: {
+      marginTop: 10,
+      alignItems: "center",
+    },
+    mediaButton: {
+      width: "70%",
+      alignSelf: "center",
+      marginTop: 10,
+    },
+    limitInfoContainer: {
+      marginTop: 12,
+      alignItems: "center",
+    },
+    limitInfoText: {
+      color: theme.colors.textSecondary,
+      fontSize: 13,
     },
     formContainer: {
       backgroundColor: theme.colors.card,

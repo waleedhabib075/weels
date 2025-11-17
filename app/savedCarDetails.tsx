@@ -8,6 +8,7 @@ import {
 } from "@/utils/serviceStorage";
 import { Ionicons } from "@expo/vector-icons";
 import { Picker } from "@react-native-picker/picker";
+import { ResizeMode, Video } from "expo-av";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
@@ -30,6 +31,7 @@ interface CarImage {
   id: string;
   uri: string;
   description: string;
+  type?: "image" | "video";
 }
 
 interface Car {
@@ -389,11 +391,22 @@ const SavedCarDetailsScreen = () => {
         {/* Car Image */}
         <View style={styles.imageContainer}>
           {car.images && car.images.length > 0 ? (
-            <Image
-              source={{ uri: car.images[0].uri }}
-              style={styles.carImage}
-              resizeMode="cover"
-            />
+            car.images[0]?.type === "video" ? (
+              <Video
+                source={{ uri: car.images[0].uri }}
+                style={styles.carImage}
+                resizeMode={ResizeMode.COVER}
+                useNativeControls
+                shouldPlay={false}
+                isLooping
+              />
+            ) : (
+              <Image
+                source={{ uri: car.images[0].uri }}
+                style={styles.carImage}
+                resizeMode="cover"
+              />
+            )
           ) : (
             <View style={styles.imagePlaceholder}>
               <Ionicons
@@ -467,11 +480,21 @@ const SavedCarDetailsScreen = () => {
             >
               {car.images.map((image, index) => (
                 <View key={image.id} style={styles.thumbnailContainer}>
-                  <Image
-                    source={{ uri: image.uri }}
-                    style={styles.thumbnailImage}
-                    resizeMode="cover"
-                  />
+                  {image.type === "video" ? (
+                    <Video
+                      source={{ uri: image.uri }}
+                      style={styles.thumbnailImage}
+                      resizeMode={ResizeMode.COVER}
+                      useNativeControls
+                      shouldPlay={false}
+                    />
+                  ) : (
+                    <Image
+                      source={{ uri: image.uri }}
+                      style={styles.thumbnailImage}
+                      resizeMode="cover"
+                    />
+                  )}
                   {image.description && (
                     <Text style={styles.imageDescription} numberOfLines={1}>
                       {image.description}

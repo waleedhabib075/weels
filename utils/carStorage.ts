@@ -6,6 +6,7 @@ export interface CarImage {
   id: string;
   uri: string;
   description: string;
+  type?: 'image' | 'video';
 }
 
 export interface Car {
