@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
@@ -7,6 +8,7 @@ import {
   Dimensions,
   Image,
   Keyboard,
+  Modal,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -48,8 +50,19 @@ export default function LoginScreen() {
     resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit = async (data: LoginForm) => {
-    router.replace("/home"); // Redirect to Home after login
+  const [showRolePicker, setShowRolePicker] = useState(false);
+
+  const onSubmit = async (_data: LoginForm) => {
+    setShowRolePicker(true);
+  };
+
+  const handleRoleSelect = (role: "customer" | "technician") => {
+    setShowRolePicker(false);
+    if (role === "customer") {
+      router.replace("/home");
+    } else {
+      router.replace("/mechanic");
+    }
   };
 
   const handleGuestAccess = () => {
@@ -207,37 +220,71 @@ export default function LoginScreen() {
               </TouchableOpacity>
             </View>
 
-            <View style={styles.mechanicCard}>
+            {/* <View style={styles.mechanicCard}>
               <Text style={styles.mechanicTitle}>Mechanic Partners</Text>
               <Text style={styles.mechanicSubtitle}>
                 Access the dedicated portal to manage repairs, quotes, and shop
                 visibility.
               </Text>
-              <View style={styles.mechanicButtons}>
-                <TouchableOpacity
-                  style={[styles.mechanicButton, styles.mechanicButtonPrimary]}
-                  onPress={() => router.push("/mechanic/login")}
-                >
-                  <Text style={styles.mechanicButtonPrimaryText}>
-                    Mechanic Sign in
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[
-                    styles.mechanicButton,
-                    styles.mechanicButtonSecondary,
-                  ]}
-                  onPress={() => router.push("/mechanic/signup")}
-                >
-                  <Text style={styles.mechanicButtonSecondaryText}>
-                    Mechanic Sign up
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            </View>
+              <TouchableOpacity
+                style={[
+                  styles.mechanicButton,
+                  styles.mechanicButtonPrimary,
+                  { marginTop: theme.spacing.sm },
+                ]}
+                onPress={() => router.push("/mechanic/signup")}
+              >
+                <Text style={styles.mechanicButtonPrimaryText}>
+                  Register your shop
+                </Text>
+              </TouchableOpacity>
+            </View> */}
           </View>
         </ScrollView>
       </LinearGradient>
+      <Modal
+        visible={showRolePicker}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowRolePicker(false)}
+      >
+        <View style={styles.roleModalOverlay}>
+          <View style={styles.roleModal}>
+            <Text style={styles.roleTitle}>Continue as</Text>
+            <Text style={styles.roleSubtitle}>
+              Pick the workspace you need right now.
+            </Text>
+            <TouchableOpacity
+              style={[
+                styles.roleButton,
+                styles.rolePrimary,
+                styles.roleButtonCompact,
+              ]}
+              onPress={() => handleRoleSelect("customer")}
+            >
+              <Ionicons name="car-sport-outline" size={18} color="#fff" />
+              <Text style={styles.roleButtonText}>CUSTOMER</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.roleButton,
+                styles.roleSecondary,
+                styles.roleButtonCompact,
+              ]}
+              onPress={() => handleRoleSelect("technician")}
+            >
+              <Ionicons name="construct-outline" size={18} color="#fff" />
+              <Text style={styles.roleButtonText}>TECHNICIAN</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.roleCancel}
+              onPress={() => setShowRolePicker(false)}
+            >
+              <Text style={styles.roleCancelText}>Cancel</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -451,6 +498,70 @@ const useStyles = createThemedStyles((theme) =>
       fontSize: theme.typography.fontSize.sm,
       ...getFontStyle("Montserrat", "600"),
       textTransform: "uppercase",
+    },
+    roleModalOverlay: {
+      flex: 1,
+      backgroundColor: "rgba(0,0,0,0.6)",
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 24,
+    },
+    roleModal: {
+      width: "100%",
+      backgroundColor: "#0b0b0b",
+      borderRadius: 20,
+      padding: 20,
+      borderWidth: 1,
+      borderColor: "rgba(255,255,255,0.08)",
+    },
+    roleTitle: {
+      color: "#fff",
+      fontSize: 20,
+      ...getFontStyle("Montserrat", "700"),
+    },
+    roleSubtitle: {
+      color: "rgba(255,255,255,0.7)",
+      marginTop: 4,
+      marginBottom: 16,
+    },
+    roleButtonsRow: {
+      marginTop: 12,
+    },
+    roleButton: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 10,
+      borderRadius: 16,
+      paddingVertical: 14,
+      borderWidth: 1,
+    },
+    roleButtonCompact: {
+      alignSelf: "center",
+      width: "70%",
+      marginTop: 10,
+    },
+    rolePrimary: {
+      backgroundColor: "#0f9336",
+      borderColor: "transparent",
+    },
+    roleSecondary: {
+      borderColor: "rgba(255,255,255,0.15)",
+      backgroundColor: "#0f9336",
+    },
+    roleButtonText: {
+      color: "#fff",
+      fontSize: 16,
+      letterSpacing: 1.5,
+      ...getFontStyle("Montserrat", "700"),
+    },
+    roleCancel: {
+      marginTop: 16,
+      alignItems: "center",
+    },
+    roleCancelText: {
+      color: "rgba(255,255,255,0.7)",
+      ...getFontStyle("Montserrat", "600"),
     },
   })
 );

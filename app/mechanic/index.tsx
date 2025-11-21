@@ -3,7 +3,6 @@ import { useFocusEffect } from "@react-navigation/native";
 import { useRouter } from "expo-router";
 import React, { useCallback, useState } from "react";
 import {
-  Alert,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -17,17 +16,27 @@ import {
   getCurrentMechanic,
   getRepairRequests,
   logoutMechanic,
+  Mechanic,
   RepairRequest,
 } from "@/utils/mechanicStorage";
+
+const GUEST_MECHANIC: Mechanic = {
+  id: "guest-mechanic",
+  shopName: "Technician Workspace",
+  contactName: "",
+  email: "technician@weels.app",
+  phone: "",
+  password: "",
+  createdAt: new Date().toISOString(),
+};
 
 const MechanicDashboard = () => {
   const { theme } = useTheme();
   const styles = useStyles();
   const router = useRouter();
 
-  const [mechanic, setMechanic] = useState<Awaited<
-    ReturnType<typeof getCurrentMechanic>
-  > | null>(null);
+  const [mechanic, setMechanic] = useState<Mechanic>(GUEST_MECHANIC);
+  const [isGuest, setIsGuest] = useState(true);
   const [acceptedJobs, setAcceptedJobs] = useState<RepairRequest[]>([]);
   const [pendingCount, setPendingCount] = useState(0);
 
@@ -35,12 +44,13 @@ const MechanicDashboard = () => {
     const currentMechanic = await getCurrentMechanic();
     const requests = await getRepairRequests();
     const pending = requests.filter((req) => req.status === "pending");
-    const accepted =
-      currentMechanic?.id
-        ? requests.filter((req) => req.mechanicId === currentMechanic.id)
-        : [];
+    const activeMechanic = currentMechanic ?? GUEST_MECHANIC;
+    const accepted = requests.filter(
+      (req) => req.mechanicId === activeMechanic.id
+    );
 
-    setMechanic(currentMechanic);
+    setMechanic(activeMechanic);
+    setIsGuest(!currentMechanic);
     setAcceptedJobs(accepted);
     setPendingCount(pending.length);
   }, []);
@@ -52,50 +62,32 @@ const MechanicDashboard = () => {
   );
 
   const handleLogout = async () => {
+    if (isGuest) {
+      router.replace("/home");
+      return;
+    }
     await logoutMechanic();
-    router.replace("/mechanic/login");
+    router.replace("/home");
   };
-
-  if (!mechanic) {
-    return (
-      <SafeAreaView style={styles.container}>
-        <View style={styles.emptyState}>
-          <Text style={styles.emptyTitle}>Mechanic portal</Text>
-          <Text style={styles.emptySubtitle}>
-            Sign in to manage repair requests, share progress media, and stay in
-            sync with your customers.
-          </Text>
-          <View style={styles.mechanicButtons}>
-            <TouchableOpacity
-              style={[styles.button, styles.primaryButton]}
-              onPress={() => router.push("/mechanic/login")}
-            >
-              <Text style={styles.primaryButtonText}>Sign in</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.button, styles.secondaryButton]}
-              onPress={() => router.push("/mechanic/signup")}
-            >
-              <Text style={styles.secondaryButtonText}>Register shop</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </SafeAreaView>
-    );
-  }
 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.header}>
-          <View>
-            <Text style={styles.subtitle}>Welcome back</Text>
-            <Text style={styles.title}>{mechanic.shopName}</Text>
-            <Text style={styles.subtitle}>{mechanic.email}</Text>
-          </View>
+          <TouchableOpacity
+            style={styles.profileCard}
+            onPress={() => router.push("/mechanic/profile")}
+          >
+            <View>
+              <Text style={styles.subtitle}>Technician</Text>
+              <Text style={styles.title}>{mechanic.shopName}</Text>
+              <Text style={styles.subtitle}>{mechanic.email}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#fff" />
+          </TouchableOpacity>
           <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
             <Ionicons name="log-out-outline" size={20} color="#fff" />
-            <Text style={styles.logoutText}>Logout</Text>
+            <Text style={styles.logoutText}>Exit</Text>
           </TouchableOpacity>
         </View>
 
@@ -189,6 +181,17 @@ const useStyles = createThemedStyles((theme) =>
       color: "#fff",
       fontSize: 24,
       fontWeight: "700",
+    },
+    profileCard: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      padding: 16,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: "rgba(255,255,255,0.08)",
+      backgroundColor: "#101010",
+      marginBottom: 16,
     },
     logoutButton: {
       flexDirection: "row",
@@ -285,47 +288,6 @@ const useStyles = createThemedStyles((theme) =>
     },
     jobAction: {
       color: "#0f9336",
-      fontWeight: "600",
-    },
-    emptyState: {
-      flex: 1,
-      alignItems: "center",
-      justifyContent: "center",
-      padding: 24,
-      gap: 16,
-    },
-    emptyTitle: {
-      color: "#fff",
-      fontSize: 24,
-      fontWeight: "700",
-    },
-    emptySubtitle: {
-      color: "rgba(255,255,255,0.8)",
-      textAlign: "center",
-    },
-    mechanicButtons: {
-      flexDirection: "row",
-      gap: 12,
-    },
-    button: {
-      flex: 1,
-      paddingVertical: 14,
-      borderRadius: 12,
-      alignItems: "center",
-    },
-    primaryButton: {
-      backgroundColor: "#0f9336",
-    },
-    primaryButtonText: {
-      color: "#fff",
-      fontWeight: "700",
-    },
-    secondaryButton: {
-      borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.4)",
-    },
-    secondaryButtonText: {
-      color: "#fff",
       fontWeight: "600",
     },
     emptyCard: {

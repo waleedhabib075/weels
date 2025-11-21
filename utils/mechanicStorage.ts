@@ -5,6 +5,8 @@ export type RequestStatus = "pending" | "accepted" | "in_progress" | "completed"
 const MECHANICS_KEY = "@weels_mechanics_v1";
 const REQUESTS_KEY = "@weels_mechanic_requests_v1";
 const CURRENT_MECHANIC_KEY = "@weels_current_mechanic_v1";
+const ACTIVE_REQUEST_KEY = "@weels_active_request_v1";
+const SELECTED_SHOP_KEY = "@weels_selected_shop_v1";
 
 export interface Mechanic {
   id: string;
@@ -28,6 +30,7 @@ export interface MechanicMedia {
 
 export interface RepairRequest {
   id: string;
+  carId?: string;
   customerName: string;
   vehicle: string;
   issue: string;
@@ -97,15 +100,38 @@ export const getMechanics = async (): Promise<Mechanic[]> => {
   return json ? (JSON.parse(json) as Mechanic[]) : [];
 };
 
+export const demoMechanicShops = [
+  {
+    id: "shop-1",
+    name: "Apex Auto Works",
+    rating: 4.9,
+    distance: "2.1 mi",
+    specialties: ["Brakes", "Diagnostics", "Suspension"],
+    repairRequestId: "req-1",
+  },
+  {
+    id: "shop-2",
+    name: "Greenlane Mechanics",
+    rating: 4.7,
+    distance: "4.5 mi",
+    specialties: ["EV service", "Tires", "Batteries"],
+    repairRequestId: "req-3",
+  },
+];
 export const getRepairRequests = async (): Promise<RepairRequest[]> => {
   const json = await AsyncStorage.getItem(REQUESTS_KEY);
-  if (json) {
-    return JSON.parse(json) as RepairRequest[];
+  let requests: RepairRequest[] = json ? JSON.parse(json) : [];
+
+  if (requests.length === 0) {
+    requests = seedRepairRequests();
   }
 
-  const seeded = seedRepairRequests();
-  await AsyncStorage.setItem(REQUESTS_KEY, JSON.stringify(seeded));
-  return seeded;
+  if (!requests.some((req) => req.status === "pending")) {
+    requests = [...requests, createDemoPendingRequest()];
+  }
+
+  await AsyncStorage.setItem(REQUESTS_KEY, JSON.stringify(requests));
+  return requests;
 };
 
 export const getRepairRequestById = async (
@@ -202,5 +228,46 @@ const seedRepairRequests = (): RepairRequest[] => [
     mileage: "63,410",
     media: [],
   },
+  {
+    id: "req-3",
+    customerName: "Leslie Harper",
+    vehicle: "2020 Tesla Model 3",
+    issue: "Drive unit vibration at 45 mph",
+    status: "pending",
+    createdAt: new Date().toISOString(),
+    scheduledDate: "2025-02-10",
+    mileage: "24,120",
+    media: [],
+  },
 ];
+
+const createDemoPendingRequest = (): RepairRequest => ({
+  id: `demo-${Date.now()}`,
+  customerName: "Demo Customer",
+  vehicle: "2019 BMW X3",
+  issue: "Suspension noise on potholes",
+  status: "pending",
+  createdAt: new Date().toISOString(),
+  scheduledDate: "2025-02-15",
+  mileage: "45,870",
+  media: [],
+});
+
+export const setActiveRepairRequestId = async (id: string) => {
+  await AsyncStorage.setItem(ACTIVE_REQUEST_KEY, id);
+};
+
+export const getActiveRepairRequest = async (): Promise<RepairRequest | null> => {
+  const id = await AsyncStorage.getItem(ACTIVE_REQUEST_KEY);
+  if (!id) return null;
+  return getRepairRequestById(id);
+};
+
+export const setSelectedShopId = async (shopId: string) => {
+  await AsyncStorage.setItem(SELECTED_SHOP_KEY, shopId);
+};
+
+export const getSelectedShopId = async (): Promise<string | null> => {
+  return AsyncStorage.getItem(SELECTED_SHOP_KEY);
+};
 

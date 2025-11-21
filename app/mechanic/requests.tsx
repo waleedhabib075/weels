@@ -20,17 +20,19 @@ import {
   RepairRequest,
 } from "@/utils/mechanicStorage";
 
+const FALLBACK_MECHANIC_ID = "guest-mechanic";
+
 const MechanicRequestsScreen = () => {
   const { theme } = useTheme();
   const styles = useStyles();
   const router = useRouter();
 
-  const [mechanicId, setMechanicId] = useState<string | null>(null);
+  const [mechanicId, setMechanicId] = useState<string>(FALLBACK_MECHANIC_ID);
   const [requests, setRequests] = useState<RepairRequest[]>([]);
 
   const loadData = useCallback(async () => {
     const mechanic = await getCurrentMechanic();
-    setMechanicId(mechanic?.id ?? null);
+    setMechanicId(mechanic?.id ?? FALLBACK_MECHANIC_ID);
     const pending = await getRepairRequests();
     setRequests(pending);
   }, []);
@@ -42,12 +44,6 @@ const MechanicRequestsScreen = () => {
   );
 
   const handleAccept = async (requestId: string) => {
-    if (!mechanicId) {
-      Alert.alert("Sign in required", "Please login as a mechanic first.");
-      router.push("/mechanic/login");
-      return;
-    }
-
     await assignRequestToMechanic(requestId, mechanicId);
     await loadData();
     Alert.alert(

@@ -31,19 +31,19 @@ export default function RepairScreen() {
           Get professional repairs and find trusted repair shops for your
           vehicle
         </Text>
-        <View style={styles.buttonContainer}>
+        <View style={styles.buttonGroup}>
           <CustomButton
             title="Repair"
             onPress={() => router.push("/RepairServices")}
             icon="build"
-            style={{ flex: 1 }}
+            style={styles.buttonHalfWidth}
           />
 
           <CustomButton
             title="Shops"
             onPress={() => router.push("/RecommendedShops")}
             icon="business"
-            style={{ flex: 1 }}
+            style={styles.buttonHalfWidth}
           />
         </View>
       </View>
@@ -93,12 +93,15 @@ const useStyles = createThemedStyles((theme) =>
       lineHeight: 24,
       paddingHorizontal: 20,
     },
-    buttonContainer: {
-      flexDirection: "row",
-      justifyContent: "space-between",
+    buttonGroup: {
       width: "100%",
       maxWidth: 400,
+      flexDirection: "row",
+      justifyContent: "space-between",
       gap: 16,
+    },
+    buttonHalfWidth: {
+      width: "48%",
     },
   })
 );
