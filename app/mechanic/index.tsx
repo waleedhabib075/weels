@@ -89,7 +89,7 @@ const MechanicDashboard = () => {
           </TouchableOpacity>
           <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
             <Ionicons name="log-out-outline" size={20} color="#fff" />
-            <Text style={styles.logoutText}>Exit</Text>
+            <Text style={styles.logoutText}>Logout</Text>
           </TouchableOpacity>
         </View>
 
@@ -172,7 +172,7 @@ const useStyles = createThemedStyles((theme) =>
       ...getFontStyle("Montserrat", "700"),
       color: "#0f9336",
       textAlign: "center",
-      marginBottom: 20,
+      marginBottom: 30,
     },
     scroll: {
       padding: 20,
@@ -181,7 +181,7 @@ const useStyles = createThemedStyles((theme) =>
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
-      marginBottom: 24,
+      marginBottom: 30,
     },
     subtitle: {
       color: "#666",
@@ -211,6 +211,8 @@ const useStyles = createThemedStyles((theme) =>
       paddingVertical: 8,
       backgroundColor: "#0f9336",
       borderRadius: 999,
+      width: "50%",
+      alignSelf: "center",
     },
     logoutText: {
       color: "#fff",

@@ -16,6 +16,7 @@ import {
 
 import { createThemedStyles, useTheme } from "@/hooks/useTheme";
 import { getFontStyle } from "@/utils/fontHelper";
+import BackButton from "../../components/BackButton";
 import {
   addMechanicMedia,
   getCurrentMechanic,
@@ -186,7 +187,7 @@ const MechanicJobDetailScreen = () => {
           <TouchableOpacity onPress={() => router.back()}>
             <Ionicons name="chevron-back" size={24} color="#fff" />
           </TouchableOpacity>
-          <Text style={styles.title}>Job details</Text>
+          <Text style={styles.title}>JOB DETAILS</Text>
           <View style={{ width: 24 }} />
         </View>
 
@@ -213,10 +214,9 @@ const MechanicJobDetailScreen = () => {
               style={styles.advanceButton}
               onPress={advanceStatus}
             >
+              <Ionicons name="play" size={20} color="#fff" />
               <Text style={styles.advanceButtonText}>
-                {request.status === "accepted"
-                  ? "Start job"
-                  : "Mark as completed"}
+                {request.status === "accepted" ? "Start" : "Complete"}
               </Text>
             </TouchableOpacity>
           )}
@@ -236,7 +236,7 @@ const MechanicJobDetailScreen = () => {
                 phase === "before" && styles.phaseButtonTextActive,
               ]}
             >
-              Old parts
+              Parts
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -252,7 +252,7 @@ const MechanicJobDetailScreen = () => {
                 phase === "after" && styles.phaseButtonTextActive,
               ]}
             >
-              New install
+              Install
             </Text>
           </TouchableOpacity>
         </View>
@@ -307,26 +307,31 @@ const MechanicJobDetailScreen = () => {
               style={styles.mediaButton}
               onPress={handlePickFromGallery}
             >
-              <Ionicons name="images-outline" size={20} color="#fff" />
-              <Text style={styles.mediaButtonText}>Add from gallery</Text>
+              <Ionicons name="images-outline" size={20} color="BLACK" />
+              <Text style={styles.mediaButtonText}>Gallery</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.mediaButton}
               onPress={handleCapturePhoto}
             >
-              <Ionicons name="camera-outline" size={20} color="#fff" />
-              <Text style={styles.mediaButtonText}>Take photo</Text>
+              <Ionicons name="camera-outline" size={20} color="BLACK" />
+              <Text style={styles.mediaButtonText}>Photo</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.mediaButton}
               onPress={handleCaptureVideo}
             >
-              <Ionicons name="videocam-outline" size={20} color="#fff" />
-              <Text style={styles.mediaButtonText}>Record video</Text>
+              <Ionicons name="videocam-outline" size={20} color="BLACK" />
+              <Text style={styles.mediaButtonText}>Video</Text>
             </TouchableOpacity>
           </View>
         </View>
       </ScrollView>
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/mechanic")}
+      />
     </SafeAreaView>
   );
 };
@@ -349,7 +354,7 @@ const useStyles = createThemedStyles((theme) =>
       justifyContent: "space-between",
       paddingHorizontal: 20,
       paddingTop: 30,
-      paddingBottom: 10,
+      paddingBottom: 20,
     },
     title: {
       color: "#0f9336",
@@ -368,6 +373,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     jobCustomer: {
       color: "#000",
+      alignSelf: "center",
       fontSize: 18,
       ...getFontStyle("Montserrat", "700"),
     },
@@ -411,6 +417,11 @@ const useStyles = createThemedStyles((theme) =>
       paddingVertical: 12,
       borderRadius: theme.borderRadius.md,
       alignItems: "center",
+      flexDirection: "row",
+      justifyContent: "center",
+      gap: 8,
+      width: "50%",
+      alignSelf: "center",
     },
     advanceButtonText: {
       color: "#fff",
@@ -505,6 +516,8 @@ const useStyles = createThemedStyles((theme) =>
       borderRadius: 12,
       borderWidth: 1,
       borderColor: "#ddd",
+      width: "50%",
+      alignSelf: "center",
     },
     mediaButtonText: {
       color: "#000",

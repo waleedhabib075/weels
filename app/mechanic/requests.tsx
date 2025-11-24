@@ -14,6 +14,7 @@ import {
 
 import { createThemedStyles, useTheme } from "@/hooks/useTheme";
 import { getFontStyle } from "@/utils/fontHelper";
+import BackButton from "../components/BackButton";
 import {
   assignRequestToMechanic,
   getCurrentMechanic,
@@ -59,9 +60,9 @@ const MechanicRequestsScreen = () => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
-          <Ionicons name="chevron-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#000" />
         </TouchableOpacity>
-        <Text style={styles.title}>Repair requests</Text>
+        <Text style={styles.title}>REPAIR REQUEST</Text>
         <View style={{ width: 24 }} />
       </View>
 
@@ -100,12 +101,18 @@ const MechanicRequestsScreen = () => {
                 style={styles.acceptButton}
                 onPress={() => handleAccept(request.id)}
               >
-                <Text style={styles.acceptButtonText}>Accept job</Text>
+                <Ionicons name="checkmark-circle" size={20} color="#fff" />
+                <Text style={styles.acceptButtonText}>Accept</Text>
               </TouchableOpacity>
             </View>
           ))
         )}
       </ScrollView>
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/mechanic")}
+      />
     </SafeAreaView>
   );
 };
@@ -125,7 +132,7 @@ const useStyles = createThemedStyles((theme) =>
       justifyContent: "space-between",
       paddingHorizontal: 20,
       paddingTop: 30,
-      paddingBottom: 10,
+      paddingBottom: 20,
     },
     title: {
       color: "#0f9336",
@@ -151,6 +158,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     requestCustomer: {
       color: "#000",
+      alignSelf: "center",
       fontSize: 16,
       ...getFontStyle("Montserrat", "600"),
     },
@@ -181,6 +189,11 @@ const useStyles = createThemedStyles((theme) =>
       paddingVertical: 12,
       borderRadius: theme.borderRadius.md,
       alignItems: "center",
+      flexDirection: "row",
+      justifyContent: "center",
+      gap: 8,
+      width: "50%",
+      alignSelf: "center",
     },
     acceptButtonText: {
       color: "#fff",
@@ -197,6 +210,7 @@ const useStyles = createThemedStyles((theme) =>
       color: "#000",
       fontSize: 20,
       ...getFontStyle("Montserrat", "700"),
+      textAlign: "center",
     },
     emptySubtitle: {
       color: "#666",
