@@ -501,28 +501,37 @@ const useStyles = createThemedStyles((theme) =>
     },
     roleModalOverlay: {
       flex: 1,
-      backgroundColor: "rgba(0,0,0,0.6)",
+      backgroundColor: "rgba(0,0,0,0.5)",
       justifyContent: "center",
       alignItems: "center",
       padding: 24,
     },
     roleModal: {
       width: "100%",
-      backgroundColor: "#0b0b0b",
+      backgroundColor: "#fff",
       borderRadius: 20,
       padding: 20,
       borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.08)",
+      borderColor: "#ccc",
+      shadowColor: "#000",
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.1,
+      shadowRadius: 4,
+      elevation: 5,
     },
     roleTitle: {
-      color: "#fff",
       fontSize: 20,
-      ...getFontStyle("Montserrat", "700"),
+      fontWeight: "700",
+      alignSelf: "center",
+      color: "#0f9336",
     },
     roleSubtitle: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#black",
+      alignSelf: "center",
+
       marginTop: 4,
       marginBottom: 16,
+      fontSize: 14,
     },
     roleButtonsRow: {
       marginTop: 12,
@@ -538,7 +547,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     roleButtonCompact: {
       alignSelf: "center",
-      width: "70%",
+      width: "60%",
       marginTop: 10,
     },
     rolePrimary: {
@@ -553,14 +562,17 @@ const useStyles = createThemedStyles((theme) =>
       color: "#fff",
       fontSize: 16,
       letterSpacing: 1.5,
-      ...getFontStyle("Montserrat", "700"),
+      ...getFontStyle("Montserrat", "600"),
     },
     roleCancel: {
       marginTop: 16,
       alignItems: "center",
+      paddingVertical: 8,
+      paddingHorizontal: 16,
     },
     roleCancelText: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#666",
+      fontSize: 14,
       ...getFontStyle("Montserrat", "600"),
     },
   })
