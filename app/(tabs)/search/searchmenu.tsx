@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import React from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
+import BackButton from "../../components/BackButton";
 import CustomButton from "../../components/custombutton";
 
 const theme = {
@@ -54,6 +55,11 @@ export default function SearchMenu() {
           />
         </View>
       </View>
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.back()}
+      />
     </View>
   );
 }

@@ -101,7 +101,7 @@ const RepairStatusScreen = () => {
         <TouchableOpacity onPress={() => router.back()}>
           <Ionicons name="chevron-back" size={24} color="#0f9336" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Repair progress</Text>
+        <Text style={styles.headerTitle}>REPAIR STATUS</Text>
         <View style={{ width: 24 }} />
       </View>
 

@@ -85,6 +85,11 @@ export default function ExistingSearch() {
           </View>
         </View>
       </ScrollView>
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/(tabs)/carsearch")}
+      />
     </View>
   );
 }

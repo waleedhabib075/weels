@@ -6,13 +6,17 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { useRouter } from "expo-router";
 import { WebView } from "react-native-webview";
+import BackButton from "./components/BackButton";
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get("window");
 
 export const options = { headerShown: false };
 
 export default function MSChatScreen() {
+  const router = useRouter();
+
   const chatUrl = useMemo(() => {
     const baseUrl =
       "https://customerconnect.teams.usercontent.microsoft/customer-service-chatbot";
@@ -205,6 +209,12 @@ export default function MSChatScreen() {
           mixedContentMode="compatibility"
         />
       </View>
+
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.back()}
+      />
     </SafeAreaView>
   );
 }

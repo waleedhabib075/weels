@@ -21,6 +21,7 @@ import "react-native-reanimated";
 import theme from "@/constants/theme";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { CarSearchProvider } from "../context/preferencesContext";
+import { NotificationProvider } from "../lib/notification-context";
 
 // Prevent splash screen from auto-hiding
 SplashScreen.preventAutoHideAsync();
@@ -130,6 +131,17 @@ export default function RootLayout() {
   }, []);
 
   /**
+   * Tracks page views on pathname change for Metricool.
+   */
+  useEffect(() => {
+    if (Platform.OS === "web" && typeof window !== "undefined" && window && "beTracker" in window) {
+      (window as any).beTracker.t({
+        hash: "a8e01490a74c681feecbf88c1647ae6b",
+      });
+    }
+  }, [pathname]);
+
+  /**
    * Sets document title and loads Google Fonts on web platform.
    */
   useEffect(() => {
@@ -230,7 +242,8 @@ export default function RootLayout() {
   return (
     <ThemeProvider>
       <CarSearchProvider>
-        <StatusBar style="auto" backgroundColor={theme.colors.background} />
+        <NotificationProvider>
+          <StatusBar style="auto" backgroundColor={theme.colors.background} />
         <Stack
           screenOptions={{
             headerShown: false,
@@ -294,7 +307,9 @@ export default function RootLayout() {
           />
           <Stack.Screen name="addServices" options={{ headerShown: false }} />
           <Stack.Screen name="mechanic" options={{ headerShown: false }} />
+          <Stack.Screen name="notifications" options={{ headerShown: false }} />
         </Stack>
+        </NotificationProvider>
       </CarSearchProvider>
     </ThemeProvider>
   );

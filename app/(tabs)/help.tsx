@@ -25,6 +25,7 @@ import {
   View,
   ViewStyle,
 } from "react-native";
+import BackButton from "../components/BackButton";
 import CustomButton from "../components/custombutton";
 
 /**
@@ -220,7 +221,8 @@ export default function HelpScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <>
+      <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.pageTitle}>{showForm ? "EMAIL" : "SUPPORT"}</Text>
       </View>
@@ -316,6 +318,8 @@ export default function HelpScreen() {
         )}
       </View>
     </View>
+    {showForm && <BackButton text="Back" position="bottom-left" onPress={() => setShowForm(false)} />}
+    </>
   );
 }
 

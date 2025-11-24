@@ -1,7 +1,7 @@
 import { getFontStyle } from "@/utils/fontHelper";
 import { Ionicons } from "@expo/vector-icons";
 import { Picker } from "@react-native-picker/picker";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
   Alert,
@@ -18,6 +18,7 @@ import {
   View,
 } from "react-native";
 import { createThemedStyles, useTheme } from "../../hooks/useTheme";
+import BackButton from "../components/BackButton";
 import CreditCardBrand from "../components/CreditCardBrand";
 import CustomBottomNavigation from "../components/customBottomNavigation";
 import PaymentButton from "../components/paymentbutton";
@@ -59,6 +60,9 @@ export default function PaymentScreen() {
   const router = useRouter();
   const { theme } = useTheme();
   const styles = useStyles();
+
+  // Get selected plan from params
+  const { selectedPlan } = useLocalSearchParams<{ selectedPlan: string }>();
 
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>("card");
   const [currentScreen, setCurrentScreen] = useState<PaymentScreen>("methods");
@@ -109,6 +113,20 @@ export default function PaymentScreen() {
     };
   }, []);
 
+  // Get amount based on selected plan
+  const getPlanAmount = (plan: string) => {
+    switch (plan) {
+      case "search":
+      case "sale":
+      case "repair":
+        return "20.00";
+      case "comprehensive":
+        return "40.00";
+      default:
+        return "50.00"; // fallback
+    }
+  };
+
   const handleSelectPaymentMethod = (method: PaymentMethod) => {
     setSelectedMethod(method);
     setCurrentScreen("form");
@@ -119,10 +137,14 @@ export default function PaymentScreen() {
   };
 
   const handleConfirmPayment = () => {
-    Alert.alert("Payment Sent", "You have successfully subscribed.", [
+    const amount = getPlanAmount(selectedPlan || "comprehensive");
+    Alert.alert("Payment Sent", `You have successfully subscribed for $${amount} per month.`, [
       {
         text: "OK",
-        onPress: () => router.push("/home"),
+        onPress: () => router.push({
+          pathname: "/subscriptions",
+          params: { paymentSuccess: "true", selectedPlan: selectedPlan, amount: amount }
+        }),
       },
     ]);
   };
@@ -151,9 +173,8 @@ export default function PaymentScreen() {
     }
 
     try {
-      // Get the amount from the plan (currently hardcoded as $50.00 in the UI)
-      // Remove any non-numeric characters except decimal point
-      const amount = "50.00".replace(/[^0-9.]/g, "");
+      // Get the amount from the selected plan
+      const amount = getPlanAmount(selectedPlan || "comprehensive");
 
       await processACHTransaction(
         {
@@ -171,7 +192,17 @@ export default function PaymentScreen() {
         },
         amount
       );
-      handleConfirmPayment();
+      // Navigate to subscriptions with success message
+      const planAmount = getPlanAmount(selectedPlan || "comprehensive");
+      Alert.alert("Payment Sent", `You have successfully subscribed for $${planAmount} per month.`, [
+        {
+          text: "OK",
+          onPress: () => router.push({
+            pathname: "/subscriptions",
+            params: { paymentSuccess: "true", selectedPlan: selectedPlan, amount: planAmount }
+          }),
+        },
+      ]);
     } catch (error) {
       console.error("Bank transfer error:", error);
       Alert.alert(
@@ -492,6 +523,7 @@ export default function PaymentScreen() {
   };
 
   const renderPaymentMethodsScreen = () => {
+    const planAmount = getPlanAmount(selectedPlan || "comprehensive");
     return (
       <View style={styles.container}>
         <View style={styles.header}>
@@ -499,6 +531,12 @@ export default function PaymentScreen() {
         </View>
 
         <View style={styles.content}>
+          {/* Subscription Amount Display */}
+          <View style={styles.amountDisplay}>
+            <Text style={styles.amountLabel}>Subscription Amount</Text>
+            <Text style={styles.amountValue}>${planAmount} per month</Text>
+          </View>
+
           <View style={styles.methodButtonContainer}>
             <View style={styles.content}>
               <Text style={styles.title}>Alternatives</Text>
@@ -535,8 +573,15 @@ export default function PaymentScreen() {
   };
 
   const renderCreditCardForm = () => {
+    const planAmount = getPlanAmount(selectedPlan || "comprehensive");
     return (
       <View style={styles.formWrapper}>
+        {/* Subscription Amount Display */}
+        <View style={styles.amountDisplay}>
+          <Text style={styles.amountLabel}>Subscription Amount</Text>
+          <Text style={styles.amountValue}>${planAmount} per month</Text>
+        </View>
+
         <View style={styles.cardPreview}>
           <View style={styles.cardChip}></View>
           <Text style={styles.cardNumber}>
@@ -789,8 +834,15 @@ export default function PaymentScreen() {
   };
 
   const renderBankTransferForm = () => {
+    const planAmount = getPlanAmount(selectedPlan || "comprehensive");
     return (
       <View style={styles.formWrapper}>
+        {/* Subscription Amount Display */}
+        <View style={styles.amountDisplay}>
+          <Text style={styles.amountLabel}>Subscription Amount</Text>
+          <Text style={styles.amountValue}>${planAmount} per month</Text>
+        </View>
+
         <View style={styles.formContainer}>
           <Text style={styles.formLabel}>Name on Account</Text>
           <TextInput
@@ -1011,13 +1063,24 @@ export default function PaymentScreen() {
               onPress={handleConfirmPayment}
               style={styles.submitButton}
             />
-            {/* <BackButton
-              text="Back"
-              onPress={() => setCurrentScreen("methods")}
-              style={styles.backButton}
-            /> */}
           </View>
         )}
+
+      {/* Back Button - context aware */}
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => {
+          if (currentScreen === "form") {
+            // If on a payment form, go back to method selection
+            setCurrentScreen("methods");
+          } else {
+            // If on method selection, go back to subscriptions
+            router.push("/subscriptions");
+          }
+        }}
+      />
+
       <CustomBottomNavigation />
     </SafeAreaView>
   );
@@ -1308,6 +1371,26 @@ const useStyles = createThemedStyles((theme) =>
       borderWidth: 0,
       color: theme.colors.text.primary,
       ...getFontStyle("Montserrat", "normal"),
+    },
+    amountDisplay: {
+      backgroundColor: "#e8f5e8",
+      borderRadius: theme.borderRadius.md,
+      padding: 20,
+      marginBottom: 20,
+      alignItems: "center",
+      borderWidth: 1,
+      borderColor: "#0f9336",
+    },
+    amountLabel: {
+      fontSize: 16,
+      color: "#0f9336",
+      fontWeight: "600",
+      marginBottom: 5,
+    },
+    amountValue: {
+      fontSize: 24,
+      color: "#0f9336",
+      fontWeight: "bold",
     },
   })
 );

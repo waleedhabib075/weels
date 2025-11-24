@@ -1,6 +1,5 @@
 "use client";
 
-import { getFontStyle } from "@/utils/fontHelper";
 import { useFocusEffect } from "@react-navigation/native";
 import { useRouter } from "expo-router";
 import React, { useCallback, useState } from "react";
@@ -27,7 +26,7 @@ const ForumScreen: React.FC = () => {
       <BackButton
         text="Back"
         position="bottom-left"
-        onPress={() => router.back()}
+        onPress={() => router.push("/(tabs)/forumpage")}
       />
 
       {/* Forum Content */}
@@ -60,4 +59,3 @@ const useStyles = createThemedStyles((theme) =>
 );
 
 export default ForumScreen;
-

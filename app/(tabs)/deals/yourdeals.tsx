@@ -208,6 +208,11 @@ export default function CardStackSwiper() {
           <Text style={styles.detailsButtonText}>Full Details</Text>
         </TouchableOpacity>
       </View>
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/(tabs)/deals")}
+      />
     </View>
   );
 }
@@ -380,8 +385,7 @@ const useStyles = createThemedStyles((theme) =>
     detailsButtonText: {
       color: theme.colors.text.inverse,
       fontSize: theme.typography.fontSize.md,
-      ...getFontStyle("Montserrat", "700"),
-      textTransform: "uppercase",
+      ...getFontStyle("Montserrat", "600"),
     },
     emptyStateContainer: {
       flex: 1,
@@ -405,11 +409,10 @@ const useStyles = createThemedStyles((theme) =>
       justifyContent: "center",
     },
     adjustFiltersButtonText: {
-      ...getFontStyle("Montserrat", "700"),
+      ...getFontStyle("Montserrat", "600"),
       color: theme.colors.text.inverse,
       fontSize: theme.typography.fontSize.md,
-      fontWeight: theme.typography.fontWeight.bold,
-      textTransform: "uppercase",
+      fontWeight: theme.typography.fontWeight.medium,
     },
   })
 );

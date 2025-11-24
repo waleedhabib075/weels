@@ -1,5 +1,5 @@
-import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useEffect, useState } from "react";
 import {
   Alert,
   SafeAreaView,
@@ -17,11 +17,31 @@ export default function SubscriptionsScreen() {
   const router = useRouter();
   const { theme } = useTheme();
   const styles = useStyles();
+  const { paymentSuccess, selectedPlan: paramPlan, amount } = useLocalSearchParams<{
+    paymentSuccess?: string;
+    selectedPlan?: string;
+    amount?: string;
+  }>();
 
   const [selectedPlan, setSelectedPlan] = useState<string | null>(
-    "comprehensive"
+    paramPlan || "comprehensive"
   );
   const [showBackButton, setShowBackButton] = useState(false);
+  const [currentSubscription, setCurrentSubscription] = useState<{
+    plan: string;
+    amount: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (paymentSuccess === "true" && amount && paramPlan) {
+      setCurrentSubscription({ plan: paramPlan, amount });
+      Alert.alert(
+        "Subscription Successful!",
+        `You have successfully subscribed for $${amount} per month. Your subscription is now active.`,
+        [{ text: "OK" }]
+      );
+    }
+  }, [paymentSuccess, amount, paramPlan]);
 
   const handleScroll = (event: any) => {
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
@@ -65,11 +85,11 @@ export default function SubscriptionsScreen() {
   const handleSubscribe = () => {
     // Handle subscription logic here
     if (selectedPlan) {
-      Alert.alert(
-        "Subscription",
-        `You have selected the ${selectedPlan} plan.`
-      );
-      // In a real app, you would handle the payment processing here
+      // Navigate to payment methods with selected plan
+      router.push({
+        pathname: "/(tabs)/paymentMethods",
+        params: { selectedPlan: selectedPlan }
+      });
     }
   };
 
@@ -80,6 +100,21 @@ export default function SubscriptionsScreen() {
         <Text style={styles.pageTitle}>SUBSCRIPTIONS</Text>
         <Text style={styles.title}>Select the Plan that's Right for You</Text>
       </View>
+
+      {/* Current Subscription Status */}
+      {currentSubscription && (
+        <View style={styles.currentSubscriptionContainer}>
+          <Text style={styles.currentSubscriptionTitle}>Current Subscription</Text>
+          <View style={styles.currentSubscriptionDetails}>
+            <Text style={styles.currentSubscriptionPlan}>
+              {subscriptionPlans.find(p => p.id === currentSubscription.plan)?.title || currentSubscription.plan}
+            </Text>
+            <Text style={styles.currentSubscriptionAmount}>
+              ${currentSubscription.amount} per month
+            </Text>
+          </View>
+        </View>
+      )}
 
       {/* Content */}
       <ScrollView
@@ -231,6 +266,37 @@ const useStyles = createThemedStyles((theme) =>
       fontSize: 12,
       fontWeight: "700",
       letterSpacing: 1,
+    },
+    currentSubscriptionContainer: {
+      backgroundColor: "#e8f5e8",
+      marginHorizontal: 20,
+      marginTop: 10,
+      padding: 15,
+      borderRadius: theme.borderRadius.md,
+      borderWidth: 1,
+      borderColor: "#0f9336",
+    },
+    currentSubscriptionTitle: {
+      fontSize: 18,
+      fontWeight: "600",
+      color: "#0f9336",
+      marginBottom: 8,
+    },
+    currentSubscriptionDetails: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+    },
+    currentSubscriptionPlan: {
+      fontSize: 16,
+      fontWeight: "500",
+      color: "#1a1a1a",
+      flex: 1,
+    },
+    currentSubscriptionAmount: {
+      fontSize: 18,
+      fontWeight: "700",
+      color: "#0f9336",
     },
   })
 );

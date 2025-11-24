@@ -33,11 +33,6 @@ export default function ResultDeals() {
   return (
     <View style={styles.container}>
       <View style={styles.topBar}>
-        <BackButton
-          text="Back"
-          position="bottom-left"
-          onPress={() => router.push("/filters")}
-        />
         <Text style={styles.headerText}>CARS AVAILABLE</Text>
       </View>
 
@@ -87,6 +82,11 @@ export default function ResultDeals() {
           </View>
         </View>
       </ScrollView>
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/(tabs)/deals/dealmenu")}
+      />
     </View>
   );
 }

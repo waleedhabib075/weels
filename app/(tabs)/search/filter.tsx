@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../../hooks/useTheme";
+import BackButton from "../../components/BackButton";
 
 // Create a simple global state for filters
 let globalFilters: any = {};
@@ -120,13 +121,15 @@ export default function FilterScreen() {
       <View style={styles.container}>
         {/* Fixed Header */}
         <View style={styles.header}>
-          <TouchableOpacity onPress={handleBack} style={styles.backButton}>
-            <Ionicons
-              name="arrow-back"
-              size={24}
-              color={theme.colors.text.primary}
-            />
-          </TouchableOpacity>
+          {!isNewSearch && (
+            <TouchableOpacity onPress={handleBack} style={styles.backButton}>
+              {/* <Ionicons
+                name="arrow-back"
+                size={24}
+                color={theme.colors.text.primary}
+              /> */}
+            </TouchableOpacity>
+          )}
           <Text style={styles.title}>
             {isNewSearch ? "NEW SEARCH FILTER" : "FILTER"}
           </Text>
@@ -253,6 +256,11 @@ export default function FilterScreen() {
           </TouchableOpacity>
         </View>
       </View>
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/(tabs)/carsearch")}
+      />
     </SafeAreaView>
   );
 }
@@ -275,6 +283,7 @@ const getThemedStyles = (theme: any) =>
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
+      alignSelf: "center",
       padding: 16,
       paddingTop: Platform.OS === "ios" ? 50 : 16,
       backgroundColor: theme.colors.background,

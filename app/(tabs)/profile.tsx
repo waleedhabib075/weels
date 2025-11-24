@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
@@ -8,8 +9,13 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from "react-native";
+import {
+  NotificationPreferences,
+  notificationService,
+} from "../../lib/notification-service";
 import BackButton from "../components/BackButton";
 import CustomButton from "../components/custombutton";
 
@@ -26,6 +32,9 @@ export default function EditProfileScreen() {
   const [zipCode, setZipCode] = useState("");
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
   const [showBackButton, setShowBackButton] = useState(false);
+  const [notificationPreferences, setNotificationPreferences] =
+    useState<NotificationPreferences | null>(null);
+  const [loadingPreferences, setLoadingPreferences] = useState(true);
 
   const router = useRouter();
 
@@ -34,10 +43,22 @@ export default function EditProfileScreen() {
     console.log("Updating profile...");
   };
 
-  // Auto-detect location on component mount
+  // Auto-detect location and load notification preferences on component mount
   useEffect(() => {
     detectCurrentLocation();
+    loadNotificationPreferences();
   }, []);
+
+  const loadNotificationPreferences = async () => {
+    try {
+      const preferences = await notificationService.getUserPreferences();
+      setNotificationPreferences(preferences);
+    } catch (error) {
+      console.error("Error loading notification preferences:", error);
+    } finally {
+      setLoadingPreferences(false);
+    }
+  };
 
   const detectCurrentLocation = async () => {
     try {
@@ -281,6 +302,73 @@ export default function EditProfileScreen() {
             </View>
           </View>
 
+          {/* Notification Preferences Section */}
+          <View style={styles.notificationSection}>
+            <Text style={styles.sectionTitle}>🔔 Notification Preferences</Text>
+            <Text style={styles.sectionDescription}>
+              Choose how you want to receive notifications
+            </Text>
+
+            <View style={styles.notificationCard}>
+              <View style={styles.notificationSummary}>
+                <View style={styles.notificationChannels}>
+                  <View style={styles.channelItem}>
+                    <Text style={styles.channelLabel}>📱 In-App</Text>
+                    <View
+                      style={[
+                        styles.statusDot,
+                        notificationPreferences?.in_app_system_alerts
+                          ? styles.enabledDot
+                          : styles.disabledDot,
+                      ]}
+                    />
+                  </View>
+                  <View style={styles.channelItem}>
+                    <Text style={styles.channelLabel}>💬 SMS</Text>
+                    <View
+                      style={[
+                        styles.statusDot,
+                        notificationPreferences?.sms_system_alerts
+                          ? styles.enabledDot
+                          : styles.disabledDot,
+                      ]}
+                    />
+                  </View>
+                  <View style={styles.channelItem}>
+                    <Text style={styles.channelLabel}>📧 Email</Text>
+                    <View
+                      style={[
+                        styles.statusDot,
+                        notificationPreferences?.email_system_alerts
+                          ? styles.enabledDot
+                          : styles.disabledDot,
+                      ]}
+                    />
+                  </View>
+                </View>
+
+                <TouchableOpacity
+                  style={styles.manageButton}
+                  onPress={() =>
+                    router.push("/(tabs)/notifications/channel-selection")
+                  }
+                >
+                  <View style={styles.buttonContent}>
+                    <Ionicons
+                      name="notifications-outline"
+                      size={20}
+                      color="#fff"
+                      style={styles.buttonIcon}
+                    />
+                    <Text style={styles.manageButtonText}>
+                      {loadingPreferences ? "Loading..." : "NOTICES"}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+
           <View style={styles.buttonContainer}>
             <CustomButton
               title="Update"
@@ -296,6 +384,7 @@ export default function EditProfileScreen() {
         <BackButton
           text="Back"
           position="bottom-left"
+          style={{ bottom: 150 }}
           onPress={() => {
             router.replace("/(tabs)/subscriptionspage");
           }}
@@ -351,7 +440,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingTop: 20,
-    paddingBottom: 70,
+    paddingBottom: 140,
   },
   content: {
     justifyContent: "flex-start",
@@ -421,9 +510,96 @@ const styles = StyleSheet.create({
   buttonContainer: {
     width: "100%",
     maxWidth: 200,
-    marginTop: 20,
+    marginTop: 10,
     alignSelf: "center",
     alignItems: "center",
     justifyContent: "center",
+  },
+
+  // Notification Preferences Styles
+  notificationSection: {
+    width: "100%",
+    marginBottom: 30,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: "600",
+    color: "#1a1a1a",
+    marginBottom: 8,
+  },
+  sectionDescription: {
+    fontSize: 14,
+    color: "#666",
+    marginBottom: 20,
+    lineHeight: 20,
+  },
+  notificationCard: {
+    backgroundColor: "#ffffff",
+    borderRadius: 12,
+    padding: 20,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  notificationSummary: {
+    gap: 16,
+  },
+  notificationChannels: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 16,
+  },
+  channelItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  channelLabel: {
+    fontSize: 14,
+    fontWeight: "500",
+    color: "#333",
+  },
+  statusDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  enabledDot: {
+    backgroundColor: "#4CAF50",
+  },
+  disabledDot: {
+    backgroundColor: "#E0E0E0",
+  },
+  manageButton: {
+    backgroundColor: "#0f9336",
+    borderRadius: 8,
+    width: "50%",
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    alignItems: "center",
+    alignSelf: "center",
+    borderWidth: 1,
+
+    borderColor: "#fff",
+  },
+  manageButtonText: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#fff",
+    textAlign: "center",
+  },
+  buttonContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+  },
+  buttonIcon: {
+    marginRight: 4,
   },
 });

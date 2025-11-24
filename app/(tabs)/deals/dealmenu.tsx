@@ -1,3 +1,4 @@
+import BackButton from "@/app/components/BackButton";
 import { useRouter } from "expo-router";
 import React from "react";
 import { Linking, Platform, StyleSheet, Text, View } from "react-native";
@@ -73,6 +74,11 @@ export default function dealmenu() {
           />
         </View>
       </View>
+      <BackButton
+        text="Back"
+        position="bottom-left"
+        onPress={() => router.push("/(tabs)/carsearch")}
+      />
     </View>
   );
 }

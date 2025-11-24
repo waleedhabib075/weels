@@ -196,16 +196,18 @@ export default function MyCars() {
                   Click on the Repair button to see recommended and past repairs
                 </Text>
               </View>
-              <View style={styles.carsDescriptionRow}>
-                <Text style={styles.carsDescription}>
-                  <Text style={{ color: "#0f9336", fontWeight: "700" }}>
-                    Swipe
-                  </Text>{" "}
-                  to browse your cars ({cars.length}{" "}
-                  {cars.length === 1 ? "car" : "cars"})
-                </Text>
-                <Ionicons name="arrow-forward" size={20} color="#0f9336" />
-              </View>
+              {cars.length > 1 && (
+                <View style={styles.carsDescriptionRow}>
+                  <Text style={styles.carsDescription}>
+                    <Text style={{ color: "#0f9336", fontWeight: "700" }}>
+                      Swipe
+                    </Text>{" "}
+                    to browse your cars ({cars.length}{" "}
+                    {cars.length === 1 ? "car" : "cars"})
+                  </Text>
+                  <Ionicons name="arrow-forward" size={20} color="#0f9336" />
+                </View>
+              )}
             </View>
 
             {/* Pagination Dots */}
