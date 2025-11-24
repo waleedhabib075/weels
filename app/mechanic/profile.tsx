@@ -13,8 +13,8 @@ import {
 
 import { createThemedStyles, useTheme } from "@/hooks/useTheme";
 import { getFontStyle } from "@/utils/fontHelper";
-import BackButton from "../components/BackButton";
 import { getCurrentMechanic, Mechanic } from "@/utils/mechanicStorage";
+import BackButton from "../components/BackButton";
 
 const MechanicProfileScreen = () => {
   const { theme } = useTheme();
@@ -48,9 +48,9 @@ const MechanicProfileScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()}>
+        {/* <TouchableOpacity onPress={() => router.back()}>
           <Ionicons name="chevron-back" size={24} color="#000" />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <Text style={styles.headerTitle}>TECHNICIAN PROFILE</Text>
         <View style={{ width: 24 }} />
       </View>

@@ -16,6 +16,7 @@ weels is a cross-platform mobile and web application designed to revolutionize c
 - **Car Search & Discovery** - Find your perfect vehicle with advanced filters
 - **Maintenance Tracking** - Keep your car in top condition with service reminders
 - **Expert Support** - 24/7 access to certified technicians
+- **Mechanic Portal** - Dedicated platform for certified technicians to manage repair requests and customer communications
 
 ### 🔒 Security & Integration
 
@@ -187,6 +188,36 @@ weels/
   - `repair.tsx`: Repair-related tab entry.
   - `_layout.tsx`: Tabs layout configuration.
 
+#### app/mechanic/
+
+- **Purpose**: Technician/mechanic portal for managing repair requests and jobs.
+- **Key screens**:
+ - `index.tsx`: Main dashboard showing pending invites, active jobs, and assigned repair requests. Features a "DASHBOARD" title, stats cards, and job listings with status indicators.
+ - `login.tsx`: Authentication screen for mechanics with email/password login.
+ - `signup.tsx`: Registration form for new mechanics including shop details, contact info, and services offered.
+ - `profile.tsx`: Profile management for mechanics to update shop information, contact details, and service offerings.
+ - `requests.tsx`: Browse and accept pending repair requests from customers. Shows customer details, vehicle info, issue descriptions, and mileage data.
+ - `jobs/[id].tsx`: Detailed job management screen for active repairs. Includes job status tracking, media upload capabilities, phase management, and customer communication tools.
+ - `_layout.tsx`: Mechanic-specific navigation layout.
+- **Features**:
+  - Light mode design with consistent white backgrounds and green (#0f9336) accent colors
+  - Single-word buttons with icons (Save, Accept, Start, Complete, Logout)
+  - Half-width centered buttons for consistent UI
+  - BackButton navigation component for secondary screens
+  - Real-time job status updates and customer notifications
+  - Media upload support for job documentation
+  - Mechanic onboarding and profile management
+
+### 🎨 UI Design Guidelines
+
+- **Screen Layout**: All screens are balanced with equal vertical spacing between elements and utilize the full screen width
+- **Typography Alignment**:
+  - **TITLE** and **Text Title**: Always centered
+  - **Body Text**: Left-aligned for optimal readability
+  - **Buttons**: Always centered on screen
+- **Consistent Spacing**: Equal vertical margins between TITLE, text content, and buttons across all screens
+- **Full-Screen Utilization**: Elements are positioned to make effective use of the entire screen real estate
+
 #### app/components/
 
 - **Purpose**: Reusable UI components used across screens.
@@ -351,6 +382,7 @@ weels/
 - `join.tsx`, `join.web.tsx`: Join/Sign-up.
 - `mschat.tsx`: Microsoft chat embed.
 - `newcars.tsx`, `newCarDetails.tsx`: Add car flow.
+- `mechanic/index.tsx`, `mechanic/login.tsx`, `mechanic/signup.tsx`, `mechanic/profile.tsx`, `mechanic/requests.tsx`, `mechanic/jobs/[id].tsx`: Mechanic portal screens for technician management.
 - `premiumPlan.tsx`: Premium plan.
 - `questionaire.tsx`, `questions.tsx`: Questionnaires.
 - `RecommendedShops.tsx`: Shop recommendations.

@@ -14,13 +14,13 @@ import {
 
 import { createThemedStyles, useTheme } from "@/hooks/useTheme";
 import { getFontStyle } from "@/utils/fontHelper";
-import BackButton from "../components/BackButton";
 import {
   assignRequestToMechanic,
   getCurrentMechanic,
   getRepairRequests,
   RepairRequest,
 } from "@/utils/mechanicStorage";
+import BackButton from "../components/BackButton";
 
 const FALLBACK_MECHANIC_ID = "guest-mechanic";
 
@@ -59,9 +59,9 @@ const MechanicRequestsScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()}>
+        {/* <TouchableOpacity onPress={() => router.back()}>
           <Ionicons name="arrow-back" size={24} color="#000" />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <Text style={styles.title}>REPAIR REQUEST</Text>
         <View style={{ width: 24 }} />
       </View>
