@@ -12,11 +12,8 @@ import {
 } from "react-native";
 
 import { createThemedStyles, useTheme } from "@/hooks/useTheme";
-import {
-  getCurrentMechanic,
-  Mechanic,
-  registerMechanic,
-} from "@/utils/mechanicStorage";
+import { getFontStyle } from "@/utils/fontHelper";
+import { getCurrentMechanic, Mechanic } from "@/utils/mechanicStorage";
 
 const MechanicProfileScreen = () => {
   const { theme } = useTheme();
@@ -51,7 +48,7 @@ const MechanicProfileScreen = () => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
-          <Ionicons name="chevron-back" size={24} color="#fff" />
+          <Ionicons name="chevron-back" size={24} color="#000" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Technician Profile</Text>
         <View style={{ width: 24 }} />
@@ -65,7 +62,7 @@ const MechanicProfileScreen = () => {
             value={profile.shopName}
             onChangeText={(text) => handleChange("shopName", text)}
             placeholder="Your workshop"
-            placeholderTextColor="rgba(255,255,255,0.4)"
+            placeholderTextColor="#999"
           />
         </View>
 
@@ -75,7 +72,7 @@ const MechanicProfileScreen = () => {
             style={styles.input}
             value={profile.email}
             onChangeText={(text) => handleChange("email", text)}
-            placeholderTextColor="rgba(255,255,255,0.4)"
+            placeholderTextColor="#999"
             autoCapitalize="none"
           />
         </View>
@@ -86,7 +83,7 @@ const MechanicProfileScreen = () => {
             style={styles.input}
             value={profile.phone}
             onChangeText={(text) => handleChange("phone", text)}
-            placeholderTextColor="rgba(255,255,255,0.4)"
+            placeholderTextColor="#999"
             keyboardType="phone-pad"
           />
         </View>
@@ -106,7 +103,7 @@ const MechanicProfileScreen = () => {
               )
             }
             placeholder="Brakes, Oil change, Batteries..."
-            placeholderTextColor="rgba(255,255,255,0.4)"
+            placeholderTextColor="#999"
             multiline
           />
         </View>
@@ -125,7 +122,8 @@ const useStyles = createThemedStyles((theme) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: "#050505",
+      backgroundColor: "#fff",
+      marginTop: 35,
     },
     header: {
       flexDirection: "row",
@@ -136,9 +134,9 @@ const useStyles = createThemedStyles((theme) =>
       paddingBottom: 10,
     },
     headerTitle: {
-      color: "#fff",
+      color: "#0f9336",
       fontSize: 20,
-      fontWeight: "700",
+      ...getFontStyle("Montserrat", "700"),
     },
     content: {
       padding: 20,
@@ -148,17 +146,19 @@ const useStyles = createThemedStyles((theme) =>
       gap: 6,
     },
     label: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#000",
       fontSize: 14,
-      fontWeight: "500",
+      ...getFontStyle("Montserrat", "500"),
     },
     input: {
       borderRadius: theme.borderRadius.md,
       borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.2)",
+      borderColor: "#ccc",
       paddingHorizontal: 16,
       paddingVertical: 12,
-      color: "#fff",
+      color: "#000",
+      backgroundColor: "#fff",
+      ...getFontStyle("Montserrat", "400"),
     },
     textArea: {
       minHeight: 80,
@@ -174,9 +174,8 @@ const useStyles = createThemedStyles((theme) =>
     saveButtonText: {
       color: "#fff",
       fontSize: 16,
-      fontWeight: "700",
+      ...getFontStyle("Montserrat", "700"),
       textTransform: "uppercase",
     },
   })
 );
-

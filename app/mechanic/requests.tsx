@@ -13,6 +13,7 @@ import {
 } from "react-native";
 
 import { createThemedStyles, useTheme } from "@/hooks/useTheme";
+import { getFontStyle } from "@/utils/fontHelper";
 import {
   assignRequestToMechanic,
   getCurrentMechanic,
@@ -115,7 +116,8 @@ const useStyles = createThemedStyles((theme) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: "#050505",
+      backgroundColor: "#fff",
+      marginTop: 35,
     },
     header: {
       flexDirection: "row",
@@ -126,20 +128,20 @@ const useStyles = createThemedStyles((theme) =>
       paddingBottom: 10,
     },
     title: {
-      color: "#fff",
+      color: "#0f9336",
       fontSize: 20,
-      fontWeight: "700",
+      ...getFontStyle("Montserrat", "700"),
     },
     scroll: {
       padding: 20,
       gap: 16,
     },
     requestCard: {
-      backgroundColor: "#101010",
+      backgroundColor: "#f5f5f5",
       borderRadius: 16,
       padding: 16,
       borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.08)",
+      borderColor: "#ddd",
       gap: 8,
     },
     requestHeader: {
@@ -148,12 +150,13 @@ const useStyles = createThemedStyles((theme) =>
       alignItems: "center",
     },
     requestCustomer: {
-      color: "#fff",
+      color: "#000",
       fontSize: 16,
-      fontWeight: "600",
+      ...getFontStyle("Montserrat", "600"),
     },
     requestVehicle: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#666",
+      ...getFontStyle("Montserrat", "400"),
     },
     badge: {
       color: "#f5a524",
@@ -161,14 +164,16 @@ const useStyles = createThemedStyles((theme) =>
       paddingHorizontal: 10,
       paddingVertical: 4,
       borderRadius: 999,
-      fontWeight: "600",
+      ...getFontStyle("Montserrat", "600"),
     },
     requestIssue: {
-      color: "rgba(255,255,255,0.85)",
+      color: "#333",
+      ...getFontStyle("Montserrat", "400"),
     },
     requestMeta: {
-      color: "rgba(255,255,255,0.6)",
+      color: "#666",
       fontSize: 13,
+      ...getFontStyle("Montserrat", "400"),
     },
     acceptButton: {
       marginTop: 10,
@@ -179,7 +184,7 @@ const useStyles = createThemedStyles((theme) =>
     },
     acceptButtonText: {
       color: "#fff",
-      fontWeight: "700",
+      ...getFontStyle("Montserrat", "700"),
       textTransform: "uppercase",
     },
     emptyState: {
@@ -189,14 +194,14 @@ const useStyles = createThemedStyles((theme) =>
       gap: 12,
     },
     emptyTitle: {
-      color: "#fff",
+      color: "#000",
       fontSize: 20,
-      fontWeight: "700",
+      ...getFontStyle("Montserrat", "700"),
     },
     emptySubtitle: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#666",
       textAlign: "center",
+      ...getFontStyle("Montserrat", "400"),
     },
   })
 );
-

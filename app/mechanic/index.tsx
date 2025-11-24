@@ -12,6 +12,7 @@ import {
 } from "react-native";
 
 import { createThemedStyles, useTheme } from "@/hooks/useTheme";
+import { getFontStyle } from "@/utils/fontHelper";
 import {
   getCurrentMechanic,
   getRepairRequests,
@@ -73,6 +74,7 @@ const MechanicDashboard = () => {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll}>
+        <Text style={styles.dashboardTitle}>DASHBOARD</Text>
         <View style={styles.header}>
           <TouchableOpacity
             style={styles.profileCard}
@@ -95,9 +97,7 @@ const MechanicDashboard = () => {
           <View style={styles.statCard}>
             <Text style={styles.statLabel}>Pending invites</Text>
             <Text style={styles.statValue}>{pendingCount}</Text>
-            <TouchableOpacity
-              onPress={() => router.push("/mechanic/requests")}
-            >
+            <TouchableOpacity onPress={() => router.push("/mechanic/requests")}>
               <Text style={styles.statLink}>Review requests →</Text>
             </TouchableOpacity>
           </View>
@@ -113,9 +113,7 @@ const MechanicDashboard = () => {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Assigned jobs</Text>
-            <TouchableOpacity
-              onPress={() => router.push("/mechanic/requests")}
-            >
+            <TouchableOpacity onPress={() => router.push("/mechanic/requests")}>
               <Text style={styles.sectionLink}>Find more work</Text>
             </TouchableOpacity>
           </View>
@@ -132,7 +130,10 @@ const MechanicDashboard = () => {
                 key={job.id}
                 style={styles.jobCard}
                 onPress={() =>
-                  router.push({ pathname: "/mechanic/jobs/[id]", params: { id: job.id } })
+                  router.push({
+                    pathname: "/mechanic/jobs/[id]",
+                    params: { id: job.id },
+                  })
                 }
               >
                 <View style={styles.jobCardHeader}>
@@ -163,7 +164,15 @@ const useStyles = createThemedStyles((theme) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: "#050505",
+      backgroundColor: "#fff",
+      marginTop: 30,
+    },
+    dashboardTitle: {
+      fontSize: 30,
+      ...getFontStyle("Montserrat", "700"),
+      color: "#0f9336",
+      textAlign: "center",
+      marginBottom: 20,
     },
     scroll: {
       padding: 20,
@@ -175,12 +184,13 @@ const useStyles = createThemedStyles((theme) =>
       marginBottom: 24,
     },
     subtitle: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#666",
+      ...getFontStyle("Montserrat", "400"),
     },
     title: {
-      color: "#fff",
+      color: "#000",
       fontSize: 24,
-      fontWeight: "700",
+      ...getFontStyle("Montserrat", "700"),
     },
     profileCard: {
       flexDirection: "row",
@@ -189,8 +199,8 @@ const useStyles = createThemedStyles((theme) =>
       padding: 16,
       borderRadius: 16,
       borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.08)",
-      backgroundColor: "#101010",
+      borderColor: "#ccc",
+      backgroundColor: "#f5f5f5",
       marginBottom: 16,
     },
     logoutButton: {
@@ -199,11 +209,12 @@ const useStyles = createThemedStyles((theme) =>
       gap: 6,
       paddingHorizontal: 12,
       paddingVertical: 8,
-      backgroundColor: "rgba(255,255,255,0.1)",
+      backgroundColor: "#0f9336",
       borderRadius: 999,
     },
     logoutText: {
       color: "#fff",
+      ...getFontStyle("Montserrat", "600"),
     },
     statsRow: {
       flexDirection: "row",
@@ -212,19 +223,20 @@ const useStyles = createThemedStyles((theme) =>
     },
     statCard: {
       flex: 1,
-      backgroundColor: "#111",
+      backgroundColor: "#f9f9f9",
       borderRadius: 16,
       padding: 18,
       borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.08)",
+      borderColor: "#ddd",
     },
     statLabel: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#666",
+      ...getFontStyle("Montserrat", "400"),
     },
     statValue: {
-      color: "#fff",
+      color: "#000",
       fontSize: 28,
-      fontWeight: "700",
+      ...getFontStyle("Montserrat", "700"),
       marginVertical: 4,
     },
     statLink: {
@@ -242,19 +254,19 @@ const useStyles = createThemedStyles((theme) =>
       marginBottom: 12,
     },
     sectionTitle: {
-      color: "#fff",
+      color: "#000",
       fontSize: 18,
-      fontWeight: "600",
+      ...getFontStyle("Montserrat", "600"),
     },
     sectionLink: {
       color: "#0f9336",
     },
     jobCard: {
-      backgroundColor: "#101010",
+      backgroundColor: "#f5f5f5",
       borderRadius: 16,
       padding: 16,
       borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.08)",
+      borderColor: "#ddd",
       marginBottom: 12,
       gap: 10,
     },
@@ -264,12 +276,13 @@ const useStyles = createThemedStyles((theme) =>
       alignItems: "center",
     },
     jobTitle: {
-      color: "#fff",
+      color: "#000",
       fontSize: 16,
-      fontWeight: "600",
+      ...getFontStyle("Montserrat", "600"),
     },
     jobSubtitle: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#666",
+      ...getFontStyle("Montserrat", "400"),
     },
     statusPill: {
       paddingHorizontal: 10,
@@ -284,20 +297,21 @@ const useStyles = createThemedStyles((theme) =>
       fontWeight: "600",
     },
     jobIssue: {
-      color: "rgba(255,255,255,0.8)",
+      color: "#333",
+      ...getFontStyle("Montserrat", "400"),
     },
     jobAction: {
       color: "#0f9336",
-      fontWeight: "600",
+      ...getFontStyle("Montserrat", "600"),
     },
     emptyCard: {
       padding: 16,
       borderRadius: 14,
-      backgroundColor: "rgba(255,255,255,0.05)",
+      backgroundColor: "#f0f0f0",
     },
     emptyCardText: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#666",
+      ...getFontStyle("Montserrat", "400"),
     },
   })
 );
-

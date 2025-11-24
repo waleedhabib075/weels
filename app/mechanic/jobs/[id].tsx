@@ -15,6 +15,7 @@ import {
 } from "react-native";
 
 import { createThemedStyles, useTheme } from "@/hooks/useTheme";
+import { getFontStyle } from "@/utils/fontHelper";
 import {
   addMechanicMedia,
   getCurrentMechanic,
@@ -336,7 +337,8 @@ const useStyles = createThemedStyles((theme) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: "#050505",
+      backgroundColor: "#fff",
+      marginTop: 35,
     },
     scroll: {
       paddingBottom: 40,
@@ -350,31 +352,33 @@ const useStyles = createThemedStyles((theme) =>
       paddingBottom: 10,
     },
     title: {
-      color: "#fff",
+      color: "#0f9336",
       fontSize: 20,
-      fontWeight: "700",
+      ...getFontStyle("Montserrat", "700"),
     },
     jobCard: {
-      backgroundColor: "#101010",
+      backgroundColor: "#f5f5f5",
       marginHorizontal: 20,
       marginBottom: 16,
       padding: 20,
       borderRadius: 16,
       borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.08)",
+      borderColor: "#ddd",
       gap: 8,
     },
     jobCustomer: {
-      color: "#fff",
+      color: "#000",
       fontSize: 18,
-      fontWeight: "700",
+      ...getFontStyle("Montserrat", "700"),
     },
     jobVehicle: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#666",
+      ...getFontStyle("Montserrat", "400"),
     },
     jobIssue: {
-      color: "rgba(255,255,255,0.9)",
+      color: "#333",
       marginTop: 6,
+      ...getFontStyle("Montserrat", "400"),
     },
     jobMetaRow: {
       flexDirection: "row",
@@ -382,8 +386,9 @@ const useStyles = createThemedStyles((theme) =>
       marginTop: 6,
     },
     jobMeta: {
-      color: "rgba(255,255,255,0.6)",
+      color: "#666",
       fontSize: 13,
+      ...getFontStyle("Montserrat", "400"),
     },
     statusRow: {
       flexDirection: "row",
@@ -392,7 +397,8 @@ const useStyles = createThemedStyles((theme) =>
       marginTop: 12,
     },
     statusLabel: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#666",
+      ...getFontStyle("Montserrat", "400"),
     },
     statusValue: {
       color: "#0f9336",
@@ -408,12 +414,12 @@ const useStyles = createThemedStyles((theme) =>
     },
     advanceButtonText: {
       color: "#fff",
-      fontWeight: "700",
+      ...getFontStyle("Montserrat", "700"),
       textTransform: "uppercase",
     },
     phaseSwitch: {
       flexDirection: "row",
-      backgroundColor: "#111",
+      backgroundColor: "#f0f0f0",
       marginHorizontal: 20,
       borderRadius: 999,
       padding: 4,
@@ -429,8 +435,8 @@ const useStyles = createThemedStyles((theme) =>
       backgroundColor: "#0f9336",
     },
     phaseButtonText: {
-      color: "rgba(255,255,255,0.7)",
-      fontWeight: "600",
+      color: "#666",
+      ...getFontStyle("Montserrat", "600"),
     },
     phaseButtonTextActive: {
       color: "#fff",
@@ -439,11 +445,11 @@ const useStyles = createThemedStyles((theme) =>
       marginHorizontal: 20,
     },
     viewer: {
-      backgroundColor: "#101010",
+      backgroundColor: "#f5f5f5",
       borderRadius: 16,
       padding: 12,
       borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.08)",
+      borderColor: "#ddd",
     },
     media: {
       width: "100%",
@@ -453,8 +459,9 @@ const useStyles = createThemedStyles((theme) =>
     },
     mediaDescription: {
       marginTop: 8,
-      color: "rgba(255,255,255,0.8)",
+      color: "#333",
       textAlign: "center",
+      ...getFontStyle("Montserrat", "400"),
     },
     pagination: {
       flexDirection: "row",
@@ -481,7 +488,8 @@ const useStyles = createThemedStyles((theme) =>
       gap: 8,
     },
     placeholderText: {
-      color: "rgba(255,255,255,0.7)",
+      color: "#666",
+      ...getFontStyle("Montserrat", "400"),
     },
     mediaButtons: {
       marginTop: 14,
@@ -491,16 +499,16 @@ const useStyles = createThemedStyles((theme) =>
       flexDirection: "row",
       alignItems: "center",
       gap: 10,
-      backgroundColor: "#111",
+      backgroundColor: "#f0f0f0",
       paddingVertical: 12,
       paddingHorizontal: 16,
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: "rgba(255,255,255,0.1)",
+      borderColor: "#ddd",
     },
     mediaButtonText: {
-      color: "#fff",
-      fontWeight: "600",
+      color: "#000",
+      ...getFontStyle("Montserrat", "600"),
     },
     loadingState: {
       flex: 1,
@@ -508,7 +516,8 @@ const useStyles = createThemedStyles((theme) =>
       justifyContent: "center",
     },
     loadingText: {
-      color: "#fff",
+      color: "#000",
+      ...getFontStyle("Montserrat", "400"),
     },
   })
 );
